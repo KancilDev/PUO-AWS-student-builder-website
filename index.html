@@ -14,6 +14,8 @@
   <script defer src="assets/js/flight.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css">
   <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/learn.css">
+  <script defer src="assets/js/learn.js"></script>
 </head>
 <body>
   <!-- Remove the white matte while preserving the original logo artwork. -->
@@ -46,6 +48,7 @@
 
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#learn">Learn</a></li>
         <li><a href="#events">Events</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -62,6 +65,7 @@
 
     <div class="mobile-menu" id="mobileMenu">
       <a href="#about">About</a>
+      <a href="#learn">Learn</a>
       <a href="#events">Events</a>
       <a href="#team">Team</a>
       <a href="#contact">Contact</a>
@@ -192,6 +196,27 @@
       </div>
     </section>
 
+    <section class="section section-light" id="learn" aria-labelledby="learn-title">
+      <div class="container">
+        <p class="mono-kicker kicker-dark">AWS &middot; INTERACTIVE LAB</p>
+        <h2 id="learn-title">Build a photo gallery on AWS.</h2>
+        <p>Explore four services, then choose which one fits each task. No AWS account needed.</p>
+        <div class="lab-layout">
+          <div>
+            <div id="services" aria-label="AWS services" role="group"></div>
+            <div id="service-detail" aria-live="polite"></div>
+          </div>
+          <div class="challenge">
+            <div class="score mono"><span id="step"></span><span id="points"></span></div>
+            <progress max="5" value="0" aria-label="Questions answered"></progress>
+            <h3 tabindex="-1" id="question"></h3>
+            <div id="choices"></div>
+            <p id="feedback" role="status"></p>
+            <button id="advance" class="btn btn-primary" hidden>Next question</button>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- ============ EVENTS ============ -->
     <section class="section section-light" id="events">
       <div class="container">
@@ -342,7 +367,8 @@
         <h4>Quick Links</h4>
         <ul>
           <li><a href="#about">About</a></li>
-          <li><a href="#events">Events</a></li>
+          <li><a href="#learn">Learn</a></li>
+        <li><a href="#events">Events</a></li>
           <li><a href="#team">Team</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>

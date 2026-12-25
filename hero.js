@@ -79,7 +79,37 @@ function init(){
   }
   palette();
   document.addEventListener('palette',()=>{palette();draw();});
+  // Keep native playback until the browser permits Web Audio.
+  const audio=document.querySelector("#intro");
+  let analyser, bins, contextAudio, level=0;
+  async function attach(){
+    if(analyser || !window.AudioContext || location.protocol==="file:")return;
+    contextAudio ||= new AudioContext();
+    await contextAudio.resume();
+    if(analyser || contextAudio.state!=="running")return;
+    analyser=contextAudio.createAnalyser();
+    analyser.fftSize=512;
+    analyser.smoothingTimeConstant=.64;
+    bins=new Uint8Array(analyser.frequencyBinCount);
+    const source=contextAudio.createMediaElementSource(audio);
+    source.connect(contextAudio.destination);
+    source.connect(analyser);
+    for(const event of ["playing","pointerdown","keydown"])document.removeEventListener(event,attach,true);
+  }
+  for(const event of ["playing","pointerdown","keydown"])document.addEventListener(event,attach,true);
+  function react(){
+    let bass=0;
+    if(analyser && !audio.muted && !audio.paused){
+      analyser.getByteFrequencyData(bins);
+      bass=Math.max(0,(bins[1]+bins[2]+bins[3])/765-.32)*1.45;
+    }
+    level+=(bass-level)*.32;
+    globe.scale.setScalar(1+level*.054);
+    fill.intensity=25+level*65;
+    orbit.scale.setScalar(1+level*.04);
+  }
   function draw(){
+    react();
     fill.position.set(2.5*Math.cos(time),-1.8,2.8);
     globe.rotation.set(.22+y,time*.19+x,-.24);
     flights.forEach(({path,dot},i)=>path.getPoint((time*.39+i*.37)%1,dot.position));
