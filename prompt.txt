@@ -1,0 +1,31 @@
+My plan is to build website for AWS student builder group for PUO(Politeknik Ungku Omar).
+
+about the team info:
+	-Captain:		MUHD HAKIMI(https://jimmywarnernetwork.com/)
+	-Vice Captain:		MUHD  KHAN (https://jomqr.my/khandev)
+	-Secretary:		SHAFIQ ARIF (https://marsshark.my/)
+	-Treasurer:		ASHRAF SYAHMIE (https://www.linkedin.com/in/ashraf-syahmi-4aa3a8312/)
+	-Team Coordinator:	AMIRUL FAREEZ AIMAN (https://jomqr.my/reezy)
+	-Communications:	AYYMAN EUSSOUEFF (https://ayyman.my/)
+
+the layout UI for the website:
+	-Builder Blueprint (Hybrid High-Contrast)
+	-A bold, hackathon-ready aesthetic that mixes a dark technical hero and footer with a clean light body section.
+    	-Hero & Footer: Deep Navy #161E2D with white text and #FF9900 buttons.
+    	-Middle Sections: Light neutral #FFFFFF / #F1F5F9 with #232F3E typography.
+    	-Accent: AWS Orange #FF9900 paired with Teal #00A1C9 for category badges (e.g., Workshop, Hackathon, Study Jam).
+    	-UI Details: Strong visual rhythm as you scroll—the light/dark alternation naturally separates the Hero, Content, and Footer without needing heavy dividers.
+    	-add AWS and PUO logo,find from internet. use icons for Links
+    	-Sticky Navigation Bar
+    		Left: Chapter logo (e.g., AWS Student Builders @ PUO or your chapter name).
+    		Center: 4 clean links (Team).
+   		Right: One high-contrast CTA button (Join Community).
+   	-Hero Section (Split or Asymmetric),Left: Bold headline (e.g., "Build in the Cloud. Learn by Shipping."),wants latest events?joing whatsapp community
+   	-Core Team & Ambassadors:Minimalist cards with name, roles, and LinkedIn/website icons.
+	-Footer:Quick links, social channels , campus location, and a brief note clarifying it is a student-led community.
+
+Links:
+https://www.meetup.com/aws-sbg-at-politeknik-ungku-omar-campus-a/
+https://www.instagram.com/puo.aws/
+https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.030657193683!2d101.1234263120236!3d4.588521042597677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31caedafd41c6273%3A0xc5bcd6ca01f8d807!2sUngku%20Omar%20Polytechnic!5e0!3m2!1sen!2smy!4v1798038961417!5m2!1sen!2smy" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
