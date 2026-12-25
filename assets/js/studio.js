@@ -1,22 +1,10 @@
 (() => {
   const $=id=>document.getElementById(id);
-  const defaults=[
-    ["S3","folder","#239d78"],["Lambda","zap","#eb8a27"],["DynamoDB","database","#518fe3"],
-    ["EC2","server","#d78630"],["API Gateway","network","#bc68ca"],["CloudFront","globe","#8975ed"]
-  ];
   const catalog=window.puoCatalog;
-  const groups={
-    Compute:["server","#e49530"],Storage:["folder","#2baa82"],Databases:["database","#5895eb"],
-    "Machine Learning":["brain","#38b39a"],"Generative AI":["sparkles","#36aeae"],
-    "Security, Identity & Compliance":["shield","#ec6577"],Containers:["box","#e39b25"],
-    "Networking & Content Delivery":["globe","#a685ed"],Analytics:["chart","#b780ed"],
-    "Developer Tools":["code","#699aff"],"Application Integration":["network","#cb74c3"],
-    "Internet of Things":["cpu","#37a98f"],"Management & Governance":["settings","#de627c"]
-  };
-  const services=catalog.map(([name,category],i)=>defaults[i]||[name,...(groups[category]||["cloud","#659ddb"])]);
+  const services=catalog.map(([name])=>[name]);
   function customService(name){
     let n=services.findIndex(s=>s[0]===name);
-    if(n<0)n=services.push([name,"cloud","#659ddb"])-1;
+    if(n<0)n=services.push([name])-1;
     return n;
   }
   const example=()=>({nodes:[0,1,2,null,null,null,null,null,null],edges:[[0,1],[1,2]]});
@@ -37,14 +25,23 @@
   const history=[], slots=[], tools=[];
   const label=i=>services[state.nodes[i]][0]+" ("+(i+1)+")";
   function icon(button,n){
-    const [name,glyph,color]=services[n];
-    button.style.setProperty("--tone",color);
-    button.title=catalog[n]?.[2].join(" / ")||name;
-    const text=document.createElement("span");text.textContent=name;
+    const [name]=services[n];
+    const entry=window.puoIcons.get(name);
+    const text=document.createElement("span");
+    text.textContent=name;
     button.replaceChildren(text);
-    if(window.lucide){
-      const id=glyph[0].toUpperCase()+glyph.slice(1);
-      button.prepend(lucide.createElement(lucide.icons[id]||lucide.icons.Cloud));
+    button.title=catalog[n]?.[2].join(" / ")||name;
+    if(!entry) return; // A user-defined block has no AWS identity.
+    const [file,kind,subject]=entry;
+    const img=new Image(32,32);
+    img.alt="";
+    img.draggable=false;
+    img.className="aws-icon "+kind;
+    if(button.parentElement!==$("board") && !button.classList.contains("drag-copy"))img.loading="lazy";
+    img.src="assets/img/"+file;
+    button.prepend(img);
+    if(kind==="parent"||kind==="category"){
+      button.title+=" · AWS "+(kind==="parent"?"parent service":"category")+" icon: "+subject;
     }
   }
   function routes(){
