@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "esbuild hero.js --bundle --minify --outfile=assets/js/globe.js"
+  }
+}

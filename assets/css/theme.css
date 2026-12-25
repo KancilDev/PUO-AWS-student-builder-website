@@ -1,0 +1,42 @@
+.theme-toggle {
+  position:fixed; bottom:64px; right:14px; z-index:90; width:40px; height:40px;
+  border-radius:50%; border:1px solid #bd9146; background:#16171f; color:#ffd181;
+  font:25px/1 Georgia,serif; cursor:pointer;
+}
+
+
+::view-transition-old(root){animation:none;}
+::view-transition-new(root){animation: dawn .72s ease-in-out;}
+@keyframes dawn { from {clip-path:circle(0 at calc(100% - 34px) calc(100% - 84px));} to {clip-path:circle(150vmax at calc(100% - 34px) calc(100% - 84px));} }
+.running.playing .cloud-lab { animation:resonate 1s ease-in-out infinite alternate; }
+@keyframes resonate {to{filter:drop-shadow(0 0 14px #efae5888);}}
+[data-theme=dark] {
+  --ink:#fff4dc; --body-light:#cdd1d8; --border-light:#37363e; --slate:#111219; --muted:#adb5c4;
+}
+[data-theme=dark] .section-light {background:#0c0d11;}
+[data-theme=dark] :is(.card,.team-card,.poster-card,.map-card){background:#191b24;}
+[data-theme=dark] .section .kicker-dark, [data-theme=dark] .team-card .role {color:#76ddd5;}
+.badge {background:#006d76;}
+[data-theme=light] {
+  --navy:#fffaf0; --navy-deep:#fff9ef; --border-dark:#c6b89f; --body-dark:#3e4856;
+  --orange:#f2b04d; --teal:#006f76;
+}
+[data-theme=light] .dark-grid {background:radial-gradient(ellipse at 75% 50%,#ffedca,#fffaf2 65%);}
+[data-theme=light] :is(.dark-grid,.hero h1,.brand-name,.nav-toggle,.btn-ghost,.nav-links a,.mobile-menu a,.footer-tag,.footer-col h4,.btn-primary,.btn-secondary) {color:#192435;}
+[data-theme=light] :is(.hero-note,.hero .mono-kicker,.footer-col a:hover,.shipping) {color:#864509; background:none;}
+[data-theme=light] .running .shipping {background-image:none; color:#864509;}
+[data-theme=light] .brand-logo-aws {filter:url(#aws-day);}
+[data-theme=light] .brand-sep {background:#98896c;}
+[data-theme=light] .site-footer :is(.footer-note,.coords,.footer-bottom){color:#4a515c;}
+[data-theme=light] :is(.theme-toggle,.motion-switch){background:white;color:#734916;}
+[data-theme=light] .section svg {color:#985612;}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none;}}
+.music-dock {
+  position:fixed; bottom:14px; left:14px; z-index:90; display:flex;
+  align-items:center; gap:10px; padding:0 14px; border:1px solid #bd9146;
+  border-radius:24px; background:#16171f; color:#ffd181; box-shadow:0 3px 15px #0002;
+}
+
+.music-dock input {height:40px;width:78px; accent-color:#d89332; cursor:pointer;}
+[data-theme=light] .music-dock {color:#734916; background:#fffaf0;}
+.site-footer {padding-bottom:64px;}

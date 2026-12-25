@@ -1,0 +1,187 @@
+/* Each surface keeps its original background beneath the live layer. */
+.hero, .section, .site-footer { position: relative; }
+.hero, .section, .site-footer, .site-header { isolation: isolate; }
+.flight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.motion-switch {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 90;
+  width: 40px;
+  height: 40px;
+  background: #111d30;
+  color: #ffb648;
+  border: 1px solid #bc8037;
+  border-radius: 50%;
+  cursor: pointer;
+  font: bold 15px sans-serif;
+}
+.motion-switch:focus-visible { outline: 3px solid #39baff; }
+.running .terminal-card { animation: drift 6s ease-in-out infinite; }
+.running .site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 40%, #ffae30, transparent 60%) 0 0 / 250% 100%;
+  animation: scan 8s linear infinite;
+}
+@keyframes scan { to { background-position: -166.6667% 0; } }
+@keyframes drift { 50% { transform: translateY(-7px); } }
+body:not(.running) .t-cursor { animation: none; }
+
+/* Cloud lab: orbiting build blocks and a floating compute layer */
+.hero { padding: 50px 0 68px; }
+.cloud-lab {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto -8px;
+  background: radial-gradient(ellipse, #1782c328, transparent 70%);
+}
+.cloud-core { filter: drop-shadow(0 8px 14px #ff9d1244); }
+.satellites use {
+  offset-path: ellipse(190px 82px at 240px 152px) view-box;
+  offset-rotate: 0deg;
+  offset-anchor: 0px 0px;
+  animation: orbit 13s linear infinite paused;
+}
+.satellites use:nth-child(2) { animation-delay: -3.25s; }
+.satellites use:nth-child(3) { animation-delay: -6.5s; }
+.satellites use:nth-child(4) { animation-delay: -9.75s; }
+.running .satellites use { animation-play-state: running; }
+.running .cloud-core { animation: lift 3.6s ease-in-out infinite; }
+.running .pulse-deck { animation: transmit 2.4s ease-out infinite; }
+.shipping { color: #ffae32; }
+.running .shipping {
+  background: linear-gradient(105deg,#ffa619 35%,#fff2ba 50%,#ffa619 65%) 100% 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: glint 6s ease-in-out infinite;
+}
+@keyframes orbit { to { offset-distance: 100%; } }
+@keyframes lift { 50% { transform: translateY(-18px); } }
+@keyframes transmit { to { transform: translateY(40px); opacity: 0; } }
+@keyframes glint { 55%,100% { background-position: 0 0; } }
+.hero-visual .terminal-card { margin: auto; }
+.hero-visual .terminal-body { padding: 12px 18px; }
+.hero-visual pre { font-size: clamp(10px, 1vw, 13px); line-height: 1.5; }
+@media (max-width: 860px) {
+  .hero-grid { gap: 16px; }
+  .hero { padding: 40px 0; }
+}
+
+/* Chapter motion. Only animate visible sections when playback is enabled. */
+:is(.section,.site-footer) { --signal: #008d96; --gold: #ff9d12; }
+:is(.card,.team-card,.badge,.event-list li,.footer-col):nth-child(2) { --delay: -.9s; }
+:is(.card,.team-card,.badge,.event-list li,.footer-col):nth-child(3) { --delay: -1.8s; }
+:is(.card,.team-card,.footer-col):nth-child(4) { --delay: -2.7s; }
+.team-card:nth-child(5) { --delay: -3.6s; }
+.team-card:nth-child(6) { --delay: -4.5s; }
+.running .in-view .kicker-dark::after {
+  content: "";
+  display: inline-block;
+  width: 64px;
+  height: 3px;
+  margin: 0 0 3px 14px;
+  background: linear-gradient(90deg,transparent 35%,var(--signal),var(--gold) 54%,transparent 60%) 0 0 / 220% 100%, #09889322;
+  animation: sweep 3s linear infinite;
+}
+@keyframes sweep { to { background-position: -183% 0; } }
+
+/* About: levitating building blocks with a changing shadow. */
+.about-figure { position: relative; overflow: hidden; }
+.about-figure img { max-width: 100%; object-fit: contain; }
+.running .in-view .about-figure img { animation: hover-blocks 4s ease-in-out infinite; }
+.running .in-view .about-figure::after {
+  content: ""; position: absolute; bottom: 6px; width: 66%; height: 16px;
+  background: radial-gradient(ellipse,#18396144,transparent 70%);
+  animation: ground 4s ease-in-out infinite;
+}
+@keyframes hover-blocks { 50% { translate: 0 -13px; rotate: 1.5deg; } }
+@keyframes ground { 50% { scale: .65; opacity: .48; } }
+.running .in-view .badge { animation: badge-hop 3s ease-in-out var(--delay,0s) infinite; }
+@keyframes badge-hop { 15% { translate: 0 -5px; } 30% { translate: 0; } }
+
+/* Activities: a travelling accent and staggered icon movement. */
+.card,.team-card { position: relative; }
+.card::before {
+  content: ""; position: absolute; inset: 0 12px auto;
+  height: 3px; background: linear-gradient(90deg,var(--signal),var(--gold));
+  transform-origin: left; transform: scaleX(.2); border-radius: 4px;
+}
+.running .in-view .card::before { animation: grow-line 4s ease-in-out var(--delay,0s) infinite; }
+@keyframes grow-line { 45% { transform: scaleX(1); } }
+.running .in-view :is(.card,.event-list li) > svg {
+  animation: icon-lift 3.6s ease-in-out var(--delay,0s) infinite;
+}
+@keyframes icon-lift { 20% { translate: 0 -4px; rotate: -9deg; color: #de7800; } 40% { translate: 0; rotate: 0deg; } }
+
+/* Events: a light pass across the poster and a calendar pulse. */
+.poster-card { position: relative; overflow: hidden; }
+.running .in-view .poster-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg,transparent 40%,#ffffff38 50%,transparent 60%);
+  animation: reflection 5s ease-in-out infinite;
+}
+@keyframes reflection { from { translate: -100% 0; } 52%,to { translate: 100% 0; } }
+.running .in-view .poster-card figcaption::before,
+.coords::before {
+  content: ""; display: inline-block; width: 8px; height: 8px;
+  margin-right: 12px; border-radius: 50%; background: var(--gold);
+}
+.running .in-view .poster-card figcaption::before,
+.running .in-view .coords::before { animation: ping 2s ease-out infinite; }
+@keyframes ping { from { box-shadow: 0 0 0 0 #ffa01299; } to { box-shadow: 0 0 0 12px #ffa01200; } }
+
+/* Team: connected diamonds and a sequential card highlight. */
+.team-card::after {
+  content: ""; position: absolute; right: 22px; top: 24px;
+  width: 9px; height: 9px; border: 2px solid var(--signal);
+  rotate: 45deg; box-shadow: 5px 5px var(--gold);
+}
+.running .in-view .team-card::after { animation: turn-tile 5.4s ease-in-out var(--delay,0s) infinite; }
+.running .in-view .team-card { animation: card-light 5.4s ease-in-out var(--delay,0s) infinite; }
+@keyframes turn-tile { 25%,to { rotate: 225deg; } }
+@keyframes card-light { 12% { border-color: var(--signal); box-shadow: 0 7px 22px #00657519; } 32% { box-shadow: none; } }
+
+/* Contact and footer: map locator, data routes and link responses. */
+.running .in-view .map-card { animation: map-ring 3s ease-in-out infinite; }
+@keyframes map-ring { 50% { box-shadow: 0 0 0 5px #008d961a,0 10px 28px #008d9624; } }
+.site-footer::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+  background: linear-gradient(90deg,#128f99 20%,#69fff1 43%,#ffaf32 50%,#128f99 80%) 0 0 / 220% 100%;
+}
+.running .site-footer.in-view::before { animation: sweep 6s linear infinite; }
+.footer-col h4::after {
+  content: ""; display: block; width: 52px; height: 2px;
+  background: var(--gold); margin-top: 9px; transform-origin: left;
+}
+.running .in-view .footer-col h4::after { animation: grow-line 4s ease-in-out var(--delay,0s) infinite; }
+.running .footer-col a { transition: translate .25s, color .25s; }
+.running .footer-col a:is(:hover,:focus-visible) { translate: 5px 0; }
+body:not(.running) .reveal { opacity: 1; transform: none; transition: none; }
+:root { --navy:#090a0e; --orange:#f6be68; --border-dark:#39342e; --slate:#f7f5ef; }
+.dark-grid { background: radial-gradient(ellipse at 75% 50%,#191922,transparent 52%),#07080b; }
+.hero { padding:clamp(72px,9vw,148px) 0; }
+.hero-grid { gap:24px; grid-template-columns:1fr 1fr; }
+.hero h1 { font-family:Georgia,serif; font-weight:400; font-size:clamp(38px,4.7vw,68px); color:#fff3da; }
+.hero .shipping { font-style:italic; }
+.running .shipping { background-image:linear-gradient(105deg,#ebbd79 35%,#fff7df 50%,#ebbd79 65%); }
+.hero .cloud-lab { max-width:none; background:none; margin:0; scale:1.17; }
+.hero-copy { z-index:1; }
+.hero-note { color:#8ddfd6; }
+.site-footer .footer-note,.site-footer .coords { color:#afafba; }
+@media(max-width:860px){
+  .hero-grid {grid-template-columns:1fr;}
+  .hero .cloud-lab { max-width:520px; margin:auto; scale:1; }
+  .hero {padding:56px 0 32px;}
+}
+.hero { overflow: clip; }

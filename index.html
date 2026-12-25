@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,8 +10,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/flight.css">
+  <script defer src="assets/js/flight.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <script src="assets/js/theme.js"></script>
 </head>
 <body>
+  <!-- Remove the white matte while preserving the original logo artwork. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="crest" clipPathUnits="objectBoundingBox">
+        <path d="M.043 .032H.961V.55C.961 .735 .76 .91 .489 .968C.24 .91 .043 .735 .043 .55Z"/>
+      </clipPath>
+      <filter id="aws-light" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 1 0
+                              -.48 0 0 1.08 0
+                              -1.17 0 0 1.17 0
+                              -.29 0 -1 1.29 0"/>
+      </filter>
+      <filter id="aws-day" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -.29 0 -1 1.29 0"/>
+      </filter>
+    </defs>
+  </svg>
 
   <!-- ============ STICKY NAVIGATION ============ -->
   <header class="site-header" id="siteHeader">
@@ -20,7 +41,7 @@
         <img src="assets/img/puo-logo.png" alt="Politeknik Ungku Omar" class="brand-logo">
         <span class="brand-sep"></span>
         <img src="assets/img/aws-logo.png" alt="AWS" class="brand-logo brand-logo-aws">
-        <span class="brand-name">AWS Student Builders<span class="brand-sub">@ PUO</span></span>
+        <span class="brand-name">AWS Student Builders</span>
       </a>
 
       <ul class="nav-links">
@@ -55,7 +76,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="mono-kicker">AWS STUDENT BUILDERS &middot; POLITEKNIK UNGKU OMAR</p>
-          <h1>Build in the Cloud.<br>Learn by Shipping.</h1>
+          <h1>Build in the Cloud.<br><span class="shipping">Learn by Shipping.</span></h1>
           <p class="hero-sub">
             A student-led cloud community at Politeknik Ungku Omar. We run hands-on
             workshops, hackathons, and study jams on AWS — real projects, real skills,
@@ -69,27 +90,44 @@
               Events on Meetup
             </a>
           </div>
+          <audio id="intro" preload="auto" src="assets/audio/intro.mp3"></audio>
           <p class="hero-note mono">WANT THE LATEST EVENTS? JOIN THE WHATSAPP COMMUNITY &rarr;</p>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
-          <div class="terminal-card">
-            <div class="terminal-bar">
-              <span class="t-dot"></span><span class="t-dot"></span><span class="t-dot"></span>
-              <span class="t-title">chapter — bash</span>
-            </div>
-            <div class="terminal-body">
-<pre><span class="t-prompt">$</span> aws chapter describe --name puo
-
-<span class="t-key">STATUS</span>     <span class="t-val">ACTIVE</span>
-<span class="t-key">LOCATION</span>   <span class="t-val">IPOH, MY</span>
-<span class="t-key">CHAPTER</span>    <span class="t-val">PUO</span>
-<span class="t-key">TRACKS</span>     <span class="t-val">CLOUD / DEVOPS / AI</span>
-<span class="t-key">COMMUNITY</span>  <span class="t-val">WHATSAPP · MEETUP · IG</span>
-
-<span class="t-prompt">$</span> <span class="t-cursor"></span></pre>
-            </div>
-          </div>
+          <svg class="cloud-lab" viewBox="0 0 480 300" focusable="false">
+            <defs>
+              <linearGradient id="plate" x2="1" y2="1"><stop stop-color="#27557b"/><stop offset="1" stop-color="#101e35"/></linearGradient>
+              <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe59b"/><stop offset="1" stop-color="#ff9300"/></linearGradient>
+              <g id="unit">
+                <path fill="currentColor" d="M0 -19 19 -9V12L0 22 -19 12V-9Z"/>
+                <path fill="#fff" opacity=".45" d="M0 -19 19 -9 0 1 -19 -9Z"/>
+                <path fill="#08172c" opacity=".38" d="M0 1 19 -9V12L0 22Z"/>
+              </g>
+              <path id="deck" d="M240 118 358 175 240 232 122 175Z"/>
+              </defs>
+            <g fill="none" stroke="#5390b0" opacity=".55">
+              <ellipse cx="240" cy="152" rx="218" ry="102" stroke-dasharray="3 7"/>
+              <ellipse cx="240" cy="152" rx="190" ry="82"/>
+              <path d="M20 152H460M240 26V277" stroke-dasharray="4 6"/>
+            </g>
+            <g fill="url(#plate)" stroke="#50d3ee" stroke-linejoin="round" stroke-width="2">
+              <use href="#deck" y="32" opacity=".35"/>
+              <use href="#deck" y="16" opacity=".72"/>
+              <use href="#deck"/>
+              <use href="#deck" class="pulse-deck" fill="none" stroke="#ffc355"/>
+            </g>
+            <g class="cloud-core">
+              <path fill="url(#sun)" d="M192 166a30 30 0 0 1 -2 -60 49 49 0 0 1 96 -4 32 32 0 0 1 3 64Z"/>
+              <path fill="none" stroke="#18283b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="m220 113 -15 13 15 13m40 -26 15 13 -15 13m-14 -32 -12 38"/>
+            </g>
+            <g class="satellites">
+              <use href="#unit" color="#ff9d12"/>
+              <use href="#unit" color="#4bded4"/>
+              <use href="#unit" color="#749dff"/>
+              <use href="#unit" color="#ff9d12"/>
+            </g>
+          </svg>
         </div>
       </div>
     </section>
@@ -337,7 +375,11 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/lucide.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/globe.js"></script>
+  <div class="music-dock" role="group" aria-label="Website music">
+    <span aria-hidden="true">♫</span><input aria-label="Music volume" id="music-volume" type="range" min="0" max="100" value="70">
+  </div>
 </body>
 </html>
