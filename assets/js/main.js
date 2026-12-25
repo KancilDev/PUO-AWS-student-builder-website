@@ -35,7 +35,7 @@
 
   /* ---------- Active nav link on scroll ---------- */
   var navLinks = document.querySelectorAll(".nav-links a");
-  var sections = ["about", "activities", "learn", "builder", "events", "team", "contact", "hero"]
+  var sections = ["about", "activities", "learn", "builder", "events", "hall-of-fame", "team", "contact", "hero"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
@@ -59,7 +59,7 @@
 
   /* ---------- Subtle reveal on scroll ---------- */
   var revealTargets = document.querySelectorAll(
-    ".card, .team-card, .poster-card, .about-figure, .events-copy, .contact-info, .map-card, .terminal-card"
+    ".card, .honor, .team-card, .poster-card, .about-figure, .events-copy, .contact-info, .map-card, .terminal-card"
   );
 
   if ("IntersectionObserver" in window) {

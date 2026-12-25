@@ -675,3 +675,26 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
   .hero-ctas .btn { width: 100%; }
 }
 .hero-copy, .hero-visual { min-width: 0; overflow-wrap: anywhere; }
+
+/* Student achievements */
+.nav-links { gap: clamp(12px, 1.5vw, 24px); white-space: nowrap; }
+@media (min-width:861px) and (max-width:1110px) { .nav .brand-name {display:none;} }
+.honors {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.honor {
+  display:flex;flex-direction:column;padding:26px;
+  border:1px solid var(--border-light);border-radius:16px;
+  background:linear-gradient(145deg,#ffbd5120,transparent 42%),var(--slate);
+  color:var(--ink);
+}
+.honor-top {display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.honor-top svg {width:44px;height:44px;padding:9px;border:1px solid #b87c33;border-radius:50%;background:#201910;color:#ffcd76;flex:none}
+.honor-top span {font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.honor h3 {font-size:24px;line-height:1.25;letter-spacing:-.025em}
+.honor h4 {font-size:16px;margin:12px 0 8px}
+.honor p {font-size:15px;line-height:1.65;margin-bottom:20px}
+.honor .evidence {margin-top:auto;font-size:14px;font-weight:700;color:#884611;text-decoration:underline;text-underline-offset:4px}
+[data-theme=dark] .honor .evidence {color:#ffd28c}
+.honor .link-row {border-top:1px solid var(--border-light);padding-top:16px;margin-top:20px}
+.link-row {flex-wrap:wrap}
+.link-row a {width:auto;gap:6px;padding:0 10px;font-size:13px;font-weight:600}
+@media(max-width:920px){.honors{grid-template-columns:1fr}.honor-top{margin-bottom:16px}}
