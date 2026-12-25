@@ -35,7 +35,7 @@
 
   /* ---------- Active nav link on scroll ---------- */
   var navLinks = document.querySelectorAll(".nav-links a");
-  var sections = ["about", "activities", "learn", "events", "team", "contact", "hero"]
+  var sections = ["about", "activities", "learn", "builder", "events", "team", "contact", "hero"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 

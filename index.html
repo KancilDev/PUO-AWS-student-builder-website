@@ -16,6 +16,8 @@
   <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/learn.css">
   <script defer src="assets/js/learn.js"></script>
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <script defer src="assets/js/studio.js"></script>
 </head>
 <body>
   <!-- Remove the white matte while preserving the original logo artwork. -->
@@ -200,7 +202,7 @@
       <div class="container">
         <p class="mono-kicker kicker-dark">AWS &middot; INTERACTIVE LAB</p>
         <h2 id="learn-title">Build a photo gallery on AWS.</h2>
-        <p>Explore four services, then choose which one fits each task. No AWS account needed.</p>
+        <p>Explore four services, then choose which one fits each task. No AWS account needed. <a class="lab-link" href="#builder">Open architecture builder &rarr;</a></p>
         <div class="lab-layout">
           <div>
             <div id="services" aria-label="AWS services" role="group"></div>
@@ -217,11 +219,42 @@
         </div>
       </div>
     </section>
+    <section class="section section-slate" id="builder" aria-labelledby="builder-title">
+      <div class="container">
+        <p class="mono-kicker kicker-dark">AWS &middot; DESIGN STUDIO</p>
+        <h2 id="builder-title">Architecture builder</h2>
+        <p>Drag a service onto the grid or tap a service and a slot. Select two blocks to connect them. Repeat to remove an arrow.</p>
+        <div class="studio">
+          <div id="palette" role="group" aria-label="Available services"></div>
+          <div class="workspace">
+            <div id="board" role="group" aria-label="Architecture grid">
+              <svg id="routes" aria-hidden="true"></svg>
+            </div>
+            <div class="tools">
+              <button id="sample">Gallery example</button>
+              <button id="undo">Undo</button>
+              <button id="remove">Remove</button>
+              <button id="clear">Clear</button>
+            </div>
+            <p id="hint" role="status"></p>
+            <details><summary id="count"></summary><ul id="links"></ul></details>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- ============ EVENTS ============ -->
     <section class="section section-light" id="events">
       <div class="container">
         <p class="mono-kicker kicker-dark">03 &middot; EVENTS</p>
         <h2>Latest events &amp; activities.</h2>
+        <div id="clock-panel">
+          <div><small class="mono" id="event-label">NEXT CHAPTER EVENT</small>
+            <h3 id="event-title">Planned for January 2027</h3>
+            <p id="event-time">Exact date and time to be announced.</p>
+          </div>
+          <div id="digits" role="timer" aria-label="Time remaining" hidden></div>
+          <script src="assets/js/countdown.js" defer></script>
+        </div>
         <div class="events-grid">
           <figure class="poster-card">
             <img src="assets/img/poster.jpeg" alt="AWS Student Builders PUO event poster" loading="lazy">
