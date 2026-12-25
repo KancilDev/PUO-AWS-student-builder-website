@@ -5,8 +5,13 @@
     ["EC2","server","#d78630"],["API Gateway","network","#bc68ca"],["CloudFront","globe","#8975ed"]
   ];
   const example=()=>({nodes:[0,1,2,null,null,null,null,null,null],edges:[[0,1],[1,2]]});
+  const fullGallery=()=>({
+    nodes:[0,1,2,5,4,3,null,null,null],
+    edges:[[0,1],[1,2],[3,0],[3,4],[4,5],[5,2]]
+  });
+  const overview="CloudFront serves S3 photos and routes API requests through API Gateway to EC2. Lambda writes photo details to DynamoDB for EC2 to read.";
   const key="puo-diagram-v1";
-  let state=example(), selected=null, drag;
+  let state=fullGallery(), selected=null, drag;
   try{
     const saved=JSON.parse(localStorage.getItem(key));
     const valid=i=>Number.isInteger(i)&&i>=0&&i<9&&saved.nodes[i]!=null;
@@ -142,6 +147,7 @@
   for(let from=0;from<9;from++){
     const b=document.createElement("button");bind(b,{from});slots.push(b);$("board").append(b);
   }
+  $("full-gallery").onclick=()=>edit(()=>state=fullGallery(),overview);
   $("sample").onclick=()=>edit(()=>state=example(),"S3 triggers Lambda, which writes photo details to DynamoDB.");
   $("clear").onclick=()=>edit(()=>state={nodes:Array(9).fill(null),edges:[]},"Grid cleared. Choose a service.");
   $("undo").onclick=()=>{
@@ -152,6 +158,6 @@
     const i=selected.from;
     edit(()=>{state.nodes[i]=null;state.edges=state.edges.filter(edge=>!edge.includes(i));},"Block and its connections removed.");
   };
-  refresh("Diagrams only. No AWS resources are created.");
+  refresh(JSON.stringify(state)===JSON.stringify(fullGallery())?overview:"Diagrams only. No AWS resources are created.");
   new ResizeObserver(routes).observe($("board"));
 })();

@@ -17,7 +17,7 @@
 @keyframes flow {to{stroke-dashoffset:-22}}
 .drag-copy {position:fixed;display:flex;align-items:center;gap:8px;z-index:300;pointer-events:none;translate:-50% -105%;background:#171923;color:white;border:1px solid #e2ac57;border-radius:10px;padding:12px}
 .tools {display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-light);padding:14px}
-#sample,#preview {background:var(--orange);color:#1c1720}
+#full-gallery,#preview {background:var(--orange);color:#1c1720}
 #hint,.workspace details {padding:0 16px 12px;font-size:14px}
 .workspace summary {cursor:pointer}
 #links {padding:8px 18px}
