@@ -74,3 +74,12 @@
 .diagram-downloads button::before {content:"↓";font-size:18px;line-height:1}
 #export-status {font-size:13px;color:var(--body-light)}
 @media(max-width:520px){.diagram-downloads button {font-size:12px;padding:9px}}
+.project-files {display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:16px;border-bottom:1px solid var(--border-light)}
+.project-files div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;flex:1 1 210px;min-width:0}
+.project-files label {grid-column:1/-1;font-size:13px;font-weight:600}
+.project-files :is(input,select) {width:100%;min-width:0;padding:8px;border-radius:8px;border:1px solid var(--border-light);background:var(--slate);color:var(--ink);font:14px var(--font-ui)}
+.project-files button {padding:11px}
+#save-project {background:var(--orange);color:#151923}
+.project-files small,#project-status {flex-basis:100%;font-size:13px;color:var(--body-light);overflow-wrap:anywhere}
+#project-status:empty {display:none}
+#project-status:not(:empty) {font-weight:600;color:var(--ink)}

@@ -44,9 +44,11 @@
     slider.oninput();
     audio.onplaying=()=>document.body.classList.add("playing");
     audio.onpause=()=>document.body.classList.remove("playing");
+    const playlist=["assets/audio/pumped-up-kicks.mp3","assets/audio/you-make-my-dreams.mp3","assets/audio/ordinary-wedding.mp3"];
+    let track=0;
     audio.onended=()=>{
-      audio.src="assets/audio/pumped-up-kicks.mp3";
-      audio.loop=true;
+      audio.src=playlist[track];
+      track=(track+1)%playlist.length;
       start();
     };
     start();

@@ -238,6 +238,22 @@
             <small class="icon-credit"><a href="https://aws.amazon.com/architecture/icons/" target="_blank" rel="noopener">AWS Architecture Icons</a> · Some features share their parent service or category icon.</small>
           </aside>
           <div class="workspace">
+            <div class="project-files">
+              <div>
+                <label for="project-name">Diagram name</label>
+                <input id="project-name" maxlength="80" placeholder="My architecture">
+                <button id="save-project">Save</button>
+              </div>
+              <div>
+                <label for="saved-projects">Saved in this browser</label>
+                <select id="saved-projects"></select>
+                <button id="load-project">Load</button>
+              </div>
+              <button id="import-json">Import JSON</button>
+              <input type="file" id="json-file" accept=".json,application/json" hidden>
+              <small>Save a copy here or export JSON to edit on another device.</small>
+              <span id="project-status" role="status"></span>
+            </div>
             <div id="board" role="group" aria-label="Architecture grid">
               <svg id="routes" aria-hidden="true"></svg>
             </div>
@@ -250,6 +266,7 @@
               <button id="clear">Clear</button>
             </div>
             <div class="diagram-downloads">
+              <button id="export-json" type="button">Export JSON</button>
               <button id="export-png" type="button">Export PNG</button>
               <button id="export-pdf" type="button">Export PDF</button>
               <span role="status" id="export-status"></span>

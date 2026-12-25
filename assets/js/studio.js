@@ -23,6 +23,82 @@
       && Array.isArray(saved.edges)&&saved.edges.every(([a,b])=>valid(a)&&valid(b)&&a!==b))state=saved;
   }catch{}
   const history=[], slots=[], tools=[];
+  // Portable diagrams use service names so catalog reordering cannot change a saved block.
+  const projectName=$("project-name"), savedProjects=$("saved-projects");
+  const prefix="puo-project:";
+  const report=message=>{ $("project-status").textContent=message; };
+  const snapshot=()=>({
+    version:2, name:projectName.value.trim()||"My architecture",
+    nodes:state.nodes.map(n=>n===null?null:services[n][0]), edges:state.edges
+  });
+  function restore(data){
+    const {version,nodes,edges,name}=data||{};
+    const fail=()=>{throw new Error("Invalid diagram");};
+    if(version!==2 || !Array.isArray(nodes)||nodes.length<9||nodes.length%3||
+      nodes.length>3000||!Array.isArray(edges)||edges.length>20000)fail();
+    if(name!==undefined&&(typeof name!=="string"||name.length>80))fail();
+    for(const n of nodes){
+      if(n!==null&&(typeof n!=="string"||!n.trim()||n.length>160||/[\x00-\x1f]/.test(n)))fail();
+    }
+    const pairs=new Set();
+    for(const edge of edges){
+      if(!Array.isArray(edge)||edge.length!==2||!edge.every(i=>Number.isInteger(i)&&i>=0&&i<nodes.length&&nodes[i]!==null))fail();
+      const [a,b]=edge, id=Math.min(a,b)+":"+Math.max(a,b);
+      if(a===b||pairs.has(id))fail();
+      pairs.add(id);
+    }
+    const loaded={nodes:nodes.map(n=>n===null?null:customService(n)),edges};
+    edit(()=>{state=loaded;projectName.value=name?.trim()||"Imported diagram";},"Diagram loaded. Undo restores the previous diagram.");
+    report("Loaded "+projectName.value+". You can edit it now.");
+  }
+  function listProjects(pick=savedProjects.value){
+    let names=[];
+    try{
+      names=Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length)).sort();
+    }catch{report("Browser storage unavailable. Use JSON files instead.");}
+    savedProjects.replaceChildren(...names.map(n=>new Option(n,n)));
+    if(!names.length)savedProjects.add(new Option("No saved diagrams",""));
+    if(names.includes(pick))savedProjects.value=pick;
+    savedProjects.disabled=$("load-project").disabled=!names.length;
+  }
+  $("save-project").onclick=()=>{
+    const data=snapshot();
+    try{
+      const key=prefix+data.name;
+      if(localStorage.getItem(key)!==null&&!confirm("Replace the saved diagram “"+data.name+"”?"))return;
+      localStorage.setItem(key,JSON.stringify(data));
+      projectName.value=data.name;
+      listProjects(data.name);
+      report("Saved "+data.name+" in this browser.");
+    }catch{report("Could not save here. Use Export JSON to keep your work.");}
+  };
+  $("load-project").onclick=()=>{
+    try{restore(JSON.parse(localStorage.getItem(prefix+savedProjects.value)));}
+    catch{report("Could not load this saved diagram. Your current diagram is unchanged.");}
+  };
+  $("export-json").onclick=()=>{
+    const data=snapshot();
+    const file=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(file);
+    link.download=data.name.replace(/[^a-z0-9_-]+/gi,"-")+".json";
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+    report("JSON download requested. Use Import JSON to reopen it.");
+  };
+  $("import-json").onclick=()=>$("json-file").click();
+  $("json-file").onchange=async e=>{
+    const file=e.target.files[0];
+    if(!file)return;
+    e.target.value="";
+    if(file.size>4000000)return report("Choose a diagram JSON file under 4 MB.");
+    try{restore(JSON.parse(await file.text()));}
+    catch{report("Invalid diagram JSON. Your current diagram is unchanged.");}
+  };
+  listProjects();
+  projectName.value=typeof state.name==="string"?state.name:"";
+  window.addEventListener("storage",()=>listProjects());
+
   const label=i=>services[state.nodes[i]][0]+" ("+(i+1)+")";
   function icon(button,n){
     const [name]=services[n];
@@ -95,11 +171,11 @@
   }
   function edit(action,msg,remember=true){
     if(remember){
-    history.push(structuredClone(state));
+    history.push({diagram:structuredClone(state),title:projectName.value});
     if(history.length>40)history.shift();
     }
-    action();selected=null;
-    try{localStorage.setItem("puo-diagram-v2",JSON.stringify({...state,version:2,nodes:state.nodes.map(n=>n===null?null:services[n][0])}));}catch{msg+=" Storage unavailable.";}
+    report("");action();selected=null;
+    try{localStorage.setItem("puo-diagram-v2",JSON.stringify(snapshot()));}catch{msg+=" Storage unavailable.";}
     refresh(msg);
   }
   function place(i){
@@ -198,7 +274,7 @@
   $("clear").onclick=()=>edit(()=>state={nodes:Array(9).fill(null),edges:[]},"Grid cleared. Choose a service.");
   $("undo").onclick=()=>{
     if(!history.length)return;
-    const previous=history.pop();edit(()=>state=previous,"Last action undone.",false);
+    const previous=history.pop();edit(()=>{state=previous.diagram;projectName.value=previous.title;},"Last action undone.",false);
   };
   $("remove").onclick=()=>{
     const i=selected.from;
