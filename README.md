@@ -1,4 +1,4 @@
-# AWS Student Builders @ PUO
+# AWS Student Builders 
 
 **Build in the Cloud. Learn by Shipping.**
 
