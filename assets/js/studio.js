@@ -85,6 +85,7 @@
       slot.setAttribute("aria-label",empty?"Empty slot "+(i+1):label(i));
     });
     $("remove").disabled=selected?.from==null;
+    $("export-png").disabled=$("export-pdf").disabled=state.nodes.every(n=>n===null);
     $("undo").disabled=!history.length;
     $("count").textContent=state.nodes.filter(n=>n!==null).length+" blocks · "+state.edges.length+" connections";
     $("links").replaceChildren(...state.edges.map(([a,b])=>{
@@ -204,5 +205,9 @@
     edit(()=>{state.nodes[i]=null;state.edges=state.edges.filter(edge=>!edge.includes(i));},"Block and its connections removed.");
   };
   refresh(JSON.stringify(state)===JSON.stringify(fullGallery())?overview:"Diagrams only. No AWS resources are created.");
+  for(const format of ["png","pdf"]){
+    $("export-"+format).onclick=()=>window.exportDiagram(format,
+      state.nodes.map(n=>n===null?null:services[n][0]),structuredClone(state.edges));
+  }
   new ResizeObserver(routes).observe($("board"));
 })();

@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="assets/css/studio.css">
   <script defer src="assets/js/catalog.js"></script>
   <script defer src="assets/js/aws-icons.js"></script>
+  <script defer src="assets/js/export.js"></script>
   <script defer src="assets/js/studio.js"></script>
 </head>
 <body>
@@ -247,6 +248,11 @@
               <button id="undo">Undo</button>
               <button id="remove">Remove</button>
               <button id="clear">Clear</button>
+            </div>
+            <div class="diagram-downloads">
+              <button id="export-png" type="button">Export PNG</button>
+              <button id="export-pdf" type="button">Export PDF</button>
+              <span role="status" id="export-status"></span>
             </div>
             <p id="hint" role="status"></p>
             <details><summary id="count"></summary><ul id="links"></ul></details>
