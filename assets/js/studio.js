@@ -1,9 +1,24 @@
 (() => {
   const $=id=>document.getElementById(id);
-  const services=[
+  const defaults=[
     ["S3","folder","#239d78"],["Lambda","zap","#eb8a27"],["DynamoDB","database","#518fe3"],
     ["EC2","server","#d78630"],["API Gateway","network","#bc68ca"],["CloudFront","globe","#8975ed"]
   ];
+  const catalog=window.puoCatalog;
+  const groups={
+    Compute:["server","#e49530"],Storage:["folder","#2baa82"],Databases:["database","#5895eb"],
+    "Machine Learning":["brain","#38b39a"],"Generative AI":["sparkles","#36aeae"],
+    "Security, Identity & Compliance":["shield","#ec6577"],Containers:["box","#e39b25"],
+    "Networking & Content Delivery":["globe","#a685ed"],Analytics:["chart","#b780ed"],
+    "Developer Tools":["code","#699aff"],"Application Integration":["network","#cb74c3"],
+    "Internet of Things":["cpu","#37a98f"],"Management & Governance":["settings","#de627c"]
+  };
+  const services=catalog.map(([name,category],i)=>defaults[i]||[name,...(groups[category]||["cloud","#659ddb"])]);
+  function customService(name){
+    let n=services.findIndex(s=>s[0]===name);
+    if(n<0)n=services.push([name,"cloud","#659ddb"])-1;
+    return n;
+  }
   const example=()=>({nodes:[0,1,2,null,null,null,null,null,null],edges:[[0,1],[1,2]]});
   const fullGallery=()=>({
     nodes:[0,1,2,5,4,3,null,null,null],
@@ -13,9 +28,10 @@
   const key="puo-diagram-v1";
   let state=fullGallery(), selected=null, drag;
   try{
-    const saved=JSON.parse(localStorage.getItem(key));
-    const valid=i=>Number.isInteger(i)&&i>=0&&i<9&&saved.nodes[i]!=null;
-    if(saved?.nodes.length===9 && saved.nodes.every(n=>n===null||Number.isInteger(n)&&services[n])
+    const saved=JSON.parse(localStorage.getItem("puo-diagram-v2")||localStorage.getItem(key));
+    if(saved?.version===2) saved.nodes=saved.nodes.map(n=>typeof n==="string"?customService(n):null);
+    const valid=i=>Number.isInteger(i)&&i>=0&&i<saved.nodes.length&&saved.nodes[i]!=null;
+    if(saved?.nodes.length>=9 && saved.nodes.length%3===0 && saved.nodes.every(n=>n===null||Number.isInteger(n)&&services[n])
       && Array.isArray(saved.edges)&&saved.edges.every(([a,b])=>valid(a)&&valid(b)&&a!==b))state=saved;
   }catch{}
   const history=[], slots=[], tools=[];
@@ -23,10 +39,12 @@
   function icon(button,n){
     const [name,glyph,color]=services[n];
     button.style.setProperty("--tone",color);
-    button.textContent=name;
+    button.title=catalog[n]?.[2].join(" / ")||name;
+    const text=document.createElement("span");text.textContent=name;
+    button.replaceChildren(text);
     if(window.lucide){
       const id=glyph[0].toUpperCase()+glyph.slice(1);
-      button.prepend(lucide.createElement(lucide.icons[id]));
+      button.prepend(lucide.createElement(lucide.icons[id]||lucide.icons.Cloud));
     }
   }
   function routes(){
@@ -41,7 +59,7 @@
       const path=document.createElementNS(svg.namespaceURI,"path");
       let d="M "+(x+dx*margin)+" "+(y+dy*margin)+" L "+(x+dx*(1-margin))+" "+(y+dy*(1-margin));
       // Route longer connections along the rails between slots.
-      if(Math.abs(a%3-b%3)===2 || Math.abs(Math.floor(a/3)-Math.floor(b/3))===2){
+      if(Math.abs(a%3-b%3)===2 || Math.abs(Math.floor(a/3)-Math.floor(b/3))>=2){
         const gap=(slots[1].offsetLeft-slots[0].offsetLeft-r.width)/2;
         const rail=x+(a%3===2?-1:1)*(r.width/2+gap);
         const row=y+(a>=6?-1:1)*(r.height/2+14);
@@ -59,10 +77,12 @@
   function refresh(message){
     $("hint").textContent=message;
     tools.forEach((t,n)=>t.setAttribute("aria-pressed",String(selected?.type===n)));
+    while(slots.length>state.nodes.length)slots.pop().remove();
+    while(slots.length<state.nodes.length)addSlot(slots.length);
     slots.forEach((slot,i)=>{
       const empty=state.nodes[i]===null;
       slot.className=empty?"empty":"";
-      if(empty)slot.textContent="+";
+      if(empty){slot.textContent="+";slot.removeAttribute("title");}
       else icon(slot,state.nodes[i]);
       slot.setAttribute("aria-pressed",String(selected?.from===i));
       slot.setAttribute("aria-label",empty?"Empty slot "+(i+1):label(i));
@@ -81,7 +101,7 @@
     if(history.length>40)history.shift();
     }
     action();selected=null;
-    try{localStorage.setItem(key,JSON.stringify(state));}catch{msg+=" Storage unavailable.";}
+    try{localStorage.setItem("puo-diagram-v2",JSON.stringify({...state,version:2,nodes:state.nodes.map(n=>n===null?null:services[n][0])}));}catch{msg+=" Storage unavailable.";}
     refresh(msg);
   }
   function place(i){
@@ -144,7 +164,35 @@
   services.forEach((_,type)=>{
     const b=document.createElement("button");icon(b,type);bind(b,{type});tools.push(b);$("palette").append(b);
   });
-  for(let from=0;from<9;from++){
+  const search=$("find-service"), category=$("category");
+  for(const group of [...new Set(catalog.map(row=>row[1]))].sort())category.add(new Option(group,group));
+  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+  const names=catalog.map(([name,group,aliases])=>[name,...aliases].map(normalize));
+  function filter(){
+    const q=normalize(search.value.trim().replace(/^(aws|amazon)\s+/i,""));
+    let count=0;
+    tools.forEach((button,i)=>{
+      const show=(!category.value||category.value===catalog[i][1])&&names[i].some(n=>n.includes(q));
+      button.hidden=!show;
+      if(show)count++;
+    });
+    $("matches").textContent=count+" of "+catalog.length+" entries";
+    $("palette").scrollTop=0;
+    $("custom").hidden=!!count||!q;
+    $("custom").textContent="Use custom block: "+search.value.trim();
+    selected=null;
+    refresh(count?"Select or drag a service.":"No match. Reset filters or enter a custom service name.");
+  }
+  search.maxLength=80;
+  search.oninput=category.onchange=filter;
+  $("reset-filter").onclick=()=>{search.value=category.value="";filter();search.focus();};
+  $("custom").onclick=()=>{
+    selected={type:customService(search.value.trim())};
+    refresh("Select an empty slot for "+search.value.trim()+".");
+  };
+  $("matches").textContent=catalog.length+" entries";
+  $("add-row").onclick=()=>edit(()=>state.nodes.push(null,null,null),"Added three slots.");
+  function addSlot(from){
     const b=document.createElement("button");bind(b,{from});slots.push(b);$("board").append(b);
   }
   $("full-gallery").onclick=()=>edit(()=>state=fullGallery(),overview);
