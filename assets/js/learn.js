@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const row=document.createElement("div");
   row.className="lab-controls";
   lab.querySelector(".container").prepend(row);
-  const controls=document.querySelectorAll(".music-dock,.theme-toggle,.motion-switch");
+  const controls=document.querySelectorAll(".theme-toggle,.motion-switch");
   new IntersectionObserver(([entry])=>{
     const target=entry.isIntersecting?row:document.body;
     controls.forEach(control=>target.append(control));

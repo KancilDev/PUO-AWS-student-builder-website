@@ -522,7 +522,23 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/globe.js"></script>
   <div class="music-dock" role="group" aria-label="Website music">
-    <span aria-hidden="true">♫</span><input aria-label="Music volume" id="music-volume" type="range" min="0" max="100" value="70">
+    <div id="queue" hidden>
+      <div class="queue-head"><strong>Chapter playlist</strong><button id="close-list" aria-label="Close playlist">×</button></div>
+      <div id="tracks"></div>
+      <div class="queue-tools">
+        <button id="shuffle" aria-pressed="false">Shuffle</button>
+        <button id="repeat" aria-pressed="false">Repeat one</button>
+        <input aria-label="Music volume" id="music-volume" type="range" min="0" max="100" value="70">
+      </div>
+    </div>
+    <button id="queue-toggle" aria-expanded="false" aria-controls="queue" title="Playlist">
+      <canvas id="meter" width="64" height="48" aria-hidden="true"></canvas>
+      <span id="song"></span><span aria-hidden="true">⌃</span>
+    </button>
+    <button id="prev-song" aria-label="Previous track">⏮</button>
+    <button id="play-song" aria-label="Play">▶</button>
+    <button id="next-song" aria-label="Next track">⏭</button>
   </div>
+  <script src="assets/js/player.js"></script>
 </body>
 </html>

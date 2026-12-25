@@ -79,25 +79,10 @@ function init(){
   }
   palette();
   document.addEventListener('palette',()=>{palette();draw();});
-  // Keep native playback until the browser permits Web Audio.
   const audio=document.querySelector("#intro");
-  let analyser, bins, contextAudio, level=0;
-  async function attach(){
-    if(analyser || !window.AudioContext || location.protocol==="file:")return;
-    contextAudio ||= new AudioContext();
-    await contextAudio.resume();
-    if(analyser || contextAudio.state!=="running")return;
-    analyser=contextAudio.createAnalyser();
-    analyser.fftSize=512;
-    analyser.smoothingTimeConstant=.64;
-    bins=new Uint8Array(analyser.frequencyBinCount);
-    const source=contextAudio.createMediaElementSource(audio);
-    source.connect(contextAudio.destination);
-    source.connect(analyser);
-    for(const event of ["playing","pointerdown","keydown"])document.removeEventListener(event,attach,true);
-  }
-  for(const event of ["playing","pointerdown","keydown"])document.addEventListener(event,attach,true);
+  let bins=new Uint8Array(256),level=0;
   function react(){
+    const analyser=window.chapterAnalyser;
     let bass=0;
     if(analyser && !audio.muted && !audio.paused){
       analyser.getByteFrequencyData(bins);

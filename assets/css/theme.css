@@ -40,3 +40,20 @@
 .music-dock input {height:40px;width:78px; accent-color:#d89332; cursor:pointer;}
 [data-theme=light] .music-dock {color:#734916; background:#fffaf0;}
 .site-footer {padding-bottom:64px;}
+.music-dock {width:min(335px,calc(100vw - 84px));gap:0;padding:3px 6px;z-index:95}
+.music-dock button {font:600 14px var(--font-ui);color:inherit;cursor:pointer;border:0;background:none;min-height:36px;min-width:32px;border-radius:18px}
+.music-dock button:hover,.music-dock button[aria-current=true],.music-dock button[aria-pressed=true] {background:#d9993929}
+#play-song {background:#ffc977;color:#1b1821}
+#queue-toggle {display:flex;align-items:center;gap:7px;flex:1;padding:0 7px;min-width:0}
+#song {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+#meter {width:28px;height:24px;flex:none}
+#queue {position:absolute;bottom:calc(100% + 9px);left:0;background:inherit;border:1px solid #b48440;border-radius:18px;width:min(335px,calc(100vw - 28px));padding:12px;max-height:calc(100dvh - 145px);overflow:auto;box-shadow:0 15px 40px #0004}
+.queue-head,.queue-tools {display:flex;align-items:center;justify-content:space-between;gap:4px}
+.queue-head {padding-left:10px}
+#close-list {font-size:22px}
+#tracks button {display:block;text-align:left;width:100%;padding:9px 12px;border-radius:10px;white-space:pre-wrap}
+#tracks small {display:block;margin:3px 0 0 20px;font-weight:400;color:var(--body-dark)}
+[data-theme=light] #tracks small {color:#45454a}
+.queue-tools {margin-top:8px;border-top:1px solid #b4844055;padding-top:6px}
+.queue-tools button {font-size:12px;padding:0 7px}
+@media(max-width:420px){#meter{width:16px}#queue-toggle{gap:3px}#song{font-size:11px}}
