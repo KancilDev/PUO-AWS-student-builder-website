@@ -26,6 +26,16 @@
   <link rel='stylesheet' href='assets/css/mission.css'>
   <script defer src='assets/js/mission.js'></script>
   <script defer src="assets/js/battle.js"></script>
+  <meta property="og:title" content="AWS Student Builders · Politeknik Ungku Omar">
+  <meta property="og:description" content="Explore student projects, hands-on AWS labs and events at Campus A in Ipoh.">
+  <meta property="og:image" content="https://puo-aws.vercel.app/assets/img/poster.jpeg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/img/orb-dawn.webp">
+  <link rel="stylesheet" href="assets/css/community.css">
+  <script src="assets/js/ms.js" defer></script>
+  <script src="assets/js/language.js" defer></script>
+  <script src="assets/js/community.js" defer></script>
 </head>
 <body>
   <!-- Remove the white matte while preserving the original logo artwork. -->
@@ -48,6 +58,7 @@
 
   <!-- ============ STICKY NAVIGATION ============ -->
   <header class="site-header" id="siteHeader">
+    <div id="reading" aria-hidden="true"></div>
     <nav class="nav container" aria-label="Main navigation">
       <a href="#hero" class="brand">
         <img src="assets/img/puo-logo.png" alt="Politeknik Ungku Omar" class="brand-logo">
@@ -65,6 +76,7 @@
       </ul>
 
       <div class="nav-actions">
+        <button type="button" id="language" lang="ms" aria-label="Bahasa Melayu">BM</button>
         <a href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By" class="btn btn-primary" target="_blank" rel="noopener">Join Community</a>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
           <i data-lucide="menu" class="icon-menu"></i>
@@ -74,6 +86,8 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
+      <a href="#projects">Student projects</a>
+      <a href="#path">Study plan</a>
       <a href="#about">About</a>
       <a href="#learn">Learn</a>
       <a href="#events">Events</a>
@@ -105,8 +119,8 @@
               Events on Meetup
             </a>
           </div>
-          <audio id="intro" preload="auto" src="assets/audio/star-wars-main.mp3"></audio>
-          <p class="hero-note mono">WANT THE LATEST EVENTS? JOIN THE WHATSAPP COMMUNITY &rarr;</p>
+          <audio id="intro" preload="metadata" src="assets/audio/star-wars-main.mp3"></audio>
+          <nav class="shortcuts" aria-label="Chapter shortcuts"><a href="#projects">Student projects</a><a href="#path">Study plan</a><a href="#collaborate">Collaborate ↗</a></nav>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
@@ -166,7 +180,7 @@
           <a href="#team"><b id="mc-team"></b>Chapter officers</a>
           <a href="#hall-of-fame"><b id="mc-stars"></b>Featured builders</a>
           <a href="#events"><b id="mc-event"></b>Next chapter event</a>
-          <a href="#builder"><b id="mc-builds">0</b>Projects completed here</a>
+          <a href="#builder"><b id="mc-builds">0</b>Diagrams you simulated</a>
         </div>
         <div class="mc-grid">
           <div>
@@ -185,6 +199,7 @@
             <h3>My chapter badges</h3>
             <p>Complete a challenge to keep its badge in this browser. Tap a medal to flip it.</p>
             <div id="medals"></div>
+            <button class="chapter-action" id="record" disabled>Score 5/5 and simulate at least two connections to unlock your record</button>
             <small id="mc-save">Chapter collectibles · No AWS credentials awarded</small>
           </div>
         </div>
@@ -242,22 +257,22 @@
       <div class="container">
         <div class="card-grid">
           <article class="card">
-            <div class="activity-art workshop" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.png" alt=""></div>
+            <div class="activity-art workshop" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.webp" alt=""></div>
             <h3>Workshops</h3>
             <p>Guided, hands-on labs with the AWS console and CLI — from EC2 basics to serverless patterns.</p>
           </article>
           <article class="card">
-            <div class="activity-art race" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.png" alt=""></div>
+            <div class="activity-art race" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.webp" alt=""></div>
             <h3>Hackathons</h3>
             <p>Team-based build sprints where ideas become working prototypes on real AWS infrastructure.</p>
           </article>
           <article class="card">
-            <div class="activity-art atlas" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.png" alt=""></div>
+            <div class="activity-art atlas" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.webp" alt=""></div>
             <h3>Study Jams</h3>
             <p>Structured group study for AWS certifications, with exam prep, quizzes, and shared labs.</p>
           </article>
           <article class="card">
-            <div class="activity-art city" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.png" alt=""></div>
+            <div class="activity-art city" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.webp" alt=""></div>
             <h3>Cloud Projects</h3>
             <p>Chapter projects that ship — members design, deploy, and operate real workloads together.</p>
           </article>
@@ -265,9 +280,54 @@
       </div>
     </section>
 
+    <section id="projects" class="community">
+      <div class="container">
+        <p class="eyebrow">PUO · Project log</p>
+        <h2>Student projects</h2>
+        <div class="log">
+          <div class="index">
+            <button aria-pressed="true" aria-controls="work-0">01 &nbsp; AutoConstruct</button>
+            <button aria-pressed="false" aria-controls="work-1">02 &nbsp; Jimmy Warner Network</button>
+            <button aria-pressed="false" aria-controls="work-2">03 &nbsp; PUO Cloud Lab</button>
+          </div>
+          <div class="work" aria-live="polite">
+            <article id="work-0">
+              <img src="assets/img/ayyman.webp" loading="lazy" alt="" width="56" height="56">
+              <p class="eyebrow">Ayyman Eussoueff</p><h3>AutoConstruct</h3>
+              <p>Ayyman worked on integration, security and reporting for his team’s application. AutoConstruct won first place in Software &amp; Application Development at ICE II JTMK 2026 and gold at SIC-16.</p>
+              <a href="https://ayyman.my/#work">Explore the project ↗</a>
+            </article>
+            <article id="work-1" hidden>
+              <img src="assets/img/hakimi.jpg" loading="lazy" alt="" width="56" height="56">
+              <p class="eyebrow">Muhammad Hakimi</p><h3>Jimmy Warner Network</h3>
+              <p>How do you investigate a security alert? Hakimi founded this prototype to explore that question. Visit his portfolio to see his security work.</p>
+              <a href="https://jimmywarnernetwork.com/">Visit the portfolio ↗</a>
+            </article>
+            <article id="work-2" hidden>
+              <p class="eyebrow">AWS Student Builders PUO</p><h3>PUO Cloud Lab</h3>
+              <p>Our browser lab lets you connect AWS services and follow a photo upload from storage to processing. Save the diagram as JSON to share it with a teammate.</p>
+              <a href="#builder">Open lab ↓</a> · <a href="https://github.com/KancilDev/PUO-AWS-student-builder-website">GitHub ↗</a>
+            </article>
+          </div>
+        </div>
+        <div id="path">
+          <p class="eyebrow">AWS · Study plan</p><h2>Plan your certification</h2>
+          <p>Start with the basics, then choose a track. Tick each task as you go. Progress stays in this browser.</p>
+          <div class="route">
+            <div><a href="https://aws.amazon.com/certification/certified-cloud-practitioner/">Cloud Practitioner ↗</a>
+              <label><input type="checkbox"> Compare four AWS services</label><a href="#learn">Try the quiz ↓</a></div>
+            <div><a href="https://aws.amazon.com/certification/certified-solutions-architect-associate/">Solutions Architect – Associate ↗</a>
+              <label><input type="checkbox"> Trace a photo upload</label><a href="#builder">Diagram challenge ↓</a></div>
+            <div><a href="https://aws.amazon.com/certification/certified-developer-associate/">Developer – Associate ↗</a>
+              <label><input type="checkbox"> Explain how Lambda handles an event</label><a href="https://aws.amazon.com/lambda/">Study Lambda ↗</a></div>
+          </div>
+          <progress max="3" value="0" aria-label="Study progress"></progress> <output>0 / 3</output>
+        </div>
+      </div>
+    </section>
     <section class="section section-light" id="learn" aria-labelledby="learn-title">
       <header class="sky-scene panorama upper">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/lab-orbit.png">
+        <img loading="lazy" decoding="async" alt="" src="assets/img/lab-orbit.webp">
         <div class="container">
           <p class="mono-kicker kicker-dark">AWS &middot; INTERACTIVE LAB</p>
           <h2 id="learn-title">Build a photo gallery on AWS.</h2>
@@ -293,7 +353,7 @@
     </section>
     <section class="section section-slate" id="builder" aria-labelledby="builder-title">
       <header class="sky-scene panorama lower">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/lab-orbit.png">
+        <img loading="lazy" decoding="async" alt="" src="assets/img/lab-orbit.webp">
         <div class="container">
           <p class="mono-kicker kicker-dark">AWS &middot; DESIGN STUDIO</p>
           <h2 id="builder-title">Architecture builder</h2>
@@ -301,6 +361,11 @@
       </header>
       <div class="container">
         <p>Drag a service onto the grid or tap a service and a slot. Select two blocks to connect them. Repeat to remove an arrow.</p>
+        <details class="brief" open>
+          <summary>Challenge · Photo upload</summary>
+          <p>Connect S3 → Lambda → DynamoDB. Run the traffic simulation to check your solution.</p>
+          <output id="challenge-result" role="status"></output>
+        </details>
         <div class="studio">
           <aside class="catalog" aria-label="AWS catalog">
             <label for="find-service">AWS services &amp; features</label>
@@ -379,13 +444,17 @@
             <figcaption class="mono">CHAPTER EVENT POSTER</figcaption>
           </figure>
           <div class="events-copy">
-            <p>
-              Something ships every semester — beginner-friendly study jams, technical
-              workshops, and full hackathon weekends. New events are announced first
-              in the WhatsApp community and published on Meetup.
-            </p>
+            <h3>How to attend</h3>
+            <div class="timeline">
+              <details open><summary>01 · Announcement</summary>
+                <p>Join the chapter WhatsApp group for the announcement.</p></details>
+              <details><summary>02 · Registration</summary>
+                <p>Check Meetup for the confirmed time and RSVP.</p></details>
+              <details><summary>03 · Event day</summary>
+                <p>Follow the venue details in the event listing.</p></details>
+            </div>
             <ul class="event-list">
-              <li><i data-lucide="calendar-days"></i><span>New event drops announced in the WhatsApp community</span></li>
+
               <li><i data-lucide="users"></i><span>Free to join — open to all PUO students</span></li>
               <li><i data-lucide="map-pin"></i><span>Held on Campus A, Politeknik Ungku Omar, Ipoh</span></li>
             </ul>
@@ -400,7 +469,7 @@
 
     <section class="section section-light" id="hall-of-fame" aria-labelledby="honor-title">
       <header class="sky-scene panorama upper">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/crew.png">
+        <img loading="lazy" decoding="async" alt="" src="assets/img/crew.webp">
         <div class="container">
           <p class="mono-kicker kicker-dark">04 &middot; STUDENT ACHIEVEMENTS</p>
           <h2 id="honor-title">Hall of Fame</h2>
@@ -409,7 +478,7 @@
       <div class="container">
         <nav id="constellation" aria-label="Achievement constellation"></nav><div class="honors">
           <article class="honor">
-            <div class="honor-art network" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/honor-sketches.png" alt=""></div>
+            <div class="honor-art network" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/honor-sketches.webp" alt=""></div>
             <div class="honor-top"><img src="assets/img/hakimi.jpg" alt="" width="64" height="64" loading="lazy"><span class="mono">Leadership</span></div>
             <h3>Muhammad Hakimi</h3>
             <h4>AWS Student Builder Group Leader</h4>
@@ -421,7 +490,7 @@
             </div>
           </article>
           <article class="honor">
-            <div class="honor-art crystal" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/emerging-tech.png" alt=""></div>
+            <div class="honor-art crystal" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/emerging-tech.webp" alt=""></div>
             <div class="honor-top"><img src="assets/img/shafiq.png" alt="" width="64" height="64" loading="lazy"><span class="mono">Emerging tech</span></div>
             <h3>Shafiq Arif</h3>
             <h4>ICDL Asia Digital Challenge</h4>
@@ -433,7 +502,7 @@
             </div>
           </article>
           <article class="honor">
-            <div class="honor-art tower" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/honor-sketches.png" alt=""></div>
+            <div class="honor-art tower" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/honor-sketches.webp" alt=""></div>
             <div class="honor-top"><img src="assets/img/ayyman.webp" alt="" width="64" height="64" loading="lazy"><span class="mono">Software development</span></div>
             <h3>Ayyman Eussoueff</h3>
             <h4>AutoConstruct</h4>
@@ -451,7 +520,7 @@
     <!-- ============ TEAM ============ -->
     <section class="section section-slate" id="team">
       <header class="sky-scene panorama lower">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/crew.png">
+        <img loading="lazy" decoding="async" alt="" src="assets/img/crew.webp">
         <div class="container">
           <p class="mono-kicker kicker-dark">05 &middot; CORE TEAM</p>
           <h2>The people behind the builds.</h2>
@@ -519,7 +588,7 @@
     <!-- ============ CONTACT / LOCATION ============ -->
     <section class="section section-light" id="contact">
       <header class="sky-scene panorama upper">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/signal.png">
+        <img loading="lazy" decoding="async" alt="" src="assets/img/signal.webp">
         <div class="container">
           <p class="mono-kicker kicker-dark">06 &middot; FIND US</p>
           <h2>Campus &amp; location.</h2>
@@ -563,7 +632,34 @@
       </div>
     </section>
 
+    <section class="community" id="collaborate">
+      <div class="container log">
+        <div><p class="eyebrow">Campus A · Ipoh</p><h2>Collaborate with us</h2>
+          <p>Propose a joint workshop, a speaker session or a hackathon. Prepare a message here, then paste it into the chapter WhatsApp group. Nothing is sent automatically.</p></div>
+        <form id="proposal">
+          <label>Your name and organisation<input name="who" maxlength="120" required pattern=".*\S.*"></label>
+          <label>What would you like to organise?<textarea name="idea" maxlength="650" rows="3" required></textarea></label>
+          <button class="btn btn-primary">Prepare message</button>
+          <div id="draft" hidden>
+            <textarea aria-label="WhatsApp message" readonly rows="4"></textarea>
+            <button class="chapter-action" type="button">Copy message</button>
+            <a href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By" target="_blank" rel="noopener">Open WhatsApp ↗</a>
+            <output role="status"></output>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
+  <dialog id="certificate">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <p class="eyebrow">AWS Student Builders PUO</p>
+    <h2>Lab completion record</h2>
+    <label>Your name<input maxlength="80" autocomplete="name"></label>
+    <strong id="recipient"></strong>
+    <p>Completed the AWS services quiz with 5/5 and simulated a diagram with at least two connections.</p>
+    <p>Personal learning record based on browser progress. This is not an AWS certification or an official PUO award.</p>
+    <button class="chapter-action" id="print-record" disabled>Print or save PDF</button>
+  </dialog>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer dark-grid">
@@ -581,6 +677,9 @@
         <h4>Quick Links</h4>
         <ul>
           <li><a href="#mission">Mission control</a></li>
+          <li><a href="#projects">Student projects</a></li>
+          <li><a href="#path">Study plan</a></li>
+          <li><a href="#collaborate">Collaborate ↗</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#learn">Learn</a></li>
         <li><a href="#events">Events</a></li>
@@ -611,7 +710,7 @@
     </div>
 
     <div class="panorama lower transmission" aria-hidden="true">
-      <img loading="lazy" decoding="async" alt="" src="assets/img/signal.png">
+      <img loading="lazy" decoding="async" alt="" src="assets/img/signal.webp">
     </div>
     <aside class="partners container" aria-label="Special collaboration partners">
       <h2>Special Collaboration &amp; Partnerships</h2>
@@ -639,7 +738,7 @@
   <div class="music-dock" role="group" aria-label="Website music">
     <div id="queue" hidden>
       <div class="queue-head"><strong>Chapter playlist</strong><button id="close-list" aria-label="Close playlist">×</button></div>
-      <img class="queue-art" src="assets/img/orchestra.png" loading="lazy" decoding="async" width="2172" height="724" alt="">
+      <img class="queue-art" src="assets/img/orchestra.webp" loading="lazy" decoding="async" width="2172" height="724" alt="">
       <div id="tracks"></div>
       <div class="queue-tools">
         <button id="shuffle" aria-pressed="false">Shuffle</button>

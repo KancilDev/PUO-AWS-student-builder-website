@@ -19,7 +19,14 @@
     analyser.smoothingTimeConstant=.64;
     bins=new Uint8Array(analyser.frequencyBinCount);
     const source=contextAudio.createMediaElementSource(audio);
-    source.connect(contextAudio.destination);
+    const fade=contextAudio.createGain();
+    source.connect(fade).connect(contextAudio.destination);
+    audio.addEventListener("playing",()=>{
+      const now=contextAudio.currentTime;
+      fade.gain.cancelScheduledValues(now);
+      fade.gain.setValueAtTime(.01,now);
+      fade.gain.linearRampToValueAtTime(1,now+.32);
+    });
     source.connect(analyser);
     window.chapterAnalyser=analyser;
     for(const event of ["playing","pointerdown","keydown"])document.removeEventListener(event,attach,true);

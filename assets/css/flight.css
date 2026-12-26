@@ -215,7 +215,7 @@ body:not(.running) .reveal { opacity: 1; transform: none; transition: none; }
   pointer-events:none; z-index:-1;
 }
 .sky-scene::before {
-  background:url("../img/sky-chapters.png") 60% top / cover no-repeat;
+  background:url("../img/sky-chapters.webp") 60% top / cover no-repeat;
   height:203%;
 }
 #events .sky-scene::before {top:auto; background-position:50% bottom}
@@ -288,12 +288,12 @@ main #learn.section {padding-top:0}
     --trail:#ffad36;
     --phase:-1s;
     --length:48px;
-    --period:9s;
+    --period:12s;
   }
   :is(.btn,.nav-toggle,.link-row a,#choices button,.studio button,#preview,
       #tracks button,.theme-toggle,.motion-switch) {
     --length:17px;
-    --period:6s;
+    --period:8s;
   }
   :is(.honor,.team-card,.btn,.link-row a,button):nth-child(even),
   .workspace,.map-card,#queue,.motion-switch {--trail:#18c9bd;--phase:-4s}
@@ -374,7 +374,7 @@ main > .section:not(#about) {overflow-x:clip}
 /* Keep the illustrated flight deck visible beside the mobile links. */
 #mobileMenu {
   --veil:linear-gradient(90deg,#050e1bf7 0%,#071322da 36%,#07132222 95%);
-  background:var(--veil),url("../img/orbital-yard.png") 72% center / cover no-repeat #071322;
+  background:var(--veil),url("../img/orbital-yard.webp") 72% center / cover no-repeat #071322;
   max-height:calc(100dvh - var(--header-h) - 72px);
   overflow-y:auto;
   overscroll-behavior:contain;

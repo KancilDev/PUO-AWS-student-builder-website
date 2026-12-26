@@ -60,6 +60,9 @@
   });
   function render(){
     $("mc-builds").textContent=data.projects.length;
+    const record=$("record");
+    record.disabled=!(data.quiz && data.projects.length);
+    if(!record.disabled)record.textContent="Personalise your lab record";
     medals.forEach((row,i)=>{
       const earned=badges[i][4]();
       row.classList.toggle("earned",earned);

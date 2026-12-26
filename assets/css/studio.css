@@ -90,7 +90,7 @@
 #builder::before {
   content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
   background:linear-gradient(rgb(var(--yard) / .92),rgb(var(--yard) / .06) 44%,transparent 83%),
-    url("../img/orbital-yard.png") center bottom / 100% 100% no-repeat;
+    url("../img/orbital-yard.webp") center bottom / 100% 100% no-repeat;
 }
 #builder .studio {
   background:rgb(var(--yard) / .72);

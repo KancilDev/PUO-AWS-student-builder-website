@@ -76,11 +76,11 @@ body:not(.running) :is(.launch-screen,.spark,.meteor,.scout){display:none}
 /* Orbital panorama, with a quiet band beneath the ships for the heading. */
 #mission {position:relative;isolation:isolate;padding-top:0;--battle-height:clamp(260px,29vw,440px);--fade:#091524}
 #mission::before,#orbital-battle {position:absolute;inset:0 0 auto;width:100%;height:var(--battle-height);pointer-events:none;z-index:-1}
-#mission::before {content:"";background:linear-gradient(transparent 57%,#06101fc9 81%,var(--fade)),url("../img/orb-dawn.png") center bottom / max(100%, 740px) 180% #071121}
+#mission::before {content:"";background:linear-gradient(transparent 57%,#06101fc9 81%,var(--fade)),url("../img/orb-dawn.webp") center bottom / max(100%, 740px) 180% #071121}
 #mission .mc-head {min-height:var(--battle-height);align-content:end;padding-bottom:22px}
 #mission .mc-stats {margin-top:0}
 [data-theme=light] #mission {padding-top:0;--fade:#f7f9f2}
-[data-theme=light] #mission::before {background-image:linear-gradient(transparent 54%,#fff7e9ee 76%,var(--fade)),url("../img/orb-dawn.png")}
+[data-theme=light] #mission::before {background-image:linear-gradient(transparent 54%,#fff7e9ee 76%,var(--fade)),url("../img/orb-dawn.webp")}
 @media(max-width:540px){
   #mission .mc-head {flex-direction:column;align-content:start;align-items:start;justify-content:end;gap:6px;padding-bottom:14px}
   #mission #mc-time {margin:0}
@@ -95,11 +95,11 @@ body:not(.running) :is(.launch-screen,.spark,.meteor,.scout){display:none}
   border-radius:18px;
   background:var(--wash),var(--scene) 78% center / cover no-repeat;
 }
-.mc-grid>div:first-child {--scene:url("../img/signal.png");background-size:cover,auto 202%;background-position:center,78% bottom}
-.mc-grid>div:last-child {--scene:url("../img/laurel-hall.png");border-color:#ffc67455}
+.mc-grid>div:first-child {--scene:url("../img/signal.webp");background-size:cover,auto 202%;background-position:center,78% bottom}
+.mc-grid>div:last-child {--scene:url("../img/laurel-hall.webp");border-color:#ffc67455}
 [data-theme=light] .mc-grid>div {--wash:linear-gradient(105deg,#fffaf3fa,#fff9eae3 68%,#fff5db88)}
 #constellation {
-  background:linear-gradient(#04112338,#06142799 48%,#030b19d9),url("../img/orb-dawn.png") center 88% / cover;
+  background:linear-gradient(#04112338,#06142799 48%,#030b19d9),url("../img/orb-dawn.webp") center 88% / cover;
   border:1px solid #85dfec52;
 }
 #constellation a {text-shadow:0 1px 4px #00101f,0 0 10px #00101f}
@@ -116,7 +116,7 @@ body:not(.running) :is(.launch-screen,.spark,.meteor,.scout){display:none}
   z-index:-1;
   pointer-events:none;
   background:linear-gradient(var(--fade),transparent 13%,transparent 80%,var(--fade)),
-    url("../img/mission-observatory.png") center top / 100% 100% no-repeat;
+    url("../img/mission-observatory.webp") center top / 100% 100% no-repeat;
 }
 #mission .mc-stats {
   background:transparent;

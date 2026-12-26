@@ -101,7 +101,7 @@
     if(visible&&!document.hidden&&document.body.classList.contains("running"))frame=requestAnimationFrame(tick);
   }
   new ResizeObserver(()=>{
-    const d=Math.min(devicePixelRatio,2);
+    const d=Math.min(devicePixelRatio,innerWidth<700 ? 1.25 : 2);
     w=canvas.clientWidth;h=canvas.clientHeight;
     canvas.width=w*d;canvas.height=h*d;c.scale(d,d);draw();
   }).observe(canvas);

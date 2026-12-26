@@ -32,7 +32,7 @@
     for (const {target} of entries) {
       const {canvas, ctx} = layers.get(target);
       const height = canvas.clientHeight;
-      const scale = Math.min(devicePixelRatio, 1.5);
+      const scale = Math.min(devicePixelRatio, innerWidth<700 ? 1 : 1.5);
       canvas.width = canvas.clientWidth * scale;
       canvas.height = height * scale;
       ctx.scale(scale, scale);
@@ -111,7 +111,7 @@
   let pulse=0;
   let enabled, frame, last = 0, elapsed = 0;
   function tick(now) {
-    if (now-last >= 32) {
+    if (now-last >= (innerWidth<700 ? 48 : 32)) {
       elapsed += Math.min(now-last, 70)/1000;
       last = now;
       const analyser=window.chapterAnalyser;

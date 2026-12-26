@@ -204,7 +204,7 @@
   const resize=new ResizeObserver(entries=>{
     for(const {target,contentRect:{width:w,height:h}} of entries) {
       const panel=panels.get(target);
-      const dpr=Math.min(devicePixelRatio,2);
+      const dpr=Math.min(devicePixelRatio,innerWidth<700 ? 1.25 : 2);
       panel.w=w; panel.h=h;
       panel.c.canvas.width=w*dpr;
       panel.c.canvas.height=h*dpr;

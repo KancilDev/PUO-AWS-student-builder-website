@@ -35,7 +35,7 @@
 
   /* ---------- Active nav link on scroll ---------- */
   var navLinks = document.querySelectorAll(".nav-links a");
-  var sections = ["about", "activities", "learn", "builder", "events", "hall-of-fame", "team", "contact", "hero"]
+  var sections = ["hero", "mission", "about", "activities", "projects", "learn", "builder", "events", "hall-of-fame", "team", "contact", "collaborate"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
@@ -44,11 +44,13 @@
     var currentId = "hero";
 
     sections.forEach(function (section) {
-      if (pos >= section.offsetTop) {
+      if (pos >= section.getBoundingClientRect().top + window.scrollY) {
         currentId = section.id;
       }
     });
 
+    if (currentId === "builder" || currentId === "projects") currentId = "learn";
+    if (currentId === "collaborate") currentId = "contact";
     navLinks.forEach(function (link) {
       link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
     });

@@ -87,14 +87,14 @@
   --sky: 3 12 23;
   background:
     linear-gradient(90deg,rgb(var(--sky) / .66),rgb(var(--sky) / .45) 43%,transparent 66%),
-    url("../img/orb-dawn.png") center / 100% 100% no-repeat,
+    url("../img/orb-dawn.webp") center / 100% 100% no-repeat,
     rgb(var(--sky));
 }
 [data-theme=light] #hero {
   --sky: 255 249 237;
   background-image:
     linear-gradient(90deg,#fff9ed 0%,#fff9edf5 39%,#fff9ede6 48%,transparent 68%),
-    url("../img/orb-dawn.png");
+    url("../img/orb-dawn.webp");
 }
 #hero > .flight {opacity:.55}
 @media(max-width:860px){
@@ -102,7 +102,7 @@
     --scene-height:clamp(320px,80vw,510px);
     background:
       linear-gradient(rgb(var(--sky)) 8%,transparent 46%) bottom / 100% calc(var(--scene-height) + 8px) no-repeat,
-      url("../img/orb-dawn.png") right bottom / max(100%, var(--scene-height) * 1.95) var(--scene-height) no-repeat,
+      url("../img/orb-dawn.webp") right bottom / max(100%, var(--scene-height) * 1.95) var(--scene-height) no-repeat,
       rgb(var(--sky));
     padding-bottom:clamp(62px,14vw,104px);
   }
@@ -112,12 +112,12 @@
 #events::before {
   content:"";position:absolute;inset:var(--banner) 0 0;z-index:-2;pointer-events:none;
   background:linear-gradient(90deg,transparent 12%,#02091655 60%),
-    url("../img/event-observatory.png") left bottom / cover no-repeat;
+    url("../img/event-observatory.webp") left bottom / cover no-repeat;
 }
 #events #clock-panel {background:rgb(10 19 32 / .77);border-color:#efc88766}
 [data-theme=light] #events::before {
   background-image:linear-gradient(90deg,#fff9ed30,#fff9ede6 47%,#fff9edcc),
-    url("../img/event-observatory.png");
+    url("../img/event-observatory.webp");
 }
 [data-theme=light] #events #clock-panel {background:#fff9ede8}
 #events > .flight {opacity:.5}
@@ -126,16 +126,16 @@
   #events::before {background-position:12% bottom}
   [data-theme=light] #events::before {
     background-image:linear-gradient(#fff9ed24,#fff9edf5 61%,#fff9edef 88%,transparent 97%),
-      url("../img/event-observatory.png");
+      url("../img/event-observatory.webp");
   }
   [data-theme=dark] #events::before {
     background-image:linear-gradient(transparent,#02091666 55%,#020916df 90%,transparent),
-      url("../img/event-observatory.png");
+      url("../img/event-observatory.webp");
   }
 }
 
-#learn {--scene:url("../img/photo-lab.png");--banner:clamp(210px,21vw,350px)}
-#contact {--scene:url("../img/lakeside.png");--banner:clamp(250px,28vw,480px)}
+#learn {--scene:url("../img/photo-lab.webp");--banner:clamp(210px,21vw,350px)}
+#contact {--scene:url("../img/lakeside.webp");--banner:clamp(250px,28vw,480px)}
 :is(#contact,#learn).section {
   --wash:255 249 235; padding-bottom:clamp(130px,14vw,270px);
 }
@@ -155,9 +155,9 @@
   #learn::before {background-position:74% bottom}
 }
 
-#team {--scene:url("../img/team-bridge.png");--banner:clamp(250px,28vw,480px)}
-#activities {--scene:url("../img/canyon.png");--banner:clamp(280px,32vw,530px)}
-#hall-of-fame {--scene:url("../img/laurel-hall.png");--banner:clamp(250px,28vw,480px)}
+#team {--scene:url("../img/team-bridge.webp");--banner:clamp(250px,28vw,480px)}
+#activities {--scene:url("../img/canyon.webp");--banner:clamp(280px,32vw,530px)}
+#hall-of-fame {--scene:url("../img/laurel-hall.webp");--banner:clamp(250px,28vw,480px)}
 :is(#activities,#hall-of-fame,#team).section {padding-bottom:clamp(140px,16vw,300px)}
 :is(#activities,#hall-of-fame,#team)::before {
   content:"";position:absolute;inset:var(--banner) 0 0;pointer-events:none;z-index:-2;
@@ -183,7 +183,7 @@ main > .partners {
 }
 main > .partners::before {
   content:""; position:absolute; inset:0 0 auto; height:max(204%,66.667vw); transform:translateY(-50.2%); z-index:-2;
-  background:var(--veil),url("../img/signal.png") 84% 100% / cover no-repeat;
+  background:var(--veil),url("../img/signal.webp") 84% 100% / cover no-repeat;
   pointer-events:none;
 }
 [data-theme=light] .partners {
@@ -281,7 +281,7 @@ main > .partners::before {
 .queue-art {display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:12px;margin-bottom:9px;border:1px solid #cb984f88}
 
 #queue:not([hidden]) #tracks {
-  background:linear-gradient(90deg,#06101ec9 20%,#06101e8c 67%,#06101e26),url("../img/ensemble.png") right center / auto 100% no-repeat #06101e;
+  background:linear-gradient(90deg,#06101ec9 20%,#06101e8c 67%,#06101e26),url("../img/ensemble.webp") right center / auto 100% no-repeat #06101e;
   border-radius:13px;
 }
 #queue #tracks button {

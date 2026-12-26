@@ -199,6 +199,11 @@
         slots[a].classList.remove("tracing");
         slots[b].classList.remove("tracing");
         if(++step===steps.length){
+          const traced=steps.map(i=>state.edges[i]);
+          const service=i=>services[state.nodes[i]][0];
+          const path=traced.some(([a,b])=>service(a)==="S3" && service(b)==="Lambda" &&
+            traced.some(([from,to])=>from===b && service(to)==="DynamoDB"));
+          $("challenge-result").textContent=path?"Challenge complete · Upload traced.":"Check the direction of both arrows and try again.";
           if(step===state.edges.length && step>=2)document.dispatchEvent(new CustomEvent("project-traced",{detail:JSON.stringify([state.nodes.map(n=>n===null?null:services[n][0]),state.edges])}));
           return resetTrace("Complete · "+step+" of "+state.edges.length+" connections traced.");
         }
@@ -211,6 +216,7 @@
   };
 
   function refresh(message){
+    $("challenge-result").textContent="";
     resetTrace();
     $("hint").textContent=message;
     tools.forEach((t,n)=>t.setAttribute("aria-pressed",String(selected?.type===n)));

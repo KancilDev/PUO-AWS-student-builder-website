@@ -367,7 +367,7 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
   height: 100vh;
   height: 100lvh;
   max-height: 100%;
-  background: url("../img/floating-jedi.png") center 35% / cover no-repeat;
+  background: url("../img/floating-jedi.webp") center 35% / cover no-repeat;
 }
 .about-art::after {
   content: "";
