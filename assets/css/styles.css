@@ -361,6 +361,30 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 
 .about-copy p { font-size: 16px; margin-bottom: 16px; max-width: 62ch; }
 
+#about h2 { text-wrap: balance; }
+#about h3 { margin: 28px 0 12px; color: var(--ink); font-size: 22px; }
+.about-topics, .about-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  column-gap: 40px;
+}
+.about-topics { margin: 18px 0 8px; padding: 0; list-style: none; }
+.about-topics li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--ink);
+}
+.about-topics li::before {
+  content: "";
+  flex: 0 0 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
 .about-figure {
   border: 1px solid var(--border-light);
   border-radius: 8px;
