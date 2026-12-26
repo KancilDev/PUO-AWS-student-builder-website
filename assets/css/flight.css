@@ -337,3 +337,13 @@ main > .section:not(#about) {overflow-x:clip}
 }
 .activity-art:is(.race,.city) img {left:auto;right:0}
 .activity-art:is(.atlas,.city) img {top:auto;bottom:0}
+
+.honor-art {
+  position:relative; overflow:hidden; aspect-ratio:2/1; flex:none;
+  margin:-21px -21px 20px; border-radius:11px;
+}
+.honor-art img {
+  position:absolute; width:101%; max-width:none; height:303%; left:-.5%; top:0;
+}
+.honor-art.crystal img {top:-101.5%}
+.honor-art.tower img {top:auto;bottom:0}
