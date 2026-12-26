@@ -370,3 +370,22 @@ main > .section:not(#about) {overflow-x:clip}
   .running :is(.card,.honor,.team-card):hover {rotate:var(--tilt,0deg)}
   .running :is(.card,.honor,.team-card):hover .prism {opacity:1}
 }
+
+/* Keep the illustrated flight deck visible beside the mobile links. */
+#mobileMenu {
+  --veil:linear-gradient(90deg,#050e1bf7 0%,#071322da 36%,#07132222 95%);
+  background:var(--veil),url("../img/orbital-yard.png") 72% center / cover no-repeat #071322;
+  max-height:calc(100dvh - var(--header-h) - 72px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  border-bottom:1px solid #ffc56f80;
+}
+#mobileMenu a {flex:none;color:#fff6e5;border-color:#ffcf842e}
+#mobileMenu a:not(.btn)::before {content:"✦";display:inline-block;margin-right:14px;color:#ffd288;text-shadow:0 0 9px #ffbd53}
+.running #mobileMenu a:not(.btn)::before {animation:beacon 2s ease-in-out alternate infinite}
+.running #mobileMenu a:nth-child(even)::before {animation-delay:-1.4s}
+#mobileMenu a:not(.btn):is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:5px}
+[data-theme=light] #mobileMenu {--veil:linear-gradient(90deg,#fffaf1ff,#fff8eae6 42%,#ffeed422 98%)}
+[data-theme=light] #mobileMenu a {color:#152535;border-color:#162c4933}
+[data-theme=light] #mobileMenu a:not(.btn)::before {color:#935100}
+#mobileMenu .btn.btn-primary {color:#101723;background:#ffc46c}
