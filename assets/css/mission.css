@@ -85,3 +85,25 @@ body:not(.running) :is(.launch-screen,.spark,.meteor,.scout){display:none}
   #mission .mc-head {flex-direction:column;align-content:start;align-items:start;justify-content:end;gap:6px;padding-bottom:14px}
   #mission #mc-time {margin:0}
 }
+
+/* Mission illustrations share the chapter's painted space environments. */
+#mission .mc-grid {gap:clamp(16px,2vw,30px);align-items:stretch}
+.mc-grid>div {
+  --wash:linear-gradient(105deg,#041221f7,#061422cd 60%,#09182770);
+  padding:clamp(16px,2.2vw,32px);
+  border:1px solid #6cd4df45;
+  border-radius:18px;
+  background:var(--wash),var(--scene) 78% center / cover no-repeat;
+}
+.mc-grid>div:first-child {--scene:url("../img/signal.png");background-size:cover,auto 202%;background-position:center,78% bottom}
+.mc-grid>div:last-child {--scene:url("../img/laurel-hall.png");border-color:#ffc67455}
+[data-theme=light] .mc-grid>div {--wash:linear-gradient(105deg,#fffaf3fa,#fff9eae3 68%,#fff5db88)}
+#constellation {
+  background:linear-gradient(#04112338,#06142799 48%,#030b19d9),url("../img/orb-dawn.png") center 88% / cover;
+  border:1px solid #85dfec52;
+}
+#constellation a {text-shadow:0 1px 4px #00101f,0 0 10px #00101f}
+@media(max-width:540px){
+  #mission .mc-grid>div {flex-basis:100%}
+  #mission .mc-grid select {max-width:100%;font-size:14px}
+}
