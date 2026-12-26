@@ -93,3 +93,21 @@
       url("../img/signal.webp") 80% bottom / auto 205% no-repeat var(--sheet);
   }
 }
+
+/* Certification roadmap */
+#path {
+  --roadmap-tint: 4 14 30;
+  background:
+    linear-gradient(95deg, rgb(var(--roadmap-tint) / .82), transparent 86%),
+    linear-gradient(rgb(var(--roadmap-tint) / .2), rgb(var(--roadmap-tint) / .78) 57%, rgb(var(--roadmap-tint) / .54)),
+    url("../img/laurel-hall.webp") 78% bottom / cover no-repeat var(--sheet);
+}
+#path > .flight {opacity:.35}
+[data-theme=light] #path {--roadmap-tint: 255 250 238}
+@media(max-width:760px){
+  #path {
+    background:
+      linear-gradient(90deg, rgb(var(--roadmap-tint) / .91), rgb(var(--roadmap-tint) / .56)),
+      url("../img/laurel-hall.webp") 83% bottom / cover no-repeat var(--sheet);
+  }
+}
