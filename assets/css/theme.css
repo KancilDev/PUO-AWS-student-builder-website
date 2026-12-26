@@ -81,3 +81,29 @@
 .music-dock, #queue {transition:border-color 160ms ease}
 .music-dock.scrolling, .music-dock.scrolling #queue {border-color:transparent;transition:none}
 @media(prefers-reduced-motion:reduce){.music-dock,#queue{transition:none}}
+
+/* Keep the painted sunrise under the live globe as the grid stacks. */
+#hero {
+  --sky: 3 12 23;
+  background:
+    linear-gradient(90deg,rgb(var(--sky) / .66),rgb(var(--sky) / .45) 43%,transparent 66%),
+    url("../img/orb-dawn.png") center / 100% 100% no-repeat,
+    rgb(var(--sky));
+}
+[data-theme=light] #hero {
+  --sky: 255 249 237;
+  background-image:
+    linear-gradient(90deg,#fff9ed 0%,#fff9edf5 39%,#fff9ede6 48%,transparent 68%),
+    url("../img/orb-dawn.png");
+}
+#hero > .flight {opacity:.55}
+@media(max-width:860px){
+  #hero, [data-theme=light] #hero {
+    --scene-height:clamp(320px,80vw,510px);
+    background:
+      linear-gradient(rgb(var(--sky)) 8%,transparent 46%) bottom / 100% calc(var(--scene-height) + 8px) no-repeat,
+      url("../img/orb-dawn.png") right bottom / max(100%, var(--scene-height) * 1.95) var(--scene-height) no-repeat,
+      rgb(var(--sky));
+    padding-bottom:clamp(62px,14vw,104px);
+  }
+}
