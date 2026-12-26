@@ -279,3 +279,18 @@ main > .partners::before {
 }
 @keyframes partner-scroll {to{transform:translateX(calc(-100% / 3))}}
 .queue-art {display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:12px;margin-bottom:9px;border:1px solid #cb984f88}
+
+#queue:not([hidden]) #tracks {
+  background:linear-gradient(90deg,#06101ec9 20%,#06101e8c 67%,#06101e26),url("../img/ensemble.png") right center / auto 100% no-repeat #06101e;
+  border-radius:13px;
+}
+#queue #tracks button {
+  color:#fffbf1;
+  background:linear-gradient(90deg,#11213694 25%,#08142573 70%,transparent);
+  text-shadow:0 1px 3px #000,0 0 5px #081221;
+  padding-right:14%;
+}
+#queue #tracks small {color:#dce6ef}
+#queue #tracks button[aria-current=true] {color:#ffd185;background:linear-gradient(100deg,#613910a6,transparent)}
+#queue #tracks button[aria-current=true] span {text-shadow:none}
+#queue #tracks button:is(:hover,:focus-visible) {background-color:#17314e88}
