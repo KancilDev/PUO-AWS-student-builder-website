@@ -22,7 +22,7 @@
   const tracks=[
     ["AWS Chapter Intro","PUO","intro"],
     ["Pumped Up Kicks","Foster the People","pumped-up-kicks"],
-    ["You Make My Dreams","Daryl Hall & John Oates","you-make-my-dreams"],
+    ["You Make My Dreams (Come True)","Daryl Hall & John Oates","you-make-my-dreams"],
     ["Ordinary (Wedding Version)","Alex Warren","ordinary-wedding"],
     ["Earned It","The Weeknd","earned-it"]
   ];
@@ -30,7 +30,9 @@
   const history=[];
   const list=tracks.map(([name,artist],i)=>{
     const button=document.createElement("button");
-    button.textContent=(i+1)+"   "+name;
+    const number=document.createElement("span");
+    number.textContent=String(i+1).padStart(2,"0");
+    button.append(number,name);
     const credit=document.createElement("small");
     credit.textContent=artist;
     button.append(credit);
