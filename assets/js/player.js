@@ -52,7 +52,7 @@
     $("song").textContent=tracks[index][0];
     $("queue-toggle").setAttribute("aria-label","Playlist · "+tracks[index][0]);
     list.forEach((b,i)=>b.setAttribute("aria-current",String(index===i)));
-    $("play-song").textContent=audio.paused?"▶":"Ⅱ";
+
     $("play-song").setAttribute("aria-label",audio.paused?"Play":"Pause");
     document.body.classList.toggle("playing",!audio.paused);
   }
