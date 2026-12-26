@@ -96,17 +96,6 @@ body:not(.running) .t-cursor { animation: none; }
 }
 @keyframes sweep { to { background-position: -183% 0; } }
 
-/* About: levitating building blocks with a changing shadow. */
-.about-figure { position: relative; overflow: hidden; }
-.about-figure img { max-width: 100%; object-fit: contain; }
-.running .in-view .about-figure img { animation: hover-blocks 4s ease-in-out infinite; }
-.running .in-view .about-figure::after {
-  content: ""; position: absolute; bottom: 6px; width: 66%; height: 16px;
-  background: radial-gradient(ellipse,#18396144,transparent 70%);
-  animation: ground 4s ease-in-out infinite;
-}
-@keyframes hover-blocks { 50% { translate: 0 -13px; rotate: 1.5deg; } }
-@keyframes ground { 50% { scale: .65; opacity: .48; } }
 .running .in-view .badge { animation: badge-hop 3s ease-in-out var(--delay,0s) infinite; }
 @keyframes badge-hop { 15% { translate: 0 -5px; } 30% { translate: 0; } }
 

@@ -346,12 +346,7 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 .section p { color: var(--body-light); }
 
 /* ---------- About ---------- */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 56px;
-  align-items: center;
-}
+#about .about-intro p { max-width: 82ch; }
 
 .about-copy p { font-size: 16px; margin-bottom: 16px; max-width: 62ch; }
 
@@ -378,17 +373,6 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
   border-radius: 50%;
   background: var(--orange);
 }
-
-.about-figure {
-  border: 1px solid var(--border-light);
-  border-radius: 8px;
-  background: var(--white);
-  padding: 24px;
-  display: flex;
-  justify-content: center;
-}
-
-.about-figure img { max-height: 320px; width: auto; }
 
 .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 
@@ -667,7 +651,6 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .terminal-card { margin: 0 auto; }
-  .about-grid { grid-template-columns: 1fr; }
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
   .events-grid { grid-template-columns: 1fr; }

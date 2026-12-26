@@ -59,7 +59,7 @@
 
   /* ---------- Subtle reveal on scroll ---------- */
   var revealTargets = document.querySelectorAll(
-    ".card, .honor, .team-card, .poster-card, .about-figure, .events-copy, .contact-info, .map-card, .terminal-card"
+    ".card, .honor, .team-card, .poster-card, .events-copy, .contact-info, .map-card, .terminal-card"
   );
 
   if ("IntersectionObserver" in window) {
