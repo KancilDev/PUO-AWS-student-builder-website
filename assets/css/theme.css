@@ -176,10 +176,18 @@
   --veil:linear-gradient(#030b19ba, #030b1928 70%, #030b1970);
   position:relative; isolation:isolate; max-width:none;
   padding-block:36px clamp(64px,7vw,120px);color:#ffda99;
-  background:var(--veil),url("../img/orb-dawn.png") center bottom / cover no-repeat;
+}
+main > .partners {
+  overflow:clip;
+  background:#081729;
+}
+main > .partners::before {
+  content:""; position:absolute; inset:0 0 auto; height:max(204%,66.667vw); transform:translateY(-50.2%); z-index:-2;
+  background:var(--veil),url("../img/signal.png") 84% 100% / cover no-repeat;
+  pointer-events:none;
 }
 [data-theme=light] .partners {
-  --veil:linear-gradient(#fff9edfa,#fff9edaa 36%,#fff9ed0a 86%);
+  --veil:linear-gradient(#fff9edfa 55%,#fff9edaa 72%,#fff9ed44);
   color:#613b10;
 }
 .partners > .flight {opacity:.6}
