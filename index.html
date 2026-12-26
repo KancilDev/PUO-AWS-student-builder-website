@@ -23,6 +23,8 @@
   <script defer src="assets/js/aws-icons.js"></script>
   <script defer src="assets/js/export.js"></script>
   <script defer src="assets/js/studio.js"></script>
+  <link rel='stylesheet' href='assets/css/mission.css'>
+  <script defer src='assets/js/mission.js'></script>
 </head>
 <body>
   <!-- Remove the white matte while preserving the original logo artwork. -->
@@ -154,6 +156,38 @@
       </div>
     </aside>
     <!-- ============ ABOUT ============ -->
+    <aside id="mission" aria-labelledby="mission-title">
+      <div class="container">
+        <div class="mc-head"><h2 id="mission-title">Mission control</h2><time id="mc-time"></time></div>
+        <div class="mc-stats">
+          <a href="#team"><b id="mc-team"></b>Chapter officers</a>
+          <a href="#hall-of-fame"><b id="mc-stars"></b>Featured builders</a>
+          <a href="#events"><b id="mc-event"></b>Next chapter event</a>
+          <a href="#builder"><b id="mc-builds">0</b>Projects completed here</a>
+        </div>
+        <div class="mc-grid">
+          <div>
+            <h3>From Ipoh to the world</h3>
+            <svg id="mc-map" viewBox="0 10 360 155" role="img" aria-label="Illustrative routes from PUO to selected AWS Regions">
+              <defs><pattern id="land" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#65c4c3"/></pattern></defs>
+              <path fill="url(#land)" d="M10 25L38 19 56 21 78 14 98 19 92 32 115 36 99 46 100 56 85 63 78 61 91 78 75 70 60 52 54 39 40 31 17 37Z M105 10L155 10 135 28 125 31Z M99 78L112 77 128 86 145 94 135 113 124 121 112 146 107 131 109 111 99 101 96 90Z M163 66L176 54 193 56 211 59 223 78 232 79 219 94 216 108 207 124 196 125 189 101 191 92 184 85 170 86 162 77Z M174 52L180 41 193 36 185 31 203 19 221 25 244 19 281 14 310 22 344 21 357 27 338 35 336 49 322 40 308 58 298 68 288 68 286 80 280 74 284 89 275 78 270 66 258 82 250 67 240 62 226 74 216 60 204 51 194 47 187 52 182 46Z M311 59L323 44 321 54Z M275 91L290 98 303 99 292 95Z M288 87L299 82 298 94 289 94Z M312 90L332 94 326 100Z M293 112L311 102 318 106 323 100 334 117 330 128 320 129 308 122 294 125Z M347 138L356 128 354 135Z M225 105L231 100 228 116 224 114Z"/>
+              <g id="mc-routes"></g>
+              <circle cx="281" cy="85" r="3" fill="#ffbd58"/>
+            </svg>
+            <label>AWS Region <select id="mc-region"></select></label>
+            <p id="mc-local"></p>
+            <small>Illustrative routes from PUO · Local time at destination</small>
+          </div>
+          <div>
+            <h3>My chapter badges</h3>
+            <p>Complete a challenge to keep its badge in this browser. Tap a medal to flip it.</p>
+            <div id="medals"></div>
+            <small id="mc-save">Chapter collectibles · No AWS credentials awarded</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
     <section class="section section-light" id="about">
       <div class="about-art" aria-hidden="true"></div>
       <div class="container">
@@ -370,7 +404,7 @@
         </div>
       </header>
       <div class="container">
-        <div class="honors">
+        <nav id="constellation" aria-label="Achievement constellation"></nav><div class="honors">
           <article class="honor">
             <div class="honor-art network" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/honor-sketches.png" alt=""></div>
             <div class="honor-top"><img src="assets/img/hakimi.jpg" alt="" width="64" height="64" loading="lazy"><span class="mono">Leadership</span></div>
@@ -543,6 +577,7 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul>
+          <li><a href="#mission">Mission control</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#learn">Learn</a></li>
         <li><a href="#events">Events</a></li>

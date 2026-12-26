@@ -57,6 +57,7 @@
         if(locked)return;
         locked=true;
         if(i===answer) score++;
+        if(score===questions.length)document.dispatchEvent(new Event("perfect-quiz"));
         for(const b of choices.children)b.disabled=true;
         choices.children[answer].className="correct";
         if(i!==answer)option.className="wrong";

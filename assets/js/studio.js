@@ -198,7 +198,10 @@
       if(progress===1){
         slots[a].classList.remove("tracing");
         slots[b].classList.remove("tracing");
-        if(++step===steps.length)return resetTrace("Complete · "+step+" of "+state.edges.length+" connections traced.");
+        if(++step===steps.length){
+          if(step===state.edges.length && step>=2)document.dispatchEvent(new CustomEvent("project-traced",{detail:JSON.stringify([state.nodes.map(n=>n===null?null:services[n][0]),state.edges])}));
+          return resetTrace("Complete · "+step+" of "+state.edges.length+" connections traced.");
+        }
         began=now;
       }
       frame=requestAnimationFrame(tick);

@@ -97,7 +97,7 @@
       const py=h*((i*.3971)%1)+8*Math.cos(t*.35+i);
       c.globalAlpha=(dark?.8:.32)*(.55+.45*Math.cos(i+t*1.3));
       c.fillStyle=i%3?gold:'#52cec8';
-      const r=i%9===0?5:1.05;
+      const r=(i%9===0?5:1.05)*(1+pulse*pulse);
       c.beginPath();
       for(let j=0;j<8;j++){
         const d=j%2?r*.28:r;
@@ -107,11 +107,16 @@
     }
     c.globalAlpha=1;
   }
+  const spectrum=new Uint8Array(256);
+  let pulse=0;
   let enabled, frame, last = 0, elapsed = 0;
   function tick(now) {
     if (now-last >= 32) {
       elapsed += Math.min(now-last, 70)/1000;
       last = now;
+      const analyser=window.chapterAnalyser;
+      analyser?.getByteFrequencyData(spectrum);
+      pulse+=((analyser?(spectrum[1]+spectrum[3])/510:0)-pulse)*.35;
       visible.forEach(area => paint(area, elapsed));
     }
     frame = requestAnimationFrame(tick);

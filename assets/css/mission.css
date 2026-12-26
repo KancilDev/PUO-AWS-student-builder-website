@@ -1,0 +1,74 @@
+#mission {padding:clamp(32px,5vw,80px) 0;background:radial-gradient(ellipse at 18% 55%,#103442,transparent 65%),#080e19;color:#eefaff;scroll-margin-top:85px}
+#mission :is(h2,h3,p,a) {color:inherit;margin:0}
+#mission h2 {font:italic clamp(32px,4vw,58px) Georgia,serif}
+#mission h3 {font-size:21px;margin-bottom:14px}
+.mc-head,.mc-stats,.mc-grid {display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+#mission time,#mission #mc-local {font:600 13px monospace;color:#6de6dd;letter-spacing:.08em;margin:12px 0}
+.mc-head {justify-content:space-between}
+.mc-stats {margin:26px 0;align-items:stretch;gap:1px;border-radius:16px;overflow:hidden;background:#74cccd38}
+#mission .mc-stats a {flex:1 1 20%;display:grid;align-content:space-between;gap:9px;background:#0c1827;padding:clamp(13px,2vw,25px);font-size:14px;text-decoration:none}
+#mission .mc-stats a:hover {background:#162a40}
+.mc-stats b {color:#ffcb80;font-size:clamp(19px,2vw,27px);line-height:1.15}
+.mc-grid {align-items:start;gap:clamp(32px,6vw,80px)}
+.mc-grid>div {flex:1 1 330px;min-width:0}
+#mc-map {width:100%;display:block;margin-bottom:12px}
+#mc-routes path {stroke:#96ffff75;stroke-width:.65;fill:none}
+#mc-routes circle {fill:#a9ecec}
+#mc-routes .chosen {stroke:#ffc678;stroke-width:1.4;fill:none}
+#mc-routes circle.chosen {fill:white}
+.running #mc-routes path {stroke-dasharray:5 3;animation:signal 1.4s linear infinite}
+@keyframes signal {to{stroke-dashoffset:8}}
+#mission select {background:#12253a;color:white;border:1px solid #568183;padding:9px;border-radius:8px;font:inherit}
+#mission small,#mission p {color:#b8ccd7;font-size:14px}
+#medals>div {display:flex;align-items:center;gap:18px;border-bottom:1px solid #63899e55;padding:17px 0;perspective:500px}
+#medals {margin-bottom:14px}
+#mission #medals a {font-size:14px;text-decoration:none}
+#mission #medals a:hover {text-decoration:underline}
+#medals strong {font-size:16px}
+#medals em {color:#69e3de}
+#medals button {display:block;flex:none;border:none;padding:0;background:none;cursor:pointer}
+#medals span {display:block;width:60px;height:60px;transform-style:preserve-3d;transform:rotateY(-18deg)}
+.running #medals span {transition:transform .7s}
+#medals [aria-pressed=true] span {transform:rotateY(196deg)}
+#medals i {position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:32px Georgia;color:#ebffff;backface-visibility:hidden;background:linear-gradient(135deg,#7492a7,#102436 65%);border:4px double #acdcf6;box-shadow:3px 1px #467188}
+#medals i+i {transform:rotateY(180deg);font:bold 14px monospace}
+#medals .earned i {background:linear-gradient(135deg,#fffacf,#ffba46 50%,#bf6912);color:#492907;border-color:#ffedac;box-shadow:3px 1px #b87a30,0 0 20px #ffc86250}
+#constellation {display:flex;position:relative;margin:0 auto 32px;background:radial-gradient(ellipse at 50% 0,#164053,#080f1b);border-radius:18px;padding:22px 0;align-items:start}
+#constellation a {text-align:center;flex:1;color:#e7faff;text-decoration:none;font:600 clamp(12px,1.3vw,17px) sans-serif;position:relative;padding:4px}
+#constellation a:nth-child(2){margin-top:24px}
+#constellation a:before {content:"✦";display:block;font-size:34px;line-height:42px;color:#79eee9;text-shadow:0 0 15px currentColor}
+#constellation a:is(:hover,.visited):before {color:#ffbd52}
+#constellation a:not(:last-child):after {content:"";position:absolute;width:calc(100% - 42px);left:calc(50% + 21px);top:25px;height:24px;background:linear-gradient(to top right,transparent 48%,#76e2e7 50%,transparent 52%)}
+#constellation a:nth-child(2):after {transform:scaleY(-1);top:1px}
+.running #constellation a:before {animation:beacon 2s alternate infinite}
+@keyframes beacon {to{transform:scale(.8);opacity:.72}}
+.honor {scroll-margin-top:90px}
+.launch-screen {position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse,#10273a,#02050b 62%);display:grid;justify-items:center;align-content:center;color:#ffe5b9;font:600 13px monospace;letter-spacing:.14em;animation:arrival 1.55s both}
+.launch-screen img {width:126px;mix-blend-mode:screen}
+.launch-screen button {position:absolute;bottom:12%;color:white;background:#101d2a;border:1px solid #ffffff65;border-radius:30px;padding:10px 24px;cursor:pointer}
+@keyframes arrival {0%,70%{opacity:1}100%{opacity:0}}
+.scout,.spark,.meteor {position:fixed;pointer-events:none;z-index:12;filter:drop-shadow(0 0 5px #40dbea)}
+.scout {width:26px;top:90px;right:5px}
+.spark {width:4px;height:4px;border-radius:50%;background:#65ffef;box-shadow:5px -4px 2px #ffb741;animation:dust .48s forwards}
+.meteor {width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff3ca);animation:meteor 1.15s forwards}
+@keyframes dust {to{transform:translate(-7px,19px) scale(0);opacity:0}}
+@keyframes meteor {from{opacity:0;transform:rotate(28deg)}30%{opacity:.85}to{opacity:0;transform:translate(45vw,24vw) rotate(28deg)}}
+body:not(.running) :is(.launch-screen,.spark,.meteor,.scout){display:none}
+@media(max-width:720px){
+  #mission .mc-stats a {flex-basis:45%}
+  .scout {width:15px;right:1px}
+}
+#mc-routes .target {cursor:pointer;fill:transparent;stroke:none}
+#mc-routes .target:hover {fill:#ffbc6133}
+[data-theme=light] #mission {background:radial-gradient(ellipse at 20% 50%,#d6f1f1,transparent 70%),#fff7eb;color:#172b3c}
+[data-theme=light] #mission .mc-stats a {background:#fffaf2}
+[data-theme=light] #mission .mc-stats a:hover {background:#ffedcf}
+[data-theme=light] #mission .mc-stats b {color:#934300}
+[data-theme=light] #mission :is(time,#mc-local,em) {color:#006a69}
+[data-theme=light] #mission :is(small,p) {color:#354758}
+[data-theme=light] #mission select {background:white;color:#102436}
+[data-theme=light] #mc-map #land circle {fill:#418388}
+[data-theme=light] #mc-routes path {stroke:#2b6179}
+[data-theme=light] #mc-routes .chosen:not(.target) {stroke:#b95100}
+[data-theme=light] #mc-routes circle:not(.target) {fill:#123445}
+@media(max-width:720px){#mission {padding-bottom:84px}}
