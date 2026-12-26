@@ -346,7 +346,29 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 .section p { color: var(--body-light); }
 
 /* ---------- About ---------- */
-#about .about-intro p { max-width: 82ch; }
+#about {
+  --paper: 255 255 255;
+  --art-size: min(54vw, 740px);
+  --art-right: max(0px, 50vw - 740px);
+  background:
+    linear-gradient(to bottom, transparent 68%, rgb(var(--paper)) 100%) right top / 100% var(--art-size) no-repeat,
+    linear-gradient(to right, rgb(var(--paper)) 0%, rgb(var(--paper) / .96) 18%, transparent 50%, transparent 88%, rgb(var(--paper)) 100%) right var(--art-right) top / var(--art-size) var(--art-size) no-repeat,
+    url("../img/floating-jedi.png") right var(--art-right) top / var(--art-size) auto no-repeat,
+    rgb(var(--paper));
+}
+[data-theme=dark] #about { --paper: 12 13 17; }
+#about .about-intro, #about h2 { width: 54%; }
+#about .about-intro { min-height: calc(var(--art-size) - 210px); }
+@media (max-width: 900px) {
+  #about {
+    --art-size: 100vw;
+    padding-top: 80vw;
+    background-image:
+      linear-gradient(to bottom, transparent 52%, rgb(var(--paper) / .96) 80%, rgb(var(--paper)) 100%),
+      none, url("../img/floating-jedi.png");
+  }
+  #about .about-intro, #about h2 { width: 100%; min-height: 0; }
+}
 
 .about-copy p { font-size: 16px; margin-bottom: 16px; max-width: 62ch; }
 
