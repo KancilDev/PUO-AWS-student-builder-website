@@ -11,7 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/flight.css">
-  <script defer src="assets/js/flight.js"></script>
+  <script defer src='assets/js/warp.js'></script>
+  <script defer src='assets/js/flight.js'></script>
   <script defer src="assets/js/sky.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css">
   <script src="assets/js/theme.js"></script>
@@ -292,6 +293,10 @@
             </div>
             <div id="board" role="group" aria-label="Architecture grid">
               <svg id="routes" aria-hidden="true"></svg>
+            </div>
+            <div class="tools traffic">
+              <button type="button" id="simulate">Simulate traffic</button>
+              <span id="trace" role="status"></span>
             </div>
             <div class="tools">
               <button id="full-gallery">Full gallery</button>

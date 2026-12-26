@@ -147,7 +147,68 @@
       svg.append(path);
     }
   }
+  const simulate=$("simulate"), trace=$("trace"), svg=$("routes");
+  let frame=null;
+  function resetTrace(message){
+    cancelAnimationFrame(frame);
+    frame=null;
+    svg.querySelector("circle")?.remove();
+    slots.forEach(s=>s.classList.remove("tracing"));
+    simulate.textContent="Simulate traffic";
+    simulate.disabled=!state.edges.length;
+    trace.textContent=message || (simulate.disabled ? "Connect two blocks to begin." : "Select a starting block or trace all connections.");
+  }
+  simulate.onclick=()=>{
+    if(frame!==null)return resetTrace("Simulation stopped.");
+    // Expand each source once, including cycles and separate components.
+    const incoming=new Set(state.edges.map(e=>e[1]));
+    const sources=state.edges.map(e=>e[0]);
+    const starts=selected?.from!=null?[selected.from]:sources.filter(i=>!incoming.has(i)).concat(sources);
+    const seen=new Set(), steps=[];
+    for(const start of starts){
+      const queue=[start];
+      for(const node of queue){
+        if(seen.has(node))continue;
+        seen.add(node);
+        state.edges.forEach(([a,b],index)=>{
+          if(a===node){steps.push(index);queue.push(b);}
+        });
+      }
+    }
+    if(!steps.length)return resetTrace("No outgoing arrows from this block.");
+    const dot=document.createElementNS(svg.namespaceURI,"circle");
+    dot.setAttribute("r",4);
+    dot.setAttribute("fill","#45edda");
+    let step=0, began=performance.now();
+    function tick(now){
+      const index=steps[step], [a,b]=state.edges[index];
+      const progress=Math.min(1,Math.max(0,(now-began)/1150));
+      if(!slots[a].classList.contains("tracing")){
+        slots[a].classList.add("tracing");
+        slots[b].classList.add("tracing");
+        trace.textContent=(step+1)+" / "+steps.length+" · "+label(a)+" → "+label(b);
+      }
+      if(document.body.classList.contains("running")){
+        const path=svg.children[index+1]; // First child holds the arrow marker.
+        const point=path.getPointAtLength(path.getTotalLength()*progress);
+        if(!dot.isConnected)svg.append(dot);
+        dot.setAttribute("cx",point.x);
+        dot.setAttribute("cy",point.y);
+      }else dot.remove();
+      if(progress===1){
+        slots[a].classList.remove("tracing");
+        slots[b].classList.remove("tracing");
+        if(++step===steps.length)return resetTrace("Complete · "+step+" of "+state.edges.length+" connections traced.");
+        began=now;
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    simulate.textContent="Stop simulation";
+    frame=requestAnimationFrame(tick);
+  };
+
   function refresh(message){
+    resetTrace();
     $("hint").textContent=message;
     tools.forEach((t,n)=>t.setAttribute("aria-pressed",String(selected?.type===n)));
     while(slots.length>state.nodes.length)slots.pop().remove();

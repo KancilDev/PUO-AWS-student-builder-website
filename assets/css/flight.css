@@ -357,3 +357,16 @@ main > .section:not(#about) {overflow-x:clip}
     background:linear-gradient(90deg,#030914d6,#03091494 65%,#03091440);
   }
 }
+
+.jump-sky {position:fixed;inset:0;pointer-events:none;z-index:9999;width:100%;height:100%}
+.traffic {align-items:center;font-size:.9rem}
+#trace {flex:1 1 14rem;overflow-wrap:anywhere}
+#board button.tracing {box-shadow:inset 0 0 0 2px #16b9ac,0 0 16px #16b9ac44}
+#routes circle {filter:drop-shadow(0 0 4px #12acaa)}
+.prism {position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;
+  background:radial-gradient(ellipse at var(--spot,center),#77faff33,transparent 36%,#ae8aff12 51%,transparent 68%);
+  transition:opacity .25s}
+@media (hover:hover) and (pointer:fine) {
+  .running :is(.card,.honor,.team-card):hover {rotate:var(--tilt,0deg)}
+  .running :is(.card,.honor,.team-card):hover .prism {opacity:1}
+}
