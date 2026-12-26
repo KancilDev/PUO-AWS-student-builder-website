@@ -1,4 +1,20 @@
 (() => {
+  // Repeat one set at a time so the last frame matches the first.
+  for (const grid of document.querySelectorAll(".partner-grid")) {
+    const viewport = document.createElement("div");
+    const belt = document.createElement("div");
+    viewport.className = "partner-window";
+    belt.className = "partner-belt";
+    grid.replaceWith(viewport);
+    viewport.append(belt);
+    belt.append(grid);
+    for (let n = 0; n < 2; n++) {
+      const copy = grid.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      for (const link of copy.querySelectorAll("a")) link.tabIndex = -1;
+      belt.append(copy);
+    }
+  }
   const preference = matchMedia("(prefers-reduced-motion: reduce)");
   const button = document.createElement("button");
   button.className = "motion-switch";

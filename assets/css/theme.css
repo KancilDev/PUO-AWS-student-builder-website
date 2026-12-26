@@ -245,6 +245,28 @@
 }
 .partner-grid a:is(:hover,:focus-visible) {border-color:var(--brand);box-shadow:0 0 20px color-mix(in srgb,var(--brand) 30%,transparent)}
 @media(max-width:760px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-.running .partners.in-view .partner-grid img {animation:partner-float 3.8s ease-in-out infinite alternate}
-.running .partners.in-view .partner-grid a:nth-child(even) img {animation-delay:-3.8s}
-@keyframes partner-float {from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+.partner-window {max-width:1072px;margin:auto;overflow:clip;padding-block:6px}
+.partner-belt [aria-hidden] {display:none}
+.partners h2 {max-width:1072px;margin-inline:auto;justify-content:start;text-align:left}
+.partners h2::before {width:22px;background:currentColor;flex:none}
+.partners h2::after {display:none}
+@media(prefers-reduced-motion:no-preference){
+  .running .partner-window:not(:has(:focus-visible)) {
+    mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent);
+  }
+  .running .partner-window:not(:has(:focus-visible)) .partner-belt {
+    display:flex;width:max-content;
+    animation:partner-scroll 21s linear infinite paused;
+  }
+  .running .partner-window:not(:has(:focus-visible)) .partner-grid {
+    display:flex;gap:14px;padding-right:14px;margin:0;
+  }
+  .running .partner-window:not(:has(:focus-visible)) a {
+    width:clamp(142px,16vw,190px);height:clamp(78px,8vw,94px);
+  }
+  .running .in-view .partner-window:not(:has(:focus-visible)) .partner-belt {animation-play-state:running}
+  @media(hover:hover){
+    .running .in-view .partner-window:hover:not(:has(:focus-visible)) .partner-belt {animation-play-state:paused}
+  }
+}
+@keyframes partner-scroll {to{transform:translateX(calc(-100% / 3))}}
