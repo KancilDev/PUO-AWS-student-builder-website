@@ -4,7 +4,7 @@
   document.addEventListener("DOMContentLoaded",()=>{
     const toggle=document.createElement("button");
     toggle.className="theme-toggle";
-    document.querySelector(".nav-actions").prepend(toggle);
+    document.body.append(toggle);
     function label(){
       const dark=root.dataset.theme==="dark";
       toggle.textContent=dark?"☀":"☾";

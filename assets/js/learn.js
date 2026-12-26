@@ -81,3 +81,16 @@
   };
   render();
 })();
+
+// Reserve space for the floating controls while the lesson occupies the viewport.
+document.addEventListener("DOMContentLoaded",()=>{
+  const lab=document.querySelector("#learn");
+  const row=document.createElement("div");
+  row.className="lab-controls";
+  lab.querySelector(":scope > .container").prepend(row);
+  const controls=document.querySelectorAll(".theme-toggle,.motion-switch");
+  new IntersectionObserver(([entry])=>{
+    const target=entry.isIntersecting?row:document.body;
+    controls.forEach(control=>target.append(control));
+  },{rootMargin:"-65px 0px 0px"}).observe(lab);
+});

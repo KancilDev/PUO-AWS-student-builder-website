@@ -72,3 +72,71 @@ body:not(.running) :is(.launch-screen,.spark,.meteor,.scout){display:none}
 [data-theme=light] #mc-routes .chosen:not(.target) {stroke:#b95100}
 [data-theme=light] #mc-routes circle:not(.target) {fill:#123445}
 @media(max-width:720px){#mission {padding-bottom:84px}}
+
+/* Orbital panorama, with a quiet band beneath the ships for the heading. */
+#mission {position:relative;isolation:isolate;padding-top:0;--battle-height:clamp(260px,29vw,440px);--fade:#091524}
+#mission::before,#orbital-battle {position:absolute;inset:0 0 auto;width:100%;height:var(--battle-height);pointer-events:none;z-index:-1}
+#mission::before {content:"";background:linear-gradient(transparent 57%,#06101fc9 81%,var(--fade)),url("../img/orb-dawn.png") center bottom / max(100%, 740px) 180% #071121}
+#mission .mc-head {min-height:var(--battle-height);align-content:end;padding-bottom:22px}
+#mission .mc-stats {margin-top:0}
+[data-theme=light] #mission {padding-top:0;--fade:#f7f9f2}
+[data-theme=light] #mission::before {background-image:linear-gradient(transparent 54%,#fff7e9ee 76%,var(--fade)),url("../img/orb-dawn.png")}
+@media(max-width:540px){
+  #mission .mc-head {flex-direction:column;align-content:start;align-items:start;justify-content:end;gap:6px;padding-bottom:14px}
+  #mission #mc-time {margin:0}
+}
+
+/* Mission illustrations share the chapter's painted space environments. */
+#mission .mc-grid {gap:clamp(16px,2vw,30px);align-items:stretch}
+.mc-grid>div {
+  --wash:linear-gradient(105deg,#041221f7,#061422cd 60%,#09182770);
+  padding:clamp(16px,2.2vw,32px);
+  border:1px solid #6cd4df45;
+  border-radius:18px;
+  background:var(--wash),var(--scene) 78% center / cover no-repeat;
+}
+.mc-grid>div:first-child {--scene:url("../img/signal.png");background-size:cover,auto 202%;background-position:center,78% bottom}
+.mc-grid>div:last-child {--scene:url("../img/laurel-hall.png");border-color:#ffc67455}
+[data-theme=light] .mc-grid>div {--wash:linear-gradient(105deg,#fffaf3fa,#fff9eae3 68%,#fff5db88)}
+#constellation {
+  background:linear-gradient(#04112338,#06142799 48%,#030b19d9),url("../img/orb-dawn.png") center 88% / cover;
+  border:1px solid #85dfec52;
+}
+#constellation a {text-shadow:0 1px 4px #00101f,0 0 10px #00101f}
+@media(max-width:540px){
+  #mission .mc-grid>div {flex-basis:100%}
+  #mission .mc-grid select {max-width:100%;font-size:14px}
+}
+
+/* Continue the orbital horizon down behind the dashboard. */
+#mission::after {
+  content:"";
+  position:absolute;
+  inset:var(--battle-height) 0 0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(var(--fade),transparent 13%,transparent 80%,var(--fade)),
+    url("../img/mission-observatory.png") center top / 100% 100% no-repeat;
+}
+#mission .mc-stats {
+  background:transparent;
+  border:1px solid #eabc7466;
+  gap:0;
+}
+#mission .mc-stats a {
+  background:linear-gradient(110deg,#061120ea,#06152370);
+  border:1px solid #a4e9e522;
+  text-shadow:0 1px 5px #03101d;
+}
+#mission .mc-stats a:is(:hover,:focus-visible) {background:#103046d9}
+[data-theme=light] #mission::after {opacity:.73}
+[data-theme=light] #mission .mc-stats a {
+  background:linear-gradient(110deg,#fffaf2fa,#fff4daba);
+  border-color:#78541b36;
+  text-shadow:none;
+}
+[data-theme=light] #mission .mc-stats a:is(:hover,:focus-visible) {background:#ffedcf}
+@media(max-width:1000px){
+  #mission::after {background-size:100% 100%,auto 100%;background-position:center,6% top}
+  #mission .mc-stats {margin-top:26px}
+}
