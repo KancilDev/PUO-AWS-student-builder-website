@@ -63,3 +63,7 @@
 .queue-tools {margin-top:8px;border-top:1px solid #b4844055;padding-top:6px}
 .queue-tools button {font-size:12px;padding:0 7px}
 @media(max-width:420px){#meter{width:16px}#queue-toggle{gap:3px}#song{font-size:11px}}
+
+.music-dock, #queue {transition:border-color 160ms ease}
+.music-dock.scrolling, .music-dock.scrolling #queue {border-color:transparent;transition:none}
+@media(prefers-reduced-motion:reduce){.music-dock,#queue{transition:none}}

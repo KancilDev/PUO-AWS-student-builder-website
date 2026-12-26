@@ -1,6 +1,13 @@
 (() => {
   // Keep native playback until the browser permits Web Audio.
   const audio=document.querySelector("#intro");
+  const dock=document.querySelector(".music-dock");
+  let scrollTimer;
+  window.addEventListener("scroll",()=>{
+    dock.classList.add("scrolling");
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(()=>dock.classList.remove("scrolling"),350);
+  },{passive:true});
   let analyser, bins, contextAudio;
   async function attach(){
     if(analyser || !window.AudioContext || location.protocol==="file:")return;
@@ -24,7 +31,8 @@
     ["Pumped Up Kicks","Foster the People","pumped-up-kicks"],
     ["You Make My Dreams (Come True)","Daryl Hall & John Oates","you-make-my-dreams"],
     ["Rein Me In","Sam Fender & Olivia Dean","rein-me-in"],
-    ["Earned It","The Weeknd","earned-it"]
+    ["Earned It","The Weeknd","earned-it"],
+    ["The Reason","Hoobastank","the-reason"]
   ];
   let index=0,shuffle=false,repeat=false,waiting=true,bag=[];
   const history=[];
@@ -61,11 +69,11 @@
     update();play();
   }
   function next(){
-    if(!shuffle)return select(index===4?1:index+1);
-    if(!bag.length)bag=[1,2,3,4].filter(i=>i!==index);
+    if(!shuffle)return select(index===tracks.length-1?1:index+1);
+    if(!bag.length)bag=tracks.map((_,i)=>i).slice(1).filter(i=>i!==index);
     select(bag.splice(Math.floor(Math.random()*bag.length),1)[0]);
   }
-  $("prev-song").onclick=()=>{bag=[];select(history.pop()??(index===0?4:index-1),false);};
+  $("prev-song").onclick=()=>{bag=[];select(history.pop()??(index===0?tracks.length-1:index-1),false);};
   $("next-song").onclick=next;
   $("play-song").onclick=()=>audio.paused?play():audio.pause();
   $("shuffle").onclick=()=>{bag=[];shuffle=!shuffle;$("shuffle").setAttribute("aria-pressed",shuffle);};
