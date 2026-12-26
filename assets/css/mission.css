@@ -107,3 +107,36 @@ body:not(.running) :is(.launch-screen,.spark,.meteor,.scout){display:none}
   #mission .mc-grid>div {flex-basis:100%}
   #mission .mc-grid select {max-width:100%;font-size:14px}
 }
+
+/* Continue the orbital horizon down behind the dashboard. */
+#mission::after {
+  content:"";
+  position:absolute;
+  inset:var(--battle-height) 0 0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(var(--fade),transparent 13%,transparent 80%,var(--fade)),
+    url("../img/mission-observatory.png") center top / 100% 100% no-repeat;
+}
+#mission .mc-stats {
+  background:transparent;
+  border:1px solid #eabc7466;
+  gap:0;
+}
+#mission .mc-stats a {
+  background:linear-gradient(110deg,#061120ea,#06152370);
+  border:1px solid #a4e9e522;
+  text-shadow:0 1px 5px #03101d;
+}
+#mission .mc-stats a:is(:hover,:focus-visible) {background:#103046d9}
+[data-theme=light] #mission::after {opacity:.73}
+[data-theme=light] #mission .mc-stats a {
+  background:linear-gradient(110deg,#fffaf2fa,#fff4daba);
+  border-color:#78541b36;
+  text-shadow:none;
+}
+[data-theme=light] #mission .mc-stats a:is(:hover,:focus-visible) {background:#ffedcf}
+@media(max-width:1000px){
+  #mission::after {background-size:100% 100%,auto 100%;background-position:center,6% top}
+  #mission .mc-stats {margin-top:26px}
+}
