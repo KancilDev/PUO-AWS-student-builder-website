@@ -116,7 +116,7 @@
       });
     } else if(scene==="crystal"){
       glow(766,151,145+48*Math.sin(time*2),"#23bfff80");
-      glow(419,91,32+14*Math.sin(time*2),cyan);
+      glow(780,301,32+14*Math.sin(time*2),cyan);
       c.translate(767,171);c.rotate(-.15);
       c.strokeStyle="#53ecffac";c.lineWidth=2;
       for(let i=0;i<3;i++){
