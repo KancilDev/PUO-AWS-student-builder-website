@@ -45,7 +45,7 @@
   let data={projects:[],quiz:false,stars:[]};
   try{Object.assign(data,JSON.parse(localStorage.getItem(key)))}catch{}
   const badges=[
-    ["Navigator","✦","Visit all three stars in the Hall of Fame.","hall-of-fame",()=>data.stars.length===honors.length],
+    ["Navigator","✦","Open all three profile links in the Hall of Fame.","hall-of-fame",()=>data.stars.length===honors.length],
     ["Scholar","✧","Score 5/5 on the AWS quiz.","learn",()=>data.quiz],
     ["Architect","⬡","Simulate every arrow in a diagram with at least two connections.","builder",()=>data.projects.length>0]
   ];

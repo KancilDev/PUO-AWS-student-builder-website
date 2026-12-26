@@ -35,9 +35,7 @@
 
   /* ---------- Active nav link on scroll ---------- */
   var navLinks = document.querySelectorAll(".nav-links a");
-  var sections = ["about", "activities", "learn", "builder", "events", "hall-of-fame", "team", "contact", "hero"]
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
+  var sections = document.querySelectorAll("main > section");
 
   function setActiveLink() {
     var pos = window.scrollY + 120;
@@ -57,26 +55,31 @@
   window.addEventListener("scroll", setActiveLink, { passive: true });
   setActiveLink();
 
-  /* ---------- Subtle reveal on scroll ---------- */
-  var revealTargets = document.querySelectorAll(
-    ".card, .honor, .team-card, .poster-card, .events-copy, .contact-info, .map-card, .terminal-card"
-  );
 
-  if ("IntersectionObserver" in window) {
-    revealTargets.forEach(function (el) { el.classList.add("reveal"); });
+  document.addEventListener("keydown", e => {
+    if(e.key==="Escape" && header.classList.contains("menu-open")){
+      navToggle.click();
+      navToggle.focus();
+    }
+  });
 
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealTargets.forEach(function (el) { observer.observe(el); });
-  }
+  const run = document.querySelector("#upload-demo");
+  const steps = document.querySelectorAll(".flow div");
+  const messages = [
+    "S3 stores the original photo in a bucket.",
+    "An upload event triggers Lambda to make a thumbnail.",
+    "DynamoDB saves the photo key and caption. Upload complete."
+  ];
+  run.onclick = () => {
+    if(run.getAttribute("aria-disabled")==="true") return;
+    run.setAttribute("aria-disabled","true");
+    steps.forEach((step,i) => {
+      step.classList.remove("done");
+      setTimeout(() => {
+        step.classList.add("done");
+        document.querySelector(".run output").textContent=messages[i];
+        if(i===steps.length-1) run.removeAttribute("aria-disabled");
+      },i*1900);
+    });
+  };
 })();

@@ -1,30 +1,5 @@
 (() => {
-  // Keep native playback until the browser permits Web Audio.
   const audio=document.querySelector("#intro");
-  const dock=document.querySelector(".music-dock");
-  let scrollTimer;
-  window.addEventListener("scroll",()=>{
-    dock.classList.add("scrolling");
-    clearTimeout(scrollTimer);
-    scrollTimer=setTimeout(()=>dock.classList.remove("scrolling"),350);
-  },{passive:true});
-  let analyser, bins, contextAudio;
-  async function attach(){
-    if(analyser || !window.AudioContext || location.protocol==="file:")return;
-    contextAudio ||= new AudioContext();
-    await contextAudio.resume();
-    if(analyser || contextAudio.state!=="running")return;
-    analyser=contextAudio.createAnalyser();
-    analyser.fftSize=512;
-    analyser.smoothingTimeConstant=.64;
-    bins=new Uint8Array(analyser.frequencyBinCount);
-    const source=contextAudio.createMediaElementSource(audio);
-    source.connect(contextAudio.destination);
-    source.connect(analyser);
-    window.chapterAnalyser=analyser;
-    for(const event of ["playing","pointerdown","keydown"])document.removeEventListener(event,attach,true);
-  }
-  for(const event of ["playing","pointerdown","keydown"])document.addEventListener(event,attach,true);
   const $=id=>document.getElementById(id);
   const introCount=2;
   const tracks=[
@@ -40,7 +15,7 @@
     ["Don't Stop Believin'","Journey","dont-stop-believin"],
     ["Young and Beautiful","Lana Del Rey","young-and-beautiful"]
   ];
-  let index=0,shuffle=false,repeat=false,waiting=true,bag=[];
+  let index=0,shuffle=false,repeat=false,bag=[];
   const history=[];
   const list=tracks.map(([name,artist],i)=>{
     const button=document.createElement("button");
@@ -63,9 +38,9 @@
     document.body.classList.toggle("playing",!audio.paused);
   }
   async function play(){
-    waiting=false;
+
     try{await audio.play();}
-    catch(e){if(e.name==="NotAllowedError")waiting=true;update();}
+    catch(e){update();}
   }
   function select(i,remember=true){
     if(remember && index!==i)history.push(index);
@@ -93,12 +68,6 @@
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape"&&!$("queue").hidden)$("close-list").click();
   });
-  for(const event of ["click","keydown","touchend"])document.addEventListener(event,e=>{
-    if(!e.target.closest(".music-dock")){
-      if(waiting)play();
-      if(event==="click")expand(false);
-    }
-  },true);
   $("music-volume").oninput=()=>{
     audio.volume=Number($("music-volume").value)/100;
     audio.muted=!audio.volume;
@@ -106,19 +75,5 @@
   $("music-volume").oninput();
   audio.onplaying=audio.onpause=update;
   audio.onended=()=>{if(repeat){audio.currentTime=0;play();}else next();};
-  const meter=$("meter").getContext("2d");
-  let last=0;
-  function draw(t){
-    requestAnimationFrame(draw);
-    if(t-last<50)return;
-    last=t;
-    const active=analyser&&!audio.paused&&!audio.muted&&document.body.classList.contains("running");
-    if(active)analyser.getByteFrequencyData(bins);
-    meter.clearRect(0,0,64,48);meter.fillStyle="#d99939";
-    [1,3,6,10,16,27,48].forEach((bin,i)=>{
-      const h=active?4+bins[bin]*.16:6+14*Math.sin(i*.52);
-      meter.fillRect(9*i,24-h/2,6,h);
-    });
-  }
-  update();draw(0);play();
+  update();
 })();

@@ -3,18 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AWS Student Builders @ PUO — Build in the Cloud. Learn by Shipping.</title>
+  <title>AWS Student Builders | Politeknik Ungku Omar</title>
   <meta name="description" content="AWS Student Builders at Politeknik Ungku Omar — a student-led cloud community running workshops, hackathons, and study jams on AWS. Ipoh, Malaysia.">
   <link rel="icon" type="image/svg+xml" href="assets/img/aws-tab.svg" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/flight.css">
-  <script defer src='assets/js/warp.js'></script>
-  <script defer src='assets/js/flight.js'></script>
-  <script defer src="assets/js/sky.js"></script>
-  <link rel="stylesheet" href="assets/css/theme.css">
   <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/learn.css">
   <script defer src="assets/js/learn.js"></script>
@@ -25,9 +19,10 @@
   <script defer src="assets/js/studio.js"></script>
   <link rel='stylesheet' href='assets/css/mission.css'>
   <script defer src='assets/js/mission.js'></script>
-  <script defer src="assets/js/battle.js"></script>
+  <link rel="stylesheet" href="assets/css/chapter.css">
 </head>
 <body>
+  <a class="skip" href="#hero">Skip to content</a>
   <!-- Remove the white matte while preserving the original logo artwork. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -56,10 +51,10 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#learn">Learn</a></li>
         <li><a href="#events">Events</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#hall-of-fame">Hall of Fame</a></li>
+        <li><a href="#learn">Learn</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -74,10 +69,10 @@
     </nav>
 
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#about">About</a>
-      <a href="#learn">Learn</a>
       <a href="#events">Events</a>
+      <a href="#about">About</a>
       <a href="#hall-of-fame">Hall of Fame</a>
+      <a href="#learn">Learn</a>
       <a href="#team">Team</a>
       <a href="#contact">Contact</a>
       <a href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By" class="btn btn-primary" target="_blank" rel="noopener">Join Community</a>
@@ -85,194 +80,83 @@
   </header>
 
   <main>
-
-    <!-- ============ HERO ============ -->
-    <section class="hero dark-grid" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="mono-kicker">AWS STUDENT BUILDERS &middot; POLITEKNIK UNGKU OMAR</p>
-          <h1>Build in the Cloud.<br><span class="shipping">Learn by Shipping.</span></h1>
-          <p class="hero-sub">
-            A student-led cloud community at Politeknik Ungku Omar. We run hands-on
-            workshops, hackathons, and study jams on AWS — real projects, real skills,
-            shipped together.
-          </p>
-          <div class="hero-ctas">
-            <a href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By" class="btn btn-primary" target="_blank" rel="noopener">
-              Join WhatsApp Community
-            </a>
-            <a href="https://www.meetup.com/aws-sbg-at-politeknik-ungku-omar-campus-a/" class="btn btn-ghost" target="_blank" rel="noopener">
-              Events on Meetup
-            </a>
+    <section id="hero" tabindex="-1">
+      <div class="container intro">
+        <div>
+          <p class="label">Campus A &nbsp; / &nbsp; Ipoh, Perak</p>
+          <h1>AWS Student<br>Builders <span>PUO</span></h1>
+          <p class="lead">We’re students at Politeknik Ungku Omar learning cloud engineering together. Join a workshop, meet a project teammate or try your first AWS lab here.</p>
+          <div class="actions"><a class="btn" href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By">Join us on WhatsApp ↗</a><a href="#learn">Try the lab ↓</a></div>
+        </div>
+        <figure class="demo">
+          <figcaption><span class="label">Photo gallery</span> AWS architecture</figcaption>
+          <div class="flow">
+            <div><img src="assets/img/aws-service-simplestorageservice.png" alt="">S3</div>
+            <div><img src="assets/img/aws-service-lambda.png" alt="">Lambda</div>
+            <div><img src="assets/img/aws-service-dynamodb.png" alt="">DynamoDB</div>
           </div>
-          <audio id="intro" preload="auto" src="assets/audio/star-wars-main.mp3"></audio>
-          <p class="hero-note mono">WANT THE LATEST EVENTS? JOIN THE WHATSAPP COMMUNITY &rarr;</p>
-        </div>
-
-        <div class="hero-visual" aria-hidden="true">
-          <noscript><style>svg.cloud-lab {visibility:visible !important}</style></noscript>
-          <svg style="visibility:hidden" class="cloud-lab" viewBox="0 0 480 300" focusable="false">
-            <defs>
-              <linearGradient id="plate" x2="1" y2="1"><stop stop-color="#27557b"/><stop offset="1" stop-color="#101e35"/></linearGradient>
-              <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe59b"/><stop offset="1" stop-color="#ff9300"/></linearGradient>
-              <g id="unit">
-                <path fill="currentColor" d="M0 -19 19 -9V12L0 22 -19 12V-9Z"/>
-                <path fill="#fff" opacity=".45" d="M0 -19 19 -9 0 1 -19 -9Z"/>
-                <path fill="#08172c" opacity=".38" d="M0 1 19 -9V12L0 22Z"/>
-              </g>
-              <path id="deck" d="M240 118 358 175 240 232 122 175Z"/>
-              </defs>
-            <g fill="none" stroke="#5390b0" opacity=".55">
-              <ellipse cx="240" cy="152" rx="218" ry="102" stroke-dasharray="3 7"/>
-              <ellipse cx="240" cy="152" rx="190" ry="82"/>
-              <path d="M20 152H460M240 26V277" stroke-dasharray="4 6"/>
-            </g>
-            <g fill="url(#plate)" stroke="#50d3ee" stroke-linejoin="round" stroke-width="2">
-              <use href="#deck" y="32" opacity=".35"/>
-              <use href="#deck" y="16" opacity=".72"/>
-              <use href="#deck"/>
-              <use href="#deck" class="pulse-deck" fill="none" stroke="#ffc355"/>
-            </g>
-            <g class="cloud-core">
-              <path fill="url(#sun)" d="M192 166a30 30 0 0 1 -2 -60 49 49 0 0 1 96 -4 32 32 0 0 1 3 64Z"/>
-              <path fill="none" stroke="#18283b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="m220 113 -15 13 15 13m40 -26 15 13 -15 13m-14 -32 -12 38"/>
-            </g>
-            <g class="satellites">
-              <use href="#unit" color="#ff9d12"/>
-              <use href="#unit" color="#4bded4"/>
-              <use href="#unit" color="#749dff"/>
-              <use href="#unit" color="#ff9d12"/>
-            </g>
-          </svg>
-        </div>
+          <div class="run"><button id="upload-demo"><i data-lucide="play"></i> Simulate upload</button>
+          <output aria-live="polite">Trace a photo through three services. No AWS account needed.</output></div>
+        </figure>
       </div>
     </section>
-
-    <aside class="partners container" aria-label="Special collaboration partners">
-      <h2>Special Collaboration &amp; Partnerships</h2>
-      <div class="partner-grid">
-        <a class="kd" href="https://krackeddevs.com/home" target="_blank" rel="noopener noreferrer"><img src="assets/img/krackeddevs.png" alt="KrackedDevs"></a>
-        <a class="wazuh" href="https://wazuh.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/wazuh.webp" alt="Wazuh"></a>
-        <a class="hackviser" href="https://hackviser.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/hackviser.svg" alt="Hackviser"></a>
-        <a class="kiro" href="https://kiro.dev/" target="_blank" rel="noopener noreferrer"><img src="assets/img/kiro.png" alt="Kiro"></a>
-      </div>
-    </aside>
-    <!-- ============ ABOUT ============ -->
-    <aside id="mission" aria-labelledby="mission-title">
-      <canvas id="orbital-battle" aria-hidden="true"></canvas>
+    <section id="events"><div class="container notice">
+      <h2>Next event</h2><div><strong id="event-title">Planned for January 2027</strong>
+      <p>Free for PUO students. We’ll share the date and time on WhatsApp.</p></div>
+      <a href="https://www.meetup.com/aws-sbg-at-politeknik-ungku-omar-campus-a/">View Meetup ↗</a>
+    </div></section>
+    <section id="about"><div class="container overview">
+      <div><p class="label">About the chapter</p><h2>What we do at PUO</h2>
+      <p>Our AWS Student Builder Group is open to students from every department, including beginners. We meet on Campus A to practise with AWS, compare solutions and share what we learn.</p></div>
+      <dl id="activities">
+        <dt>Workshops</dt><dd>Launch a server or write a Lambda function with a guide.</dd>
+        <dt>Hackathons</dt><dd>Team up to build and demonstrate a working prototype.</dd>
+        <dt>Study jams</dt><dd>Work through AWS certification questions with peers.</dd>
+        <dt>Cloud projects</dt><dd>Design, deploy and maintain a service together.</dd>
+      </dl>
+    </div></section>
+    <section class="section section-light" id="hall-of-fame" aria-labelledby="honor-title">
+      <div class="container"><h2 id="honor-title">Hall of Fame</h2></div>
       <div class="container">
-        <div class="mc-head"><h2 id="mission-title">Mission control</h2><time id="mc-time"></time></div>
-        <div class="mc-stats">
-          <a href="#team"><b id="mc-team"></b>Chapter officers</a>
-          <a href="#hall-of-fame"><b id="mc-stars"></b>Featured builders</a>
-          <a href="#events"><b id="mc-event"></b>Next chapter event</a>
-          <a href="#builder"><b id="mc-builds">0</b>Projects completed here</a>
-        </div>
-        <div class="mc-grid">
-          <div>
-            <h3>From Ipoh to the world</h3>
-            <svg id="mc-map" viewBox="0 10 360 155" role="img" aria-label="Illustrative routes from PUO to selected AWS Regions">
-              <defs><pattern id="land" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#65c4c3"/></pattern></defs>
-              <path fill="url(#land)" d="M10 25L38 19 56 21 78 14 98 19 92 32 115 36 99 46 100 56 85 63 78 61 91 78 75 70 60 52 54 39 40 31 17 37Z M105 10L155 10 135 28 125 31Z M99 78L112 77 128 86 145 94 135 113 124 121 112 146 107 131 109 111 99 101 96 90Z M163 66L176 54 193 56 211 59 223 78 232 79 219 94 216 108 207 124 196 125 189 101 191 92 184 85 170 86 162 77Z M174 52L180 41 193 36 185 31 203 19 221 25 244 19 281 14 310 22 344 21 357 27 338 35 336 49 322 40 308 58 298 68 288 68 286 80 280 74 284 89 275 78 270 66 258 82 250 67 240 62 226 74 216 60 204 51 194 47 187 52 182 46Z M311 59L323 44 321 54Z M275 91L290 98 303 99 292 95Z M288 87L299 82 298 94 289 94Z M312 90L332 94 326 100Z M293 112L311 102 318 106 323 100 334 117 330 128 320 129 308 122 294 125Z M347 138L356 128 354 135Z M225 105L231 100 228 116 224 114Z"/>
-              <g id="mc-routes"></g>
-              <circle cx="281" cy="85" r="3" fill="#ffbd58"/>
-            </svg>
-            <label>AWS Region <select id="mc-region"></select></label>
-            <p id="mc-local"></p>
-            <small>Illustrative routes from PUO · Local time at destination</small>
-          </div>
-          <div>
-            <h3>My chapter badges</h3>
-            <p>Complete a challenge to keep its badge in this browser. Tap a medal to flip it.</p>
-            <div id="medals"></div>
-            <small id="mc-save">Chapter collectibles · No AWS credentials awarded</small>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <section class="section section-light" id="about">
-      <div class="about-art" aria-hidden="true"></div>
-      <div class="container">
-        <p class="mono-kicker kicker-dark">01 &middot; ABOUT THE CHAPTER</p>
-        <h2>AWS Student Builder Group at Politeknik Ungku Omar</h2>
-        <div class="about-copy about-intro">
-            <p>The AWS Student Builder Group at Politeknik Ungku Omar (PUO) – Campus A is a student-led, student-driven technology community dedicated to empowering the next generation of innovators, technology professionals, entrepreneurs, and digital leaders through Amazon Web Services (AWS) cloud technologies.</p>
-            <p>Established in 1969 with the assistance of UNESCO, Politeknik Ungku Omar is Malaysia’s first polytechnic and a premier institution in Technical and Vocational Education and Training (TVET), located in Ipoh, Perak, Malaysia. In alignment with PUO’s vision of becoming a premier industry-driven TVET institution, our community aims to bridge the gap between academic education and real-world technological applications.</p>
-            <p>Our mission is to cultivate an inclusive, collaborative, and innovation-driven ecosystem where students from diverse academic disciplines can explore, learn, build, and innovate using AWS Cloud technologies, regardless of their technical background or level of experience.</p>
-        </div>
-        <h3>Technology focus areas</h3>
-        <p>The community focuses on a wide range of emerging technologies and industry applications, including:</p>
-        <ul class="about-topics">
-          <li>Cloud Computing and Infrastructure</li>
-          <li>Artificial Intelligence and Generative AI</li>
-          <li>Machine Learning and Data Science</li>
-          <li>Cybersecurity and Cloud Security</li>
-          <li>Internet of Things (IoT) and Smart Engineering</li>
-          <li>Software Development and DevOps</li>
-          <li>Business Intelligence and Data Analytics</li>
-          <li>Digital Transformation and Industry 4.0</li>
-          <li>Cloud Architecture and Serverless Computing</li>
-          <li>Technology Entrepreneurship and Innovation</li>
-        </ul>
-        <div class="about-outcomes">
-          <div class="about-copy">
-            <h3>Learning together</h3>
-            <p>Through hands-on workshops, technical boot camps, cloud-based projects, hackathons, technical talks, peer-to-peer learning, and industry networking opportunities, students will develop practical technical capabilities, business acumen, leadership qualities, and problem-solving skills relevant to the evolving global digital economy.</p>
-            <p>The AWS Student Builder Group also aims to support interdisciplinary collaboration across PUO’s academic departments, enabling students from engineering, information technology, commerce, and other fields to leverage cloud technologies in solving real-world challenges and developing innovative, scalable, and sustainable solutions.</p>
-          </div>
-          <div class="about-copy">
-            <h3>Our vision</h3>
-            <p>By fostering a strong culture of continuous learning, experimentation, collaboration, and technological excellence, we aspire to prepare students for industry-recognized AWS certifications, enhance graduate employability, encourage technology entrepreneurship, and strengthen PUO’s contribution to Malaysia’s digital transformation.</p>
-            <p>Our ultimate vision is to establish a thriving campus cloud community that connects academic knowledge with industry practices while empowering students to become globally competitive, future-ready professionals.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ACTIVITIES ============ -->
-    <section class="section section-slate" id="activities">
-      <header class="sky-scene">
-        <canvas aria-hidden="true"></canvas>
-        <div class="container">
-          <p class="mono-kicker kicker-dark">02 &middot; WHAT WE DO</p>
-          <h2>Four ways we build.</h2>
-        </div>
-      </header>
-      <div class="container">
-        <div class="card-grid">
-          <article class="card">
-            <div class="activity-art workshop" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.png" alt=""></div>
-            <h3>Workshops</h3>
-            <p>Guided, hands-on labs with the AWS console and CLI — from EC2 basics to serverless patterns.</p>
+        <nav id="constellation" aria-label="Student profiles"></nav><div class="honors">
+          <article class="honor">
+            <div class="honor-top"><img src="assets/img/hakimi.jpg" alt="" width="64" height="64" loading="lazy"><span class="mono">Leadership</span></div>
+            <h3>Muhammad Hakimi</h3>
+            <h4>AWS Student Builder Group Leader</h4>
+            <p>Earned the AWS Student Builder Group Leader badge and founded Jimmy Warner Network, a prototype for investigating security alerts.</p>
+            <a class="evidence" href="https://www.credly.com/badges/d6abdcc5-487d-46dd-91da-3ba328c8c03e/linked_in_profile" target="_blank" rel="noopener">View badge ↗</a>
+            <div class="link-row">
+              <a href="https://jimmywarnernetwork.com/" target="_blank" rel="noopener" aria-label="Muhammad Hakimi portfolio"><i data-lucide="globe"></i>Website</a>
+              <a href="https://www.linkedin.com/in/muhammad-hakimi-b7a906297/" target="_blank" rel="noopener" aria-label="Muhammad Hakimi LinkedIn"><i data-lucide="linkedin"></i>LinkedIn</a>
+            </div>
           </article>
-          <article class="card">
-            <div class="activity-art race" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.png" alt=""></div>
-            <h3>Hackathons</h3>
-            <p>Team-based build sprints where ideas become working prototypes on real AWS infrastructure.</p>
+          <article class="honor">
+            <div class="honor-top"><img src="assets/img/shafiq.png" alt="" width="64" height="64" loading="lazy"><span class="mono">Emerging tech</span></div>
+            <h3>Shafiq Arif</h3>
+            <h4>ICDL Asia Digital Challenge</h4>
+            <p>Won bronze in Emerging Tech at the 2026 Grand Final after winning at the national level. Shafiq also placed fourth in the 2026 POLYCC AWS Agentic AI League.</p>
+            <a class="evidence" href="https://marsshark.my/#r-achievements" target="_blank" rel="noopener">View achievements ↗</a>
+            <div class="link-row">
+              <a href="https://marsshark.my/" target="_blank" rel="noopener" aria-label="Shafiq Arif portfolio"><i data-lucide="globe"></i>Website</a>
+              <a href="https://www.linkedin.com/in/shafiq-arif/" target="_blank" rel="noopener" aria-label="Shafiq Arif LinkedIn"><i data-lucide="linkedin"></i>LinkedIn</a>
+            </div>
           </article>
-          <article class="card">
-            <div class="activity-art atlas" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.png" alt=""></div>
-            <h3>Study Jams</h3>
-            <p>Structured group study for AWS certifications, with exam prep, quizzes, and shared labs.</p>
-          </article>
-          <article class="card">
-            <div class="activity-art city" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/activity-sketches.png" alt=""></div>
-            <h3>Cloud Projects</h3>
-            <p>Chapter projects that ship — members design, deploy, and operate real workloads together.</p>
+          <article class="honor">
+            <div class="honor-top"><img src="assets/img/ayyman.webp" alt="" width="64" height="64" loading="lazy"><span class="mono">Software development</span></div>
+            <h3>Ayyman Eussoueff</h3>
+            <h4>AutoConstruct</h4>
+            <p>Worked on integration, security and reporting for this team project. AutoConstruct took first place in Software &amp; Application Development at ICE II JTMK 2026 and earned gold at SIC-16.</p>
+            <a class="evidence" href="https://ayyman.my/#work" target="_blank" rel="noopener">View project ↗</a>
+            <div class="link-row">
+              <a href="https://ayyman.my/" target="_blank" rel="noopener" aria-label="Ayyman Eussoueff portfolio"><i data-lucide="globe"></i>Website</a>
+              <a href="https://www.linkedin.com/in/ayyman-eussoueff-ab446b2b8/" target="_blank" rel="noopener" aria-label="Ayyman Eussoueff LinkedIn"><i data-lucide="linkedin"></i>LinkedIn</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
-
     <section class="section section-light" id="learn" aria-labelledby="learn-title">
-      <header class="sky-scene panorama upper">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/lab-orbit.png">
-        <div class="container">
-          <p class="mono-kicker kicker-dark">AWS &middot; INTERACTIVE LAB</p>
-          <h2 id="learn-title">Build a photo gallery on AWS.</h2>
-        </div>
-      </header>
+      <div class="container"><h2 id="learn-title">Photo gallery lab</h2></div>
       <div class="container">
         <p>Explore four services, then choose which one fits each task. No AWS account needed. <a class="lab-link" href="#builder">Open architecture builder &rarr;</a></p>
         <div class="lab-layout">
@@ -292,13 +176,7 @@
       </div>
     </section>
     <section class="section section-slate" id="builder" aria-labelledby="builder-title">
-      <header class="sky-scene panorama lower">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/lab-orbit.png">
-        <div class="container">
-          <p class="mono-kicker kicker-dark">AWS &middot; DESIGN STUDIO</p>
-          <h2 id="builder-title">Architecture builder</h2>
-        </div>
-      </header>
+      <div class="container"><h2 id="builder-title">Architecture builder</h2></div>
       <div class="container">
         <p>Drag a service onto the grid or tap a service and a slot. Select two blocks to connect them. Repeat to remove an arrow.</p>
         <div class="studio">
@@ -355,108 +233,39 @@
         </div>
       </div>
     </section>
-    <!-- ============ EVENTS ============ -->
-    <section class="section section-light" id="events">
-      <header class="sky-scene">
-        <canvas aria-hidden="true"></canvas>
-        <div class="container">
-          <p class="mono-kicker kicker-dark">03 &middot; EVENTS</p>
-          <h2>Latest events &amp; activities.</h2>
-        </div>
-      </header>
+    <aside id="mission" aria-labelledby="mission-title">
       <div class="container">
-        <div id="clock-panel">
-          <div><small class="mono" id="event-label">NEXT CHAPTER EVENT</small>
-            <h3 id="event-title">Planned for January 2027</h3>
-            <p id="event-time">Exact date and time to be announced.</p>
-          </div>
-          <div id="digits" role="timer" aria-label="Time remaining" hidden></div>
-          <script src="assets/js/countdown.js" defer></script>
+        <div class="mc-head"><h2 id="mission-title">Chapter &amp; learning progress</h2><time id="mc-time"></time></div>
+        <div class="mc-stats">
+          <a href="#team"><b id="mc-team"></b>Chapter officers</a>
+          <a href="#hall-of-fame"><b id="mc-stars"></b>Featured builders</a>
+          <a href="#events"><b id="mc-event"></b>Next chapter event</a>
+          <a href="#builder"><b id="mc-builds">0</b>Diagrams you simulated</a>
         </div>
-        <div class="events-grid">
-          <figure class="poster-card">
-            <img src="assets/img/poster.jpeg" alt="AWS Student Builders PUO event poster" loading="lazy">
-            <figcaption class="mono">CHAPTER EVENT POSTER</figcaption>
-          </figure>
-          <div class="events-copy">
-            <p>
-              Something ships every semester — beginner-friendly study jams, technical
-              workshops, and full hackathon weekends. New events are announced first
-              in the WhatsApp community and published on Meetup.
-            </p>
-            <ul class="event-list">
-              <li><i data-lucide="calendar-days"></i><span>New event drops announced in the WhatsApp community</span></li>
-              <li><i data-lucide="users"></i><span>Free to join — open to all PUO students</span></li>
-              <li><i data-lucide="map-pin"></i><span>Held on Campus A, Politeknik Ungku Omar, Ipoh</span></li>
-            </ul>
-            <div class="hero-ctas">
-              <a href="https://www.meetup.com/aws-sbg-at-politeknik-ungku-omar-campus-a/" class="btn btn-secondary" target="_blank" rel="noopener">RSVP on Meetup</a>
-              <a href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By" class="btn btn-outline-dark" target="_blank" rel="noopener">Get Event Updates</a>
-            </div>
+        <div class="mc-grid">
+          <div>
+            <h3>From Ipoh to the world</h3>
+            <svg id="mc-map" viewBox="0 10 360 155" role="img" aria-label="Illustrative routes from PUO to selected AWS Regions">
+              <defs><pattern id="land" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#65c4c3"/></pattern></defs>
+              <path fill="url(#land)" d="M10 25L38 19 56 21 78 14 98 19 92 32 115 36 99 46 100 56 85 63 78 61 91 78 75 70 60 52 54 39 40 31 17 37Z M105 10L155 10 135 28 125 31Z M99 78L112 77 128 86 145 94 135 113 124 121 112 146 107 131 109 111 99 101 96 90Z M163 66L176 54 193 56 211 59 223 78 232 79 219 94 216 108 207 124 196 125 189 101 191 92 184 85 170 86 162 77Z M174 52L180 41 193 36 185 31 203 19 221 25 244 19 281 14 310 22 344 21 357 27 338 35 336 49 322 40 308 58 298 68 288 68 286 80 280 74 284 89 275 78 270 66 258 82 250 67 240 62 226 74 216 60 204 51 194 47 187 52 182 46Z M311 59L323 44 321 54Z M275 91L290 98 303 99 292 95Z M288 87L299 82 298 94 289 94Z M312 90L332 94 326 100Z M293 112L311 102 318 106 323 100 334 117 330 128 320 129 308 122 294 125Z M347 138L356 128 354 135Z M225 105L231 100 228 116 224 114Z"/>
+              <g id="mc-routes"></g>
+              <circle cx="281" cy="85" r="3" fill="#ffbd58"/>
+            </svg>
+            <label>AWS Region <select id="mc-region"></select></label>
+            <p id="mc-local"></p>
+            <small>Illustrative routes from PUO · Local time at destination</small>
+          </div>
+          <div>
+            <h3>My chapter badges</h3>
+            <p>Complete a challenge to keep its badge in this browser. Tap a medal to flip it.</p>
+            <div id="medals"></div>
+            <small id="mc-save">Chapter collectibles · No AWS credentials awarded</small>
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="section section-light" id="hall-of-fame" aria-labelledby="honor-title">
-      <header class="sky-scene panorama upper">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/crew.png">
-        <div class="container">
-          <p class="mono-kicker kicker-dark">04 &middot; STUDENT ACHIEVEMENTS</p>
-          <h2 id="honor-title">Hall of Fame</h2>
-        </div>
-      </header>
-      <div class="container">
-        <nav id="constellation" aria-label="Achievement constellation"></nav><div class="honors">
-          <article class="honor">
-            <div class="honor-art network" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/honor-sketches.png" alt=""></div>
-            <div class="honor-top"><img src="assets/img/hakimi.jpg" alt="" width="64" height="64" loading="lazy"><span class="mono">Leadership</span></div>
-            <h3>Muhammad Hakimi</h3>
-            <h4>AWS Student Builder Group Leader</h4>
-            <p>Earned the AWS Student Builder Group Leader badge and founded Jimmy Warner Network, a prototype for investigating security alerts.</p>
-            <a class="evidence" href="https://www.credly.com/badges/d6abdcc5-487d-46dd-91da-3ba328c8c03e/linked_in_profile" target="_blank" rel="noopener">View badge ↗</a>
-            <div class="link-row">
-              <a href="https://jimmywarnernetwork.com/" target="_blank" rel="noopener" aria-label="Muhammad Hakimi portfolio"><i data-lucide="globe"></i>Website</a>
-              <a href="https://www.linkedin.com/in/muhammad-hakimi-b7a906297/" target="_blank" rel="noopener" aria-label="Muhammad Hakimi LinkedIn"><i data-lucide="linkedin"></i>LinkedIn</a>
-            </div>
-          </article>
-          <article class="honor">
-            <div class="honor-art crystal" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/emerging-tech.png" alt=""></div>
-            <div class="honor-top"><img src="assets/img/shafiq.png" alt="" width="64" height="64" loading="lazy"><span class="mono">Emerging tech</span></div>
-            <h3>Shafiq Arif</h3>
-            <h4>ICDL Asia Digital Challenge</h4>
-            <p>Won bronze in Emerging Tech at the 2026 Grand Final after winning at the national level. Shafiq also placed fourth in the 2026 POLYCC AWS Agentic AI League.</p>
-            <a class="evidence" href="https://marsshark.my/#r-achievements" target="_blank" rel="noopener">View achievements ↗</a>
-            <div class="link-row">
-              <a href="https://marsshark.my/" target="_blank" rel="noopener" aria-label="Shafiq Arif portfolio"><i data-lucide="globe"></i>Website</a>
-              <a href="https://www.linkedin.com/in/shafiq-arif/" target="_blank" rel="noopener" aria-label="Shafiq Arif LinkedIn"><i data-lucide="linkedin"></i>LinkedIn</a>
-            </div>
-          </article>
-          <article class="honor">
-            <div class="honor-art tower" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/img/honor-sketches.png" alt=""></div>
-            <div class="honor-top"><img src="assets/img/ayyman.webp" alt="" width="64" height="64" loading="lazy"><span class="mono">Software development</span></div>
-            <h3>Ayyman Eussoueff</h3>
-            <h4>AutoConstruct</h4>
-            <p>Worked on integration, security and reporting for this team project. AutoConstruct took first place in Software &amp; Application Development at ICE II JTMK 2026 and earned gold at SIC-16.</p>
-            <a class="evidence" href="https://ayyman.my/#work" target="_blank" rel="noopener">View project ↗</a>
-            <div class="link-row">
-              <a href="https://ayyman.my/" target="_blank" rel="noopener" aria-label="Ayyman Eussoueff portfolio"><i data-lucide="globe"></i>Website</a>
-              <a href="https://www.linkedin.com/in/ayyman-eussoueff-ab446b2b8/" target="_blank" rel="noopener" aria-label="Ayyman Eussoueff LinkedIn"><i data-lucide="linkedin"></i>LinkedIn</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TEAM ============ -->
+    </aside>
     <section class="section section-slate" id="team">
-      <header class="sky-scene panorama lower">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/crew.png">
-        <div class="container">
-          <p class="mono-kicker kicker-dark">05 &middot; CORE TEAM</p>
-          <h2>The people behind the builds.</h2>
-        </div>
-      </header>
+      <div class="container"><h2>Chapter team</h2></div>
       <div class="container">
         <div class="team-grid">
 
@@ -515,16 +324,8 @@
         </div>
       </div>
     </section>
-
-    <!-- ============ CONTACT / LOCATION ============ -->
     <section class="section section-light" id="contact">
-      <header class="sky-scene panorama upper">
-        <img loading="lazy" decoding="async" alt="" src="assets/img/signal.png">
-        <div class="container">
-          <p class="mono-kicker kicker-dark">06 &middot; FIND US</p>
-          <h2>Campus &amp; location.</h2>
-        </div>
-      </header>
+      <div class="container"><h2>Visit Campus A</h2></div>
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info">
@@ -562,84 +363,22 @@
         </div>
       </div>
     </section>
-
   </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer dark-grid">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#hero" class="brand">
-          <img src="assets/img/puo-logo.png" alt="Politeknik Ungku Omar" class="brand-logo">
-          <img src="assets/img/aws-logo.png" alt="AWS" class="brand-logo brand-logo-aws">
-        </a>
-        <p class="footer-tag">Build in the Cloud. Learn by Shipping.</p>
-        <p class="footer-note">The AWS Student Builder Group is a student-led community at Politeknik Ungku Omar (PUO) – Campus A in Ipoh. It is not an official AWS or Amazon entity.</p>
+  <footer><div class="container">
+    <strong>AWS Student Builders PUO</strong> · <a href="https://www.instagram.com/puo.aws/">Instagram ↗</a>
+    <p>© <span id="year"></span> Student-led community at Politeknik Ungku Omar. This group is independent of AWS and Amazon.</p>
+    <strong>Special collaboration &amp; partnerships</strong>
+    <div class="partner-grid">
+        <a class="kd" href="https://krackeddevs.com/home" target="_blank" rel="noopener noreferrer">KrackedDevs ↗</a>
+        <a class="wazuh" href="https://wazuh.com/" target="_blank" rel="noopener noreferrer">Wazuh ↗</a>
+        <a class="hackviser" href="https://hackviser.com/" target="_blank" rel="noopener noreferrer">Hackviser ↗</a>
+        <a class="kiro" href="https://kiro.dev/" target="_blank" rel="noopener noreferrer">Kiro ↗</a>
       </div>
-
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#mission">Mission control</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#learn">Learn</a></li>
-        <li><a href="#events">Events</a></li>
-          <li><a href="#hall-of-fame">Hall of Fame</a></li>
-          <li><a href="#team">Team</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Community</h4>
-        <ul>
-          <li><a href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a></li>
-          <li><a href="https://www.meetup.com/aws-sbg-at-politeknik-ungku-omar-campus-a/" target="_blank" rel="noopener"><i data-lucide="calendar-days"></i>Meetup</a></li>
-          <li><a href="https://www.instagram.com/puo.aws/" target="_blank" rel="noopener"><i data-lucide="instagram"></i>Instagram</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Location</h4>
-        <ul>
-          <li><i data-lucide="map-pin"></i>Politeknik Ungku Omar</li>
-          <li>Jalan Raja Musa Mahadi</li>
-          <li>31400 Ipoh, Perak, MY</li>
-          <li class="mono coords">4.5885&deg; N, 101.1234&deg; E</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="panorama lower transmission" aria-hidden="true">
-      <img loading="lazy" decoding="async" alt="" src="assets/img/signal.png">
-    </div>
-    <aside class="partners container" aria-label="Special collaboration partners">
-      <h2>Special Collaboration &amp; Partnerships</h2>
-      <div class="partner-grid">
-        <a class="kd" href="https://krackeddevs.com/home" target="_blank" rel="noopener noreferrer"><img src="assets/img/krackeddevs.png" alt="KrackedDevs"></a>
-        <a class="wazuh" href="https://wazuh.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/wazuh.webp" alt="Wazuh"></a>
-        <a class="hackviser" href="https://hackviser.com/" target="_blank" rel="noopener noreferrer"><img src="assets/img/hackviser.svg" alt="Hackviser"></a>
-        <a class="kiro" href="https://kiro.dev/" target="_blank" rel="noopener noreferrer"><img src="assets/img/kiro.png" alt="Kiro"></a>
-      </div>
-    </aside>
-    <div class="footer-bottom">
-      <div class="container">
-        <p>&copy; <span id="year">2026</span> AWS Student Builder Group at PUO &middot; A student-led community</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="assets/js/lucide.min.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/globe.js"></script>
-  <script>
-    // Reveal the static fallback only if WebGL or the globe script failed.
-    document.querySelector("svg.cloud-lab")?.style.removeProperty("visibility");
-  </script>
-  <div class="music-dock" role="group" aria-label="Website music">
+    <details><summary>Chapter playlist</summary>
+      <audio id="intro" preload="none" src="assets/audio/star-wars-main.mp3"></audio>
+      <div class="music-dock" role="group" aria-label="Website music">
     <div id="queue" hidden>
       <div class="queue-head"><strong>Chapter playlist</strong><button id="close-list" aria-label="Close playlist">×</button></div>
-      <img class="queue-art" src="assets/img/orchestra.png" loading="lazy" decoding="async" width="2172" height="724" alt="">
       <div id="tracks"></div>
       <div class="queue-tools">
         <button id="shuffle" aria-pressed="false">Shuffle</button>
@@ -648,13 +387,16 @@
       </div>
     </div>
     <button id="queue-toggle" aria-expanded="false" aria-controls="queue" title="Playlist">
-      <canvas id="meter" width="64" height="48" aria-hidden="true"></canvas>
       <span id="song"></span>
     </button>
     <button id="prev-song" aria-label="Previous track">⏮</button>
     <button id="play-song" aria-label="Play"></button>
     <button id="next-song" aria-label="Next track">⏭</button>
   </div>
+  </details>
+  </div></footer>
+  <script src="assets/js/lucide.min.js"></script>
+  <script src="assets/js/main.js"></script>
   <script src="assets/js/player.js"></script>
 </body>
 </html>

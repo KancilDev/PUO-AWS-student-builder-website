@@ -83,22 +83,3 @@
 .project-files small,#project-status {flex-basis:100%;font-size:13px;color:var(--body-light);overflow-wrap:anywhere}
 #project-status:empty {display:none}
 #project-status:not(:empty) {font-weight:600;color:var(--ink)}
-
-/* Keep the scenery behind the diagram and out of exported files. */
-#builder { --yard:255 249 235; }
-[data-theme=dark] #builder { --yard:5 14 28; }
-#builder::before {
-  content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
-  background:linear-gradient(rgb(var(--yard) / .92),rgb(var(--yard) / .06) 44%,transparent 83%),
-    url("../img/orbital-yard.png") center bottom / 100% 100% no-repeat;
-}
-#builder .studio {
-  background:rgb(var(--yard) / .72);
-  border-color:rgb(194 156 93 / .6);
-}
-#builder .workspace {background:rgb(var(--yard) / .32)}
-#builder #board button.empty {background:rgb(var(--yard) / .27)}
-#builder > .flight {opacity:.48}
-@media(max-width:800px){
-  #builder::before {background-size:cover; background-position:74% bottom}
-}
