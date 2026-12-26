@@ -26,8 +26,10 @@
   }
   for(const event of ["playing","pointerdown","keydown"])document.addEventListener(event,attach,true);
   const $=id=>document.getElementById(id);
+  const introCount=2;
   const tracks=[
-    ["AWS Chapter Intro","PUO","intro"],
+    ["Star Wars (Main Theme)","John Williams","star-wars-main"],
+    ["The Imperial March (Darth Vader's Theme)","John Williams","imperial-march"],
     ["Pumped Up Kicks","Foster the People","pumped-up-kicks"],
     ["You Make My Dreams (Come True)","Daryl Hall & John Oates","you-make-my-dreams"],
     ["Rein Me In","Sam Fender & Olivia Dean","rein-me-in"],
@@ -69,8 +71,8 @@
     update();play();
   }
   function next(){
-    if(!shuffle)return select(index===tracks.length-1?1:index+1);
-    if(!bag.length)bag=tracks.map((_,i)=>i).slice(1).filter(i=>i!==index);
+    if(!shuffle || index<introCount-1)return select(index===tracks.length-1?introCount:index+1);
+    if(!bag.length)bag=tracks.map((_,i)=>i).slice(introCount).filter(i=>i!==index);
     select(bag.splice(Math.floor(Math.random()*bag.length),1)[0]);
   }
   $("prev-song").onclick=()=>{bag=[];select(history.pop()??(index===0?tracks.length-1:index-1),false);};
