@@ -278,3 +278,4 @@ main > .partners::before {
   }
 }
 @keyframes partner-scroll {to{transform:translateX(calc(-100% / 3))}}
+.queue-art {display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:12px;margin-bottom:9px;border:1px solid #cb984f88}
