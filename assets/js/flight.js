@@ -22,7 +22,7 @@
       ctx.scale(scale, scale);
     }
   });
-  for (const area of document.querySelectorAll(".site-header, main > section, .site-footer")) {
+  for (const area of document.querySelectorAll(".site-header, main > section, .site-footer, .partners")) {
     const canvas = document.createElement("canvas");
     canvas.className = "flight";
     canvas.setAttribute("aria-hidden", "true");

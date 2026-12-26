@@ -172,9 +172,37 @@
   }
 }
 
-main > .partners {max-width:none;background:var(--navy)}
-.partners {padding-block:32px;color:#ffda99}
-[data-theme=light] .partners {color:#613b10}
+.partners.container {
+  --veil:linear-gradient(#030b19ba, #030b1928 70%, #030b1970);
+  position:relative; isolation:isolate; max-width:none;
+  padding-block:36px clamp(64px,7vw,120px);color:#ffda99;
+  background:var(--veil),url("../img/orb-dawn.png") center bottom / cover no-repeat;
+}
+[data-theme=light] .partners {
+  --veil:linear-gradient(#fff9edfa,#fff9edaa 36%,#fff9ed0a 86%);
+  color:#613b10;
+}
+.partners > .flight {opacity:.6}
+@property --orbit-angle {
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+.partner-grid a::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  border-radius:inherit; padding:2px;
+  background:conic-gradient(from var(--orbit-angle),transparent 0deg,var(--brand) 60deg,white 70deg,transparent 74deg,
+    transparent 180deg,#ffbe56 240deg,white 250deg,transparent 254deg);
+  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  mask-composite:exclude;
+}
+.partner-grid a:nth-child(2) {--lag:-1.4s}
+.partner-grid a:nth-child(3) {--lag:-2.8s}
+.partner-grid a:nth-child(4) {--lag:-4.2s}
+.running .partners.in-view .partner-grid a::before {
+  animation:partner-orbit 5.6s linear var(--lag,0s) infinite;
+}
+@keyframes partner-orbit {to{--orbit-angle:360deg}}
 .partners h2 {
   display:flex;align-items:center;justify-content:center;gap:16px;
   font:600 clamp(11px,1.2vw,14px)/1.5 var(--font-mono);
@@ -206,10 +234,10 @@ main > .partners {max-width:none;background:var(--navy)}
   border:1px solid var(--brand);opacity:.28;
   background:linear-gradient(110deg,transparent 42%,#ffffff45 50%,transparent 58%) 130% 0/350% 100%;
 }
-.running .partner-grid a::after {animation:partner-shine 7s ease-in-out infinite}
-.partner-grid a:nth-child(2)::after {animation-delay:-5s}
-.partner-grid a:nth-child(3)::after {animation-delay:-3.5s}
-.partner-grid a:nth-child(4)::after {animation-delay:-2s}
+.running .partners.in-view .partner-grid a::after {animation:partner-shine 7s ease-in-out infinite}
+.running .partners.in-view .partner-grid a:nth-child(2)::after {animation-delay:-5s}
+.running .partners.in-view .partner-grid a:nth-child(3)::after {animation-delay:-3.5s}
+.running .partners.in-view .partner-grid a:nth-child(4)::after {animation-delay:-2s}
 @keyframes partner-shine {
   0% {background-position:120% 0}
   15% {opacity:.95}
@@ -217,6 +245,6 @@ main > .partners {max-width:none;background:var(--navy)}
 }
 .partner-grid a:is(:hover,:focus-visible) {border-color:var(--brand);box-shadow:0 0 20px color-mix(in srgb,var(--brand) 30%,transparent)}
 @media(max-width:760px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-.running footer .partner-grid img {animation:partner-float 3.8s ease-in-out infinite alternate}
-.running footer .partner-grid a:nth-child(even) img {animation-delay:-3.8s}
+.running .partners.in-view .partner-grid img {animation:partner-float 3.8s ease-in-out infinite alternate}
+.running .partners.in-view .partner-grid a:nth-child(even) img {animation-delay:-3.8s}
 @keyframes partner-float {from{transform:translateY(-2px)}to{transform:translateY(2px)}}
