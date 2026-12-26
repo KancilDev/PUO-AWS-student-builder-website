@@ -99,14 +99,42 @@ body:not(.running) .t-cursor { animation: none; }
 .running .in-view .badge { animation: badge-hop 3s ease-in-out var(--delay,0s) infinite; }
 @keyframes badge-hop { 15% { translate: 0 -5px; } 30% { translate: 0; } }
 
-/* Activities: a travelling accent and staggered icon movement. */
+/* The solid face hides the comet on the far side, leaving its halo visible. */
 .card,.team-card { position: relative; }
-.card::before {
-  content: ""; position: absolute; inset: 0 12px auto;
-  height: 3px; background: linear-gradient(90deg,var(--signal),var(--gold));
-  transform-origin: left; transform: scaleX(.2); border-radius: 4px;
+@supports (offset-path: inset(2px round 8px)) {
+  .card { isolation:isolate; --flare:#ffad36; }
+  .card:nth-child(2),.card:nth-child(3) { --flare:#23d8c7; }
+  .card::before {
+    content:""; position:absolute; inset:-1px; z-index:-1;
+    border:1px solid var(--border-light); border-radius:inherit;
+    background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--flare) 10%,transparent),transparent 60%),var(--white);
+    pointer-events:none;
+  }
+  [data-theme=dark] .card::before {background-color:#191b24}
+  .card::after {
+    content:""; position:absolute; top:0; left:0; pointer-events:none;
+    width:66px; height:3px; border-radius:100%;
+    color:var(--flare);
+    background:linear-gradient(90deg,transparent,currentColor 85%,#fff 98%);
+    offset-path:inset(2px round 10px);
+    offset-anchor:95% 50%;
+    filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor);
+    animation:card-orbit 8s linear var(--delay,0s) infinite paused;
+  }
+  .running .in-view .card::after {animation-play-state:running}
+  @keyframes card-orbit {
+    from {offset-distance:0%}
+    to {offset-distance:100%}
+  }
+  @keyframes card-depth {
+    0%,31%,78%,100% {z-index:1;scale:1}
+    38%,70% {z-index:-2;scale:.8}
+  }
+  .card::after {
+    animation-name:card-orbit,card-depth;
+    transform-origin:95% 50%;
+  }
 }
-.running .in-view .card::before { animation: grow-line 4s ease-in-out var(--delay,0s) infinite; }
 @keyframes grow-line { 45% { transform: scaleX(1); } }
 .running .in-view :is(.card,.event-list li) > svg {
   animation: icon-lift 3.6s ease-in-out var(--delay,0s) infinite;
