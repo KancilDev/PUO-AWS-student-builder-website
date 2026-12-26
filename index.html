@@ -110,7 +110,8 @@
         </div>
 
         <div class="hero-visual" aria-hidden="true">
-          <svg class="cloud-lab" viewBox="0 0 480 300" focusable="false">
+          <noscript><style>svg.cloud-lab {visibility:visible !important}</style></noscript>
+          <svg style="visibility:hidden" class="cloud-lab" viewBox="0 0 480 300" focusable="false">
             <defs>
               <linearGradient id="plate" x2="1" y2="1"><stop stop-color="#27557b"/><stop offset="1" stop-color="#101e35"/></linearGradient>
               <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe59b"/><stop offset="1" stop-color="#ff9300"/></linearGradient>
@@ -631,6 +632,10 @@
   <script src="assets/js/lucide.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/globe.js"></script>
+  <script>
+    // Reveal the static fallback only if WebGL or the globe script failed.
+    document.querySelector("svg.cloud-lab")?.style.removeProperty("visibility");
+  </script>
   <div class="music-dock" role="group" aria-label="Website music">
     <div id="queue" hidden>
       <div class="queue-head"><strong>Chapter playlist</strong><button id="close-list" aria-label="Close playlist">×</button></div>
