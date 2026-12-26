@@ -174,3 +174,34 @@ body:not(.running) .reveal { opacity: 1; transform: none; transition: none; }
   .hero {padding:56px 0 32px;}
 }
 .hero { overflow: clip; }
+
+/* Two chapter illustrations share one panoramic sheet. */
+#activities, #events { padding-top:0; }
+.sky-scene {
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:end; height:clamp(280px,32vw,530px);
+  margin-bottom:clamp(32px,5vw,64px); background:#102333;
+}
+.sky-scene::before, .sky-scene::after, .sky-scene canvas {
+  content:""; position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:-1;
+}
+.sky-scene::before {
+  background:url("../img/sky-chapters.png") 60% top / cover no-repeat;
+  height:203%;
+}
+#events .sky-scene::before {top:auto; background-position:50% bottom}
+.sky-scene::after {
+  background:linear-gradient(0deg,#060a15e8,transparent 57%),
+             linear-gradient(65deg,#0908198c,transparent 46%);
+}
+.sky-scene .container {padding-bottom:clamp(24px,4vw,64px)}
+.sky-scene .container .mono-kicker {color:#ffe0a3;margin-bottom:10px}
+.sky-scene .container h2 {
+  color:#fff6e5;max-width:none;margin:0;text-wrap:balance;
+  font:italic 500 clamp(32px,4.4vw,76px)/1.06 Georgia,serif;
+}
+@media(max-width:600px){
+  .sky-scene::after {background:linear-gradient(0deg,#060a15f5,transparent 75%)}
+  .sky-scene::before {background-position:74% top}
+}
