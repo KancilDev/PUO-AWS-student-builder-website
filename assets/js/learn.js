@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const lab=document.querySelector("#learn");
   const row=document.createElement("div");
   row.className="lab-controls";
-  lab.querySelector(".container").prepend(row);
+  lab.querySelector(":scope > .container").prepend(row);
   const controls=document.querySelectorAll(".theme-toggle,.motion-switch");
   new IntersectionObserver(([entry])=>{
     const target=entry.isIntersecting?row:document.body;

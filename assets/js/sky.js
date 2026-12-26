@@ -1,6 +1,6 @@
 // Project a small courier hull around its nose-to-tail axis as it banks.
 (() => {
-  const scenes = document.querySelectorAll(".sky-scene");
+  const scenes = document.querySelectorAll(".sky-scene, .transmission");
   const visible = new Set();
   let frame, last, time = 0;
   const panels = new Map();
@@ -49,10 +49,48 @@
     c.restore();
   }
 
+  // Ambient light follows the setting of each illustrated chapter.
+  function atmosphere(c,w,h,chapter) {
+    const sparks = chapter==="builder" || chapter==="hall-of-fame";
+    const sky = chapter==="team" || chapter==="footer";
+    c.save();
+    c.globalCompositeOperation="lighter";
+    for(let i=0;i<44;i++) {
+      const seed=i*1.618;
+      const phase=(time*(sparks?.18:.06)+seed)%1;
+      const x=w*((seed*.43)%1)+Math.sin(time+seed)*8;
+      const y=h*(sky?(seed*.29)% .55:.78-phase*.78);
+      c.globalAlpha=(sky?.5+.48*Math.sin(time*1.5+i):Math.sin(phase*Math.PI)*.78);
+      c.fillStyle=sparks?"#ffb146":chapter==="contact"?"#ffdf81":"#8ffcff";
+      c.fillRect(x,y,i%6===0?2:1,chapter==="builder"?5:2);
+    }
+    if(chapter==="learn"){
+      const y=h*(.35+.32*Math.sin(time*1.35));
+      const beam=c.createLinearGradient(w*.45,0,w,0);
+      beam.addColorStop(0,"transparent");
+      beam.addColorStop(.55,"#57e6ffcc");
+      beam.addColorStop(1,"transparent");
+      c.fillStyle=beam;
+      c.fillRect(0,y,w,1.5);
+    }
+    if(sky){
+      const u=(time/6)%1;
+      c.globalAlpha=Math.sin(u*Math.PI);
+      const x=w*(.88-u*.68),y=h*(.04+u*.45);
+      const tail=c.createLinearGradient(x,y,x+85,y-25);
+      tail.addColorStop(0,"#c1fbff");
+      tail.addColorStop(1,"transparent");
+      c.strokeStyle=tail;
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+85,y-25);c.stroke();
+    }
+    c.restore();
+  }
+
   function draw(panel) {
     const {c,w,h,orbit} = panel;
     panel.offset += (panel.target-panel.offset)*.08;
     c.clearRect(0,0,w,h);
+    if (panel.chapter) return atmosphere(c,w,h,panel.chapter);
     if (orbit) {
       for(let i=0;i<65;i++) {
         c.fillStyle = "rgba(216,245,255,"+(.5+.48*Math.sin(time*2+i))+")";
@@ -102,7 +140,13 @@
     }
   });
   for (const scene of scenes) {
-    const panel={c:scene.querySelector("canvas").getContext("2d"),orbit:!!scene.closest("#events"),offset:0,target:0,w:0,h:0};
+    const canvas=scene.querySelector("canvas") || document.createElement("canvas");
+    canvas.setAttribute("aria-hidden","true");
+    if(!canvas.parentNode) scene.append(canvas);
+    const panel={c:canvas.getContext("2d"),orbit:!!scene.closest("#events"),offset:0,target:0,w:0,h:0};
+    if(scene.classList.contains("panorama")) {
+      panel.chapter=scene.closest("section")?.id || "footer";
+    }
     panels.set(scene,panel);
     scene.addEventListener("pointermove",e=>{
       panel.target=((e.clientY-scene.getBoundingClientRect().top)/scene.clientHeight-.5)*.25;

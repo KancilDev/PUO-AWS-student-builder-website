@@ -205,3 +205,41 @@ body:not(.running) .reveal { opacity: 1; transform: none; transition: none; }
   .sky-scene::after {background:linear-gradient(0deg,#060a15f5,transparent 75%)}
   .sky-scene::before {background-position:74% top}
 }
+
+/* Paired panoramas share a lazy-loaded image. */
+main .section:has(> .panorama) {padding-top:0}
+main #learn.section {padding-top:0}
+.sky-scene.panorama::before {content:none}
+.panorama {--focus:75%;--glint:#ffcf70}
+.panorama img {
+  position:absolute; inset:0; width:100%; height:204%; object-fit:cover;
+  object-position:var(--focus) center; pointer-events:none; z-index:-2;
+}
+.panorama.lower img {top:auto}
+.sky-scene.panorama {height:clamp(250px,28vw,480px)}
+:is(#learn,#builder) .panorama {height:clamp(210px,21vw,350px); margin-bottom:28px}
+.panorama .container h2 {max-width:19ch}
+#learn .panorama h2 {margin-bottom:0}
+#learn .panorama, #team .panorama {--glint:#57faff}
+#contact .panorama {--focus:82%}
+.panorama .container::before, .transmission::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 22% 45% at var(--focus) 38%,var(--glint),transparent);
+  opacity:.12; mix-blend-mode:screen; z-index:-1;
+}
+.running .in-view .panorama .container::before,
+.running .in-view .transmission::after {animation:beacon 4s ease-in-out infinite alternate}
+@keyframes beacon {from{opacity:.04}to{opacity:.29}}
+.transmission {
+  position:relative; isolation:isolate; overflow:hidden;
+  height:clamp(180px,23vw,400px); margin-top:30px; --focus:84%;
+}
+.transmission::before {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(#090a0e,transparent 26%,transparent 76%,#090a0e);
+}
+[data-theme=light] .transmission::before {
+  background:linear-gradient(#fffaf0,transparent 26%,transparent 76%,#fffaf0);
+}
+.transmission canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.panorama .container .mono-kicker {color:#ffe0a3;text-shadow:0 1px 5px #000}
