@@ -1,13 +1,5 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const projects = [...document.querySelectorAll(".index button")];
-  projects.forEach(button => button.onclick = () => {
-    projects.forEach(item => {
-      item.setAttribute("aria-pressed", item === button);
-      $(item.getAttribute("aria-controls")).hidden = item !== button;
-    });
-  });
-
   const tasks = [...$("path").querySelectorAll("input")];
   function progress() {
     const count = tasks.filter(t => t.checked).length;

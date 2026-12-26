@@ -15,12 +15,6 @@
 .community p,.brief p,#certificate p {line-height:1.65;color:var(--body-light);max-width:68ch}
 .community .eyebrow,#certificate .eyebrow {color:var(--aqua);font:600 13px/1.6 var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
 .log {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(22px,5vw,80px)}
-.index button {width:100%;padding:18px 12px;text-align:left;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line);color:var(--ink);background:none;cursor:pointer;font:600 16px var(--font-ui)}
-.index button[aria-pressed=true] {border-left-color:var(--gold);background:#dd9a2412;color:var(--gold)}
-.work img {float:right;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 0 8px 12px}
-.work h3 {font-size:clamp(23px,2vw,31px);line-height:1.22;margin:8px 0 14px}
-.work a {display:inline-block;margin-top:18px}
-#path {margin-top:54px;padding-top:42px;border-top:1px solid var(--line);scroll-margin-top:72px}
 .route {display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0}
 .route div {border-top:2px solid var(--aqua);padding:18px 0;display:flex;flex-direction:column;gap:14px}
 .route a:first-child {font-size:18px;color:var(--ink)}
@@ -65,11 +59,8 @@
   .route div {gap:9px}
   .shortcuts {gap:12px 16px}
   .shortcuts a {font-size:14px}
-  .index button {padding-block:14px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .running .work article:not([hidden]) {animation:enter-work .28s ease-out}
-  @keyframes enter-work {from {opacity:.3;transform:translateY(5px)}}
   @supports(animation-timeline:view()){
     .running .sky-scene>img {animation:scene-depth linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
     @keyframes scene-depth {from {translate:0 -1.5%;scale:1.04} to {translate:0 1.5%;scale:1.04}}
@@ -82,4 +73,23 @@
   #certificate[open] * {color:#122235!important}
   #certificate :is(label,button,form),#certificate::backdrop {display:none}
   #recipient {display:block;font-size:28px;overflow-wrap:anywhere;margin:40px 0}
+}
+
+#path .study-content {scroll-margin-top:72px}
+
+/* Observatory backdrop for the collaboration form alone. */
+#collaborate {
+  --tint:5 15 28;
+  background:linear-gradient(90deg,rgb(var(--tint)/.9),rgb(var(--tint)/.65) 36%,rgb(var(--tint)/.25) 72%,rgb(var(--tint)/.5)),
+    linear-gradient(180deg,rgb(var(--tint)/.56),transparent 56%,rgb(var(--tint)/.24)),
+    url("../img/signal.webp") 84% bottom / 100% 205% no-repeat var(--sheet);
+}
+#collaborate > .flight {opacity:.38}
+[data-theme=light] #collaborate {--tint:255 249 237}
+[data-theme=light] #collaborate #proposal label {background:rgb(var(--tint)/.85);border-radius:6px;padding:4px 8px}
+@media(max-width:960px){
+  #collaborate {
+    background:linear-gradient(180deg,rgb(var(--tint)/.92),rgb(var(--tint)/.72) 52%,rgb(var(--tint)/.48)),
+      url("../img/signal.webp") 80% bottom / auto 205% no-repeat var(--sheet);
+  }
 }

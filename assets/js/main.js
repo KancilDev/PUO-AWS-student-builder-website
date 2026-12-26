@@ -35,7 +35,7 @@
 
   /* ---------- Active nav link on scroll ---------- */
   var navLinks = document.querySelectorAll(".nav-links a");
-  var sections = ["hero", "mission", "about", "activities", "projects", "learn", "builder", "events", "hall-of-fame", "team", "contact", "collaborate"]
+  var sections = ["hero", "mission", "about", "activities", "path", "learn", "builder", "events", "hall-of-fame", "team", "contact", "collaborate"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
@@ -49,7 +49,7 @@
       }
     });
 
-    if (currentId === "builder" || currentId === "projects") currentId = "learn";
+    if (currentId === "builder" || currentId === "path") currentId = "learn";
     if (currentId === "collaborate") currentId = "contact";
     navLinks.forEach(function (link) {
       link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
