@@ -34,7 +34,11 @@
     ["You Make My Dreams (Come True)","Daryl Hall & John Oates","you-make-my-dreams"],
     ["Rein Me In","Sam Fender & Olivia Dean","rein-me-in"],
     ["Earned It","The Weeknd","earned-it"],
-    ["The Reason","Hoobastank","the-reason"]
+    ["The Reason","Hoobastank","the-reason"],
+    ["Kings & Queens (Sped Up)","Sped Up Mage & Syrex","kings-queens-sped-up"],
+    ["Wheel in the Sky","Journey","wheel-in-the-sky"],
+    ["Don't Stop Believin'","Journey","dont-stop-believin"],
+    ["Young and Beautiful","Lana Del Rey","young-and-beautiful"]
   ];
   let index=0,shuffle=false,repeat=false,waiting=true,bag=[];
   const history=[];
