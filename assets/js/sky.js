@@ -1,6 +1,6 @@
 // Project a small courier hull around its nose-to-tail axis as it banks.
 (() => {
-  const scenes = document.querySelectorAll(".sky-scene, .transmission");
+  const scenes = document.querySelectorAll(".sky-scene, .transmission, .honor-art");
   const visible = new Set();
   let frame, last, time = 0;
   const panels = new Map();
@@ -86,10 +86,66 @@
     c.restore();
   }
 
+  // Coordinates follow the individual 1024 by 512 illustration windows.
+  function honorLights(c,w,h,scene) {
+    c.save();
+    c.scale(w/1024,h/512);
+    c.globalCompositeOperation="lighter";
+    function glow(x,y,r,color) {
+      const light=c.createRadialGradient(x,y,0,x,y,r);
+      light.addColorStop(0,color);
+      light.addColorStop(1,color.slice(0,7)+"00");
+      c.fillStyle=light;
+      c.fillRect(x-r,y-r,2*r,2*r);
+    }
+    const cyan="#42eaff";
+    if(scene==="network"){
+      const routes=[[[121,131],[212,212],[392,177],[336,53]],
+        [[684,218],[778,220],[930,271],[712,119]],
+        [[186,75],[272,88],[392,177],[322,254],[212,212]]];
+      routes.forEach((path,i)=>{
+        const count=path.length-1;
+        const phase=(time*.62+i*.7)%(2*count);
+        const p=Math.min(phase,2*count-phase);
+        const j=Math.min(count-1,Math.floor(p));
+        const [x,y]=path[j], [u,v]=path[j+1];
+        const px=x+(u-x)*(p-j),py=y+(v-y)*(p-j);
+        c.strokeStyle=cyan;c.lineWidth=3;c.beginPath();
+        c.moveTo(x,y);c.lineTo(px,py);c.stroke();
+        glow(px,py,29,cyan);glow(px,py,9,"#ffffff");
+      });
+    } else if(scene==="crystal"){
+      glow(766,151,145+48*Math.sin(time*2),"#23bfff80");
+      glow(419,91,32+14*Math.sin(time*2),cyan);
+      c.translate(767,171);c.rotate(-.15);
+      c.strokeStyle="#53ecffac";c.lineWidth=2;
+      for(let i=0;i<3;i++){
+        const a=time*1.6+i*2*Math.PI/3;
+        c.beginPath();c.ellipse(0,0,166,42,0,a-.74,a);c.stroke();
+        glow(166*Math.cos(a),42*Math.sin(a),19,cyan);
+      }
+    } else {
+      c.translate(650,220);
+      glow(0,0,47+13*Math.sin(time*5),cyan);
+      for(let i=0;i<28;i++){
+        const t=(time*1.15+i*.618)%1;
+        const angle=i*2.4, speed=72+i%7*19;
+        const x=Math.cos(angle)*speed,y=Math.sin(angle)*speed-42;
+        c.globalAlpha=(1-t)**2;
+        c.strokeStyle=i%3?"#ffb849":cyan;c.lineWidth=3;
+        c.beginPath();c.moveTo(x*t,y*t+175*t*t);
+        const end=t+.065;
+        c.lineTo(x*end,y*end+175*end*end);c.stroke();
+      }
+    }
+    c.restore();
+  }
+
   function draw(panel) {
     const {c,w,h,orbit} = panel;
     panel.offset += (panel.target-panel.offset)*.08;
     c.clearRect(0,0,w,h);
+    if (panel.honor) return honorLights(c,w,h,panel.honor);
     if (panel.chapter) return atmosphere(c,w,h,panel.chapter);
     if (orbit) {
       for(let i=0;i<65;i++) {
@@ -147,6 +203,7 @@
     if(scene.classList.contains("panorama")) {
       panel.chapter=scene.closest("section")?.id || "footer";
     }
+    panel.honor=['network','crystal','tower'].find(name=>scene.classList.contains(name));
     panels.set(scene,panel);
     scene.addEventListener("pointermove",e=>{
       panel.target=((e.clientY-scene.getBoundingClientRect().top)/scene.clientHeight-.5)*.25;
