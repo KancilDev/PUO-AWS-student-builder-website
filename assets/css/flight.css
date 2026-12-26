@@ -326,3 +326,14 @@ main #learn.section {padding-top:0}
 main > .section:not(#about) {overflow-x:clip}
 :is(.theme-toggle,.motion-switch)::before {offset-path:inset(1px round 50%) !important}
 .music-dock::before {offset-path:inset(1px round 24px) !important}
+
+/* Each window reveals one quadrant of the illustrated activity sheet. */
+.activity-art {
+  position:relative; overflow:hidden; aspect-ratio:3/2;
+  margin:-20px -20px 18px; border-radius:5px;
+}
+.activity-art img {
+  position:absolute; width:202%; max-width:none; height:202%; inset:0 auto auto 0;
+}
+.activity-art:is(.race,.city) img {left:auto;right:0}
+.activity-art:is(.atlas,.city) img {top:auto;bottom:0}
