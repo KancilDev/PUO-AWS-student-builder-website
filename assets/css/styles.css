@@ -146,12 +146,6 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 }
 .brand-logo { height: 46px; width: auto; clip-path: url(#crest); }
 .brand-logo-aws { height: 31px; clip-path: none; filter: url(#aws-light); }
-.brand-sep {
-  width: 1px;
-  height: 29px;
-  background: #ffffff58;
-  transform: skew(-14deg);
-}
 .brand-name {
   margin-left: 3px;
   font-size: 15px;
@@ -711,7 +705,7 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
   color:var(--ink);
 }
 .honor-top {display:flex;align-items:center;gap:12px;margin-bottom:28px}
-.honor-top svg {width:44px;height:44px;padding:9px;border:1px solid #b87c33;border-radius:50%;background:#201910;color:#ffcd76;flex:none}
+.honor-top img {flex:none;width:64px;height:64px;object-fit:cover;object-position:center 30%;border:2px solid #c89243;padding:2px;border-radius:50%;background:#fff5df}
 .honor-top span {font-size:11px;letter-spacing:.07em;text-transform:uppercase}
 .honor h3 {font-size:24px;line-height:1.25;letter-spacing:-.025em}
 .honor h4 {font-size:16px;margin:12px 0 8px}

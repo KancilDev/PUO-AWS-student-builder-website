@@ -26,7 +26,6 @@
 [data-theme=light] :is(.hero-note,.hero .mono-kicker,.footer-col a:hover,.shipping) {color:#864509; background:none;}
 [data-theme=light] .running .shipping {background-image:none; color:#864509;}
 [data-theme=light] .brand-logo-aws {filter:url(#aws-day);}
-[data-theme=light] .brand-sep {background:#98896c;}
 [data-theme=light] .site-footer :is(.footer-note,.coords,.footer-bottom){color:#4a515c;}
 [data-theme=light] :is(.theme-toggle,.motion-switch){background:white;color:#734916;}
 [data-theme=light] .section svg {color:#985612;}
