@@ -117,7 +117,24 @@
     } else if(scene==="crystal"){
       glow(766,151,145+48*Math.sin(time*2),"#23bfff80");
       glow(780,301,32+14*Math.sin(time*2),cyan);
-      c.translate(767,171);c.rotate(-.15);
+      // Project a spinning crystal above the student's palm.
+      c.translate(780,150);
+      for(let i=0;i<18;i++){
+        const phase=(time*.28+i*.618)%1;
+        const radius=36+122*Math.sin(Math.PI*phase);
+        const x=radius*Math.cos(time*1.4+i*2.4);
+        c.globalAlpha=Math.sin(Math.PI*phase);
+        glow(x,148-phase*284,9+i%4,cyan);
+      }
+      c.globalAlpha=1;
+      for(let i=0;i<5;i++){
+        const theta=time*.93+i*2*Math.PI/5;
+        const x=99*Math.cos(theta),y=23*Math.sin(theta);
+        c.strokeStyle="rgba(106,235,255,"+(.52+.36*Math.sin(theta))+")";
+        c.lineWidth=2.6;
+        c.beginPath();c.moveTo(0,-132);c.lineTo(x,y);c.lineTo(0,124);c.stroke();
+      }
+      c.rotate(-.15);
       c.strokeStyle="#53ecffac";c.lineWidth=2;
       for(let i=0;i<3;i++){
         const a=time*1.6+i*2*Math.PI/3;
