@@ -107,3 +107,29 @@
     padding-bottom:clamp(62px,14vw,104px);
   }
 }
+
+#events {--banner:clamp(280px,32vw,530px);padding-bottom:clamp(112px,13vw,240px)}
+#events::before {
+  content:"";position:absolute;inset:var(--banner) 0 0;z-index:-2;pointer-events:none;
+  background:linear-gradient(90deg,transparent 12%,#02091655 60%),
+    url("../img/event-observatory.png") left bottom / cover no-repeat;
+}
+#events #clock-panel {background:rgb(10 19 32 / .77);border-color:#efc88766}
+[data-theme=light] #events::before {
+  background-image:linear-gradient(90deg,#fff9ed30,#fff9ede6 47%,#fff9edcc),
+    url("../img/event-observatory.png");
+}
+[data-theme=light] #events #clock-panel {background:#fff9ede8}
+#events > .flight {opacity:.5}
+@media(max-width:900px){
+  #events {padding-bottom:clamp(150px,32vw,210px)}
+  #events::before {background-position:12% bottom}
+  [data-theme=light] #events::before {
+    background-image:linear-gradient(#fff9ed24,#fff9edf5 61%,#fff9edef 88%,transparent 97%),
+      url("../img/event-observatory.png");
+  }
+  [data-theme=dark] #events::before {
+    background-image:linear-gradient(transparent,#02091666 55%,#020916df 90%,transparent),
+      url("../img/event-observatory.png");
+  }
+}
