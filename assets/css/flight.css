@@ -271,3 +271,58 @@ main #learn.section {padding-top:0}
 }
 .transmission canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .panorama .container .mono-kicker {color:#ffe0a3;text-shadow:0 1px 5px #000}
+
+/* Follow the actual rounded perimeter, including pill and circular controls. */
+@supports (offset-path: inset(1px round 10px)) {
+  :where(.btn,.nav-toggle,.link-row a,.honor,.map-card,.challenge,.studio,
+    .workspace,#clock-panel,#services button,#choices button,.studio button,
+    #preview,#tracks button) {position:relative}
+  .lab-controls :is(.theme-toggle,.motion-switch) {position:relative;inset:auto}
+
+  :is(.honor,.team-card,.poster-card,.map-card,.challenge,.studio,.workspace,
+      #clock-panel,.music-dock,#queue,.btn,.nav-toggle,.link-row a,#services button,
+      #choices button,.studio button,#preview,#tracks button,.theme-toggle,.motion-switch) {
+    --trail:#ffad36;
+    --phase:-1s;
+    --length:48px;
+    --period:9s;
+  }
+  :is(.btn,.nav-toggle,.link-row a,#choices button,.studio button,#preview,
+      #tracks button,.theme-toggle,.motion-switch) {
+    --length:17px;
+    --period:6s;
+  }
+  :is(.honor,.team-card,.btn,.link-row a,button):nth-child(even),
+  .workspace,.map-card,#queue,.motion-switch {--trail:#18c9bd;--phase:-4s}
+  :is(.honor,.team-card,button):nth-child(3n) {--phase:-6.5s}
+
+  :is(.honor,.team-card,.poster-card,.map-card,.challenge,.studio,.workspace,
+      #clock-panel,.music-dock,#queue,.btn,.nav-toggle,.link-row a,#services button,
+      #choices button,.studio button:not(.diagram-downloads button),#preview,#tracks button,.theme-toggle,.motion-switch)::before,
+  .diagram-downloads button::after {
+    content:""; position:absolute; inset:0 auto auto 0; pointer-events:none;
+    z-index:2; width:var(--length); height:2px; border-radius:100%;
+    color:var(--trail); background:linear-gradient(90deg,transparent,currentColor 82%,white);
+    offset-path:inset(1px round 10px); offset-anchor:95% 50%; transform-origin:95% 50%;
+    filter:drop-shadow(0 0 3px currentColor);
+    animation:card-orbit var(--period) linear var(--phase) infinite paused,
+              orbit-depth var(--period) ease-in-out var(--phase) infinite paused;
+  }
+  .running :where(.in-view) :is(.honor,.team-card,.poster-card,.map-card,.challenge,
+      .studio,.workspace,#clock-panel,.btn,.nav-toggle,.link-row a,#services button,
+      #choices button,.studio button:not(.diagram-downloads button),#preview)::before,
+  .running .in-view .diagram-downloads button::after,
+  .running :is(.music-dock,#queue,#tracks button,.theme-toggle,.motion-switch)::before {
+    animation-play-state:running;
+  }
+  .music-dock.scrolling::before,.music-dock.scrolling #queue::before,
+  .studio button:is(:disabled,.empty)::before,.diagram-downloads button:disabled::after {display:none}
+  @keyframes orbit-depth {
+    0%,32%,78%,100% {opacity:1;scale:1}
+    42%,67% {opacity:0;scale:.45}
+  }
+}
+/* Contain the swept bounds of rotating trails without creating scroll containers. */
+main > .section:not(#about) {overflow-x:clip}
+:is(.theme-toggle,.motion-switch)::before {offset-path:inset(1px round 50%) !important}
+.music-dock::before {offset-path:inset(1px round 24px) !important}
