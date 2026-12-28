@@ -155,3 +155,34 @@
 }
 .running.playing #concert-title::before {animation:spin-record 4s linear infinite}
 @keyframes spin-record {to{transform:rotate(360deg)}}
+/* Each star reflects the existing saved task state. */
+#path .route {position:relative;margin-top:38px}
+#path .route::before {
+  content:"";position:absolute;left:calc((100% - 56px)/6);right:calc((100% - 56px)/6);
+  top:0;height:1px;background:linear-gradient(90deg,var(--aqua),var(--gold),var(--aqua));
+}
+#path .route > div {position:relative;border:0;padding-top:28px}
+#path .route > div::before {
+  content:"✧";position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+  border-radius:50%;background:var(--surface,#0b1824);color:var(--aqua);
+  font:26px/30px Georgia;text-align:center;width:30px;
+}
+#path .route > div:has(:checked)::before {content:"✦";color:#ffd185;box-shadow:0 0 18px #ffbf545e}
+#path .route > div:is(:hover,:focus-within)::before {outline:1px solid var(--gold);outline-offset:3px}
+#events .timeline details {position:relative}
+#events .timeline details::before {
+  content:"";position:absolute;left:-5px;top:17px;width:9px;height:9px;
+  background:var(--aqua);border-radius:50%;
+}
+#events .timeline details[open]::before {background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.running #events .timeline details[open] p {animation:open-step .4s ease-out}
+@keyframes open-step {from {opacity:0;transform:translateY(6px)}}
+.running #events .poster-card img {transition:filter 1s ease,transform 1.4s ease}
+.running #events:has(.timeline summary:is(:hover,:focus-visible)) .poster-card img {
+  transform:scale(1.015);filter:brightness(1.08) saturate(1.1);
+}
+@media(max-width:760px){
+  #path .route::before {left:15px;width:1px;height:auto;top:0;bottom:0}
+  #path .route > div {padding:0 0 24px 48px}
+  #path .route > div::before {left:15px;top:0}
+}

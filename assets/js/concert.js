@@ -89,6 +89,23 @@ window.createConcert = function(audio, tracks) {
     phase+=dt*(.55+level);
     ctx.globalCompositeOperation="lighter";
     const color=colors[index];
+    // Trace the painted baton from the conductor's wrist with a fading beat arc.
+    const swing = Math.min(1, level * .7 + mids * .6);
+    const angle = -1.03 + .52 * swing;
+    ctx.save();
+    ctx.translate(641,84);
+    ctx.globalAlpha = swing * .78;
+    ctx.strokeStyle = "#ffe5aa";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.lineTo(75*Math.cos(angle),75*Math.sin(angle));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0,0,75,-1.03,angle);
+    ctx.stroke();
+    glow(75*Math.cos(angle),75*Math.sin(angle),19,"#ffdc88",swing);
+    ctx.restore();
     glow(450,220,270,color,.42*level);
     glow(138,179,158,"#ffbf58",.55*mids);
     glow(785,180,170,color,.6*mids);

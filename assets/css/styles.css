@@ -359,8 +359,7 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
   z-index: -2;
   pointer-events: none;
 }
-.about-art::before {
-  content: "";
+.about-art .about-sky { overflow: hidden;
   display: block;
   position: sticky;
   top: 0;
@@ -381,7 +380,7 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 #about .about-intro, #about h2 { width: 54%; }
 @media (max-width: 900px) {
   #about { padding-top: min(68vw, 50vh); }
-  .about-art::before { background-position: 18% center; }
+  .about-art .about-sky { background-position: center top; background-size: 100% auto; }
   .about-art::after {
     mask-image: none;
     background: linear-gradient(to bottom, transparent, rgb(var(--paper) / .89) min(68vw, 50vh));
@@ -739,3 +738,42 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 .link-row {flex-wrap:wrap}
 .link-row a {width:auto;gap:6px;padding:0 10px;font-size:13px;font-weight:600}
 @media(max-width:920px){.honors{grid-template-columns:1fr}.honor-top{margin-bottom:16px}}
+/* Keep the original painting fixed beneath translucent clouds and stars. */
+
+.about-sky::before,.about-sky::after {
+  content:"";position:absolute;inset:-8%;pointer-events:none;
+}
+.about-sky::before {
+  background:radial-gradient(ellipse 28% 10% at 78% 23%,#ffdda345,transparent),
+    radial-gradient(ellipse 26% 8% at 94% 32%,#fff0cd38,transparent),
+    linear-gradient(152deg,transparent 46%,#ffdeb91c 50%,transparent 54%);
+  mix-blend-mode:screen;
+}
+.about-sky::after {
+  background:radial-gradient(circle at 24% 48%,#ffeac0 1px,transparent 2px) 0 0/227px 181px,
+    radial-gradient(circle at 71% 19%,#85f9ff 1px,transparent 1.6px) 0 0/293px 237px;
+  opacity:.5;
+}
+.running #about.in-view .about-sky::before {animation:cloud-shift 18s ease-in-out infinite alternate}
+.running #about.in-view .about-sky::after {animation:star-rise 23s ease-in-out infinite alternate}
+@keyframes cloud-shift {to {transform:translate(-6%,3%) skewY(-3deg);opacity:.55}}
+@keyframes star-rise {to {transform:translate(3%,-6%);opacity:.18}}
+#about .about-copy p {line-height:1.75;text-wrap:pretty;margin-bottom:1.2em}
+
+#hall-of-fame .honor-top img {
+  border:2px solid transparent;padding:3px;
+  background:linear-gradient(#142132,#142132) padding-box,
+    conic-gradient(from 35deg,#aa6823,#ffefb8,#b67328,#fff1ba,#aa6823) border-box;
+  box-shadow:0 0 0 2px #d09b4738,0 4px 16px #27170626;
+}
+.running .honor-top img {transition:box-shadow .5s ease}
+.honor:is(:hover,:focus-within) .honor-top img {
+  box-shadow:0 0 0 2px #ffd89285,0 0 20px #fbb85266;
+}
+@media(max-width:600px){
+  .music-dock {bottom:calc(12px + env(safe-area-inset-bottom))}
+  body > .theme-toggle {bottom:calc(68px + env(safe-area-inset-bottom))}
+  body > .motion-switch {bottom:calc(14px + env(safe-area-inset-bottom))}
+  body:has(#queue:not([hidden])) > :is(.theme-toggle,.motion-switch) {visibility:hidden}
+  html {scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}

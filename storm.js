@@ -126,7 +126,7 @@ export function storm(scene,globe,orbit,fill,rim,audio){
     const day=document.documentElement.dataset.theme==='light';
     rim.uniforms.tint.value.set(day?0x06778f:0xffcd83).lerp(hot,energy);
     fill.color.copy(base.set(0x48e5ff)).lerp(cold,energy);
-    fill.intensity=25+low*72;
+    fill.intensity=26+low*42;
     globe.scale.setScalar(1+low*.065);
     orbit.scale.setScalar(1+low*.052);
     speed+=dt*(low*.7+high);

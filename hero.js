@@ -85,7 +85,7 @@ function init(){
   function draw(dt=0){
     const acceleration=updateStorm(dt,time);
     fill.position.set(2.5*Math.cos(time),-1.8,2.8);
-    globe.rotation.set(.22+y,time*.19+x,-.24);
+    globe.rotation.set(.22+y,time*.095+x,-.24);
     flights.forEach(({path,dot},i)=>path.getPoint((time*.39+i*.37)%1,dot.position));
     blocks.forEach((cube,i)=>{
       const a=time*.49+acceleration+i*Math.PI/2;
