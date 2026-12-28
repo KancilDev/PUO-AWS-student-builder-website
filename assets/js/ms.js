@@ -1,4 +1,5 @@
 window.chapterMalay = {
+  "Planet effects": "Kesan planet",
   "AI agents": "Ejen AI",
   "About": "Tentang",
   "Learn": "Belajar",

@@ -703,11 +703,6 @@
 
   <script src="assets/js/lucide.min.js"></script>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/globe.js"></script>
-  <script>
-    // Reveal the static fallback only if WebGL or the globe script failed.
-    document.querySelector("svg.cloud-lab")?.style.removeProperty("visibility");
-  </script>
   <div class="music-dock" role="group" aria-label="Website music">
     <div id="queue" hidden>
       <div class="queue-head"><strong>Chapter playlist</strong><button id="close-list" aria-label="Close playlist">×</button></div>
@@ -716,6 +711,7 @@
       <div class="queue-tools">
         <button id="shuffle" aria-pressed="false">Shuffle</button>
         <button id="repeat" aria-pressed="false">Repeat one</button>
+        <label class="planet-control">Planet effects <input id="planet-power" type="range" min="0" max="100" value="75"></label>
         <input aria-label="Music volume" id="music-volume" type="range" min="0" max="100" value="70">
       </div>
     </div>
@@ -727,6 +723,11 @@
     <button id="play-song" aria-label="Play"></button>
     <button id="next-song" aria-label="Next track">⏭</button>
   </div>
+  <script src="assets/js/globe.js"></script>
+  <script>
+    // Reveal the static fallback only if WebGL or the globe script failed.
+    document.querySelector("svg.cloud-lab")?.style.removeProperty("visibility");
+  </script>
   <script src="assets/js/player.js"></script>
 </body>
 </html>

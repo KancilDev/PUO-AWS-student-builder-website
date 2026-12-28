@@ -1,3 +1,4 @@
+import {storm} from './storm.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import * as T from 'three';
 
@@ -8,7 +9,7 @@ if (context) init();
 
 function init(){
   const renderer = new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.2:1.65));
   renderer.setSize(480,300,false);
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(39,1.6,.1,30);
   camera.position.z = 5.55;
@@ -80,26 +81,14 @@ function init(){
   palette();
   document.addEventListener('palette',()=>{palette();draw();});
   const audio=document.querySelector("#intro");
-  let bins=new Uint8Array(256),level=0;
-  function react(){
-    const analyser=window.chapterAnalyser;
-    let bass=0;
-    if(analyser && !audio.muted && !audio.paused){
-      analyser.getByteFrequencyData(bins);
-      bass=Math.max(0,(bins[1]+bins[2]+bins[3])/765-.32)*1.45;
-    }
-    level+=(bass-level)*.32;
-    globe.scale.setScalar(1+level*.054);
-    fill.intensity=25+level*65;
-    orbit.scale.setScalar(1+level*.04);
-  }
-  function draw(){
-    react();
+  const updateStorm=storm(scene,globe,orbit,fill,rim,audio);
+  function draw(dt=0){
+    const acceleration=updateStorm(dt,time);
     fill.position.set(2.5*Math.cos(time),-1.8,2.8);
     globe.rotation.set(.22+y,time*.19+x,-.24);
     flights.forEach(({path,dot},i)=>path.getPoint((time*.39+i*.37)%1,dot.position));
     blocks.forEach((cube,i)=>{
-      const a=time*.49+i*Math.PI/2;
+      const a=time*.49+acceleration+i*Math.PI/2;
       cube.position.set(2.03*Math.cos(a),2.03*Math.sin(a),0);
       cube.rotation.set(a,time,a);
     });
@@ -107,9 +96,10 @@ function init(){
   }
   function loop(now){
     if(now-last>=30){
-      time+=Math.min(60,now-last)/1000;
+      const dt=Math.min(60,now-last)/1000;
+      time+=dt;
       last=now;
-      draw();
+      draw(dt);
     }
     frame=requestAnimationFrame(loop);
   }

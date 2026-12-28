@@ -111,3 +111,7 @@
       url("../img/laurel-hall.webp") 83% bottom / cover no-repeat var(--sheet);
   }
 }
+
+.queue-tools {flex-wrap:wrap}
+.planet-control {order:1;flex-basis:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--ink)}
+#planet-power {width:45%;accent-color:var(--gold)}
