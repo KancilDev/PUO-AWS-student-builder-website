@@ -1,4 +1,5 @@
 window.chapterMalay = {
+  "AI agents": "Ejen AI",
   "About": "Tentang",
   "Learn": "Belajar",
   "Events": "Acara",

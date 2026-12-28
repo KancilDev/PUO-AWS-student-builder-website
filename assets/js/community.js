@@ -50,7 +50,7 @@
   for (const link of document.querySelectorAll(".partner-grid a")) {
     const caption = document.createElement("span");
     caption.className = "partner-info";
-    caption.textContent = ({kd:"Developer community",wazuh:"Security monitoring",hackviser:"Security training",kiro:"AI development tools"})[link.className];
+    caption.textContent = ({kd:"Developer community",wazuh:"Security monitoring",hackviser:"Security training",kiro:"AI development tools",boxcompute:"AI agents"})[link.className];
     link.append(caption);
   }
   document.addEventListener("keydown", e => {

@@ -221,7 +221,7 @@ main > .partners::before {
 }
 .partners h2::after {rotate:180deg}
 .partner-grid {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;
   max-width:1072px;margin:auto;
 }
 .partner-grid a {
@@ -235,6 +235,8 @@ main > .partners::before {
 .partner-grid .wazuh {--brand:#63baff;background:#294366}
 .partner-grid .wazuh img {height:146%;width:auto;mask-image:linear-gradient(90deg,transparent,#000 30% 70%,transparent)}
 .partner-grid .hackviser {--brand:#81ff49;background:#192a40}
+.partner-grid .boxcompute {--brand:#68ceff;--lag:-5.6s;background:#a5dffc}
+.partner-grid .boxcompute img {width:92%;height:auto}
 .partner-grid .kiro {--brand:#a77aff;background:black}
 .partner-grid .kiro img {width:116%;max-height:180%;object-fit:contain}
 .partner-grid a::after {
