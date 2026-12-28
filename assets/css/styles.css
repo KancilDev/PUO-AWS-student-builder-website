@@ -740,24 +740,6 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 .link-row a {width:auto;gap:6px;padding:0 10px;font-size:13px;font-weight:600}
 @media(max-width:920px){.honors{grid-template-columns:1fr}.honor-top{margin-bottom:16px}}
 
-.about-art.flying::before { display:none }
-#about:has(.flying) > .flight { opacity:.22 }
-.about-art.flying {
-  background: linear-gradient(#07132340,#07132380), url("../img/orb-dawn.webp") center / cover;
-}
-.about-art canvas {
-  aspect-ratio:1;
-  display:block;
-  position:sticky;
-  top:0;
-  width:min(48vw, 88vh);
-  height:auto;
-  margin-left:53%;
-  max-width:47%;
-}
-@media(max-width:900px){
-  .about-art canvas { width:min(76vw,55vh); max-width:none; margin:auto; }
-}
 .chapter-story {
   position:relative; isolation:isolate; aspect-ratio:16/9; overflow:hidden;
   margin:36px auto; border-radius:18px; background:#071521;

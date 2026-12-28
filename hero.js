@@ -121,5 +121,3 @@ function init(){
   new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',sync);
 }
-
-import './about.js';
