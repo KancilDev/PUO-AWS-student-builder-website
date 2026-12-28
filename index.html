@@ -706,7 +706,20 @@
   <div class="music-dock" role="group" aria-label="Website music">
     <div id="queue" hidden>
       <div class="queue-head"><strong>Chapter playlist</strong><button id="close-list" aria-label="Close playlist">×</button></div>
-      <img class="queue-art" src="assets/img/orchestra.webp" loading="lazy" decoding="async" width="2172" height="724" alt="">
+      <div id="concert">
+        <div class="stage">
+          <img class="queue-art" src="assets/img/orchestra.webp" loading="lazy" decoding="async" width="2172" height="724" alt="">
+          <canvas id="lights" width="900" height="300" aria-hidden="true"></canvas>
+          <button id="expand-stage" aria-label="Fullscreen orchestra" title="Fullscreen orchestra">⛶</button>
+        </div>
+        <div class="concert-controls">
+          <strong id="concert-title"></strong>
+          <button id="concert-play" aria-label="Play"></button>
+          <time id="elapsed">0:00</time>
+          <input type="range" id="seek" min="0" max="100" step="0.1" value="0" disabled aria-label="Playback position">
+          <time id="duration">–:––</time>
+        </div>
+      </div>
       <div id="tracks"></div>
       <div class="queue-tools">
         <button id="shuffle" aria-pressed="false">Shuffle</button>
@@ -728,6 +741,7 @@
     // Reveal the static fallback only if WebGL or the globe script failed.
     document.querySelector("svg.cloud-lab")?.style.removeProperty("visibility");
   </script>
+  <script src="assets/js/concert.js"></script>
   <script src="assets/js/player.js"></script>
 </body>
 </html>

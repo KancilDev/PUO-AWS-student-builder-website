@@ -98,7 +98,7 @@
   $("queue-toggle").onclick=()=>expand($("queue").hidden);
   $("close-list").onclick=()=>{expand(false);$("queue-toggle").focus();};
   document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&!$("queue").hidden)$("close-list").click();
+    if(e.key==="Escape"&&!document.fullscreenElement&&!$("queue").hidden)$("close-list").click();
   });
   for(const event of ["click","keydown","touchend"])document.addEventListener(event,e=>{
     if(!e.target.closest(".music-dock")){
@@ -114,6 +114,7 @@
   audio.onplaying=audio.onpause=update;
   audio.onended=()=>{if(repeat){audio.currentTime=0;play();}else next();};
   const meter=$("meter").getContext("2d");
+  const concert=window.createConcert(audio,list);
   let last=0;
   function draw(t){
     requestAnimationFrame(draw);
@@ -121,6 +122,7 @@
     last=t;
     const active=analyser&&!audio.paused&&!audio.muted&&document.body.classList.contains("running");
     if(active)analyser.getByteFrequencyData(bins);
+    concert(t,active ? bins : null,index);
     meter.clearRect(0,0,64,48);meter.fillStyle="#d99939";
     [1,3,6,10,16,27,48].forEach((bin,i)=>{
       const h=active?4+bins[bin]*.16:6+14*Math.sin(i*.52);
