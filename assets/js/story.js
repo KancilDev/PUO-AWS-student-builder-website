@@ -1,6 +1,6 @@
 (() => {
   const stage = document.querySelector('.chapter-story')
-  const scenes = ['Skyfall.mp4','Human-Duel.png','Sky-Duel.png','Fireball.mp4','AWS-PUO.mp4']
+  const scenes = ['AWS-PUO.mp4','Skyfall.mp4','Human-Duel.png','Sky-Duel.png','Fireball.mp4']
   let current = stage.querySelector('img'), index = -1, visible = false, timer, pending
   const active = () => visible && !document.hidden && document.body.classList.contains('running')
 
@@ -11,6 +11,7 @@
     const item = pending = document.createElement(video ? 'video' : 'img')
     if (video) {
       item.muted = item.playsInline = true
+      item.playbackRate = .75
       item.onended = advance
     } else item.alt = ''
     item[video ? 'onloadeddata' : 'onload'] = () => {
@@ -20,7 +21,7 @@
       current = item
       item.className = 'enter'
       old.after(item)
-      setTimeout(() => old.remove(), 750)
+      setTimeout(() => old.remove(), 1450)
       sync()
     }
     item.onerror = () => {
@@ -35,7 +36,7 @@
     if (!active()) return current.pause?.()
     if (pending) return
     if (index < 0 || current.ended) return advance()
-    if (!current.play) timer = setTimeout(advance, 3200)
+    if (!current.play) timer = setTimeout(advance, 5500)
     else current.play().catch(() => {
       if (active()) timer = setTimeout(advance, 3200)
     })
