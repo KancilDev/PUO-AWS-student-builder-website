@@ -376,7 +376,7 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
   animation: about-zoom 9s ease-in-out infinite alternate paused;
 }
 .running #about.in-view .about-sky::before { animation-play-state: running; }
-@keyframes about-zoom { to { transform: scale(1.09); } }
+@keyframes about-zoom { to { transform: scale(var(--about-zoom, 1.09)); } }
 #about > .flight { display: none; }
 .about-art::after {
   content: "";
@@ -390,7 +390,12 @@ section { scroll-margin-top: calc(var(--header-h) + 8px); }
 #about .about-intro, #about h2 { width: 54%; }
 @media (max-width: 900px) {
   #about { padding-top: min(68vw, 50vh); }
-  .about-sky::before { background-position: 16% center; }
+  .about-sky::before {
+    --about-zoom: 1.24;
+    animation-duration: 6s;
+    background-position: 14% center;
+    transform-origin: 36% 19%;
+  }
   .about-art::after {
     mask-image: none;
     background: linear-gradient(to bottom, transparent, rgb(var(--paper) / .89) min(68vw, 50vh));
