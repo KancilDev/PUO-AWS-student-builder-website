@@ -56,13 +56,29 @@
     const size=loc('size'),crop=loc('crop'),offset=loc('offset'),clock=loc('t'),progress=loc('progress');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const scenes=new Map();
-    let frame=0;
+    let frame=0, lastY=Math.max(0,scrollY), lastDown=-Infinity;
+    const holdMs=500, fadeMs=1200, riseMs=400;
+    let intensity=0, previousTime=0;
+    function onScroll(){
+      const y=Math.max(0,scrollY);
+      if(y===lastY)return;
+      lastDown=y>lastY ? performance.now() : -Infinity;
+      lastY=y;
+      schedule();
+    }
     function schedule(){
       if(!frame)frame=requestAnimationFrame(render);
     }
-    function render(){
+    function render(now){
       frame=0;
       const enabled=!reduced.matches && document.body.classList.contains('running') && !gl.isContextLost();
+      // Keep framing tied to position, but let the ink recede at any stopping point.
+      const down=enabled && now-lastDown<holdMs;
+      const dt=Math.max(0,now-previousTime);
+      previousTime=now;
+      intensity=enabled ? Math.max(0,Math.min(1,intensity+(down ? Math.min(dt,50)/riseMs : -dt/fadeMs))) : 0;
+      if(down || intensity>0)schedule();
+      const ink=intensity*intensity*(3-2*intensity);
       for(const scene of scenes.values()){
         const {host,track,layer,image,type}=scene;
         if(!enabled || !scene.visible){
@@ -88,7 +104,7 @@
         if(!width || !height)continue;
         const ratio=Math.min(devicePixelRatio,1.5,1450/Math.max(width,height));
         const w=Math.round(width*ratio),h=Math.round(height*ratio);
-        if(!layer.hidden && layer.width===w && layer.height===h && scene.amount===amount)continue;
+        if(!layer.hidden && layer.width===w && layer.height===h && scene.amount===amount && scene.ink===ink)continue;
         if(!scene.texture){
           scene.texture=gl.createTexture();
           gl.bindTexture(gl.TEXTURE_2D,scene.texture);
@@ -115,13 +131,14 @@
         gl.uniform2f(size,w,h);
         gl.uniform2f(crop,u,v);
         gl.uniform2f(offset,left,top);
-        gl.uniform1f(clock,amount*3);
-        gl.uniform1f(progress,amount);
+        gl.uniform1f(clock,amount*3+ink);
+        gl.uniform1f(progress,ink*(.62+.38*amount));
         gl.drawArrays(gl.TRIANGLES,0,3);
         if(layer.width!==w || layer.height!==h){layer.width=w;layer.height=h}
         layer.getContext('2d').drawImage(canvas,0,0);
         layer.hidden=false;
         scene.amount=amount;
+        scene.ink=ink;
       }
     }
     const observer=new IntersectionObserver(entries=>{
@@ -158,7 +175,7 @@
     new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
     reduced.addEventListener('change',sync);
     canvas.addEventListener('webglcontextlost',sync);
-    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',schedule);
     sync();
 })();
