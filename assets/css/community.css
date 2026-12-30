@@ -95,20 +95,61 @@
 }
 
 /* Certification roadmap */
-#path {
-  --roadmap-tint: 4 14 30;
-  background:
-    linear-gradient(95deg, rgb(var(--roadmap-tint) / .82), transparent 86%),
-    linear-gradient(rgb(var(--roadmap-tint) / .2), rgb(var(--roadmap-tint) / .78) 57%, rgb(var(--roadmap-tint) / .54)),
-    url("../img/laurel-hall.webp") 78% bottom / cover no-repeat var(--sheet);
+#path {--roadmap-tint:4 14 30}
+[data-theme=light] #path {--roadmap-tint:255 250 238}
+.study-backdrop {position:absolute;inset:0;z-index:-2;pointer-events:none}
+.study-camera {
+  position:sticky;top:var(--header-h);overflow:hidden;isolation:isolate;
+  height:calc(100lvh - var(--header-h));
 }
-#path > .flight {opacity:.35}
-[data-theme=light] #path {--roadmap-tint: 255 250 238}
+.study-portrait {
+  position:absolute;left:50%;top:0;translate:-50% 0;
+  width:max(100%,calc(100lvh - var(--header-h)));aspect-ratio:1;
+  background:url("../img/badge-expedition.png") center / cover;
+  transform-origin:57% 14%;
+  animation:study-drift 8s ease-in-out infinite alternate paused;
+}
+.study-camera {--energy:0}
+body:not(.running) .study-camera {--energy:0!important}
+.study-portrait::before {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 27% 24% at 56% 14%,var(--scene-color,#80ceff),transparent);
+  mix-blend-mode:screen;opacity:calc(var(--energy) * .46);
+  transition:opacity .18s linear;
+}
+.study-snow {opacity:calc(.65 + var(--energy) * .35);transition:opacity .2s}
+.study-portrait::after {
+  content:"";position:absolute;inset:0;mix-blend-mode:screen;
+  background:linear-gradient(112deg,transparent 43%,#9ddcff44 48%,#fff9df90 50%,transparent 54%) 0 0 / 200% 100%;
+  mask-image:radial-gradient(ellipse 10% 15% at 57% 15%,black 53%,transparent);
+  animation:visor-light 9s linear infinite paused;
+}
+.study-snow,.study-snow::before,.study-snow::after,.study-camera::after {
+  content:"";position:absolute;inset:0;
+}
+.study-snow::before,.study-snow::after {
+  background-image:radial-gradient(circle at 19% 23%,#fff 1px,transparent 1.8px),
+    radial-gradient(circle at 63% 77%,#c9ecff 1.3px,transparent 2px),
+    radial-gradient(circle at 81% 18%,#fff 1px,transparent 1.7px);
+  background-size:127px 157px,219px 187px,173px 233px;
+  opacity:.72;animation:study-snow 12s linear infinite paused;
+}
+.study-snow::after {filter:blur(1px);scale:1.45;animation-duration:6s;animation-delay:-3s}
+.study-camera::after {
+  background:linear-gradient(90deg,rgb(var(--roadmap-tint) / .86),transparent 73%),
+    linear-gradient(rgb(var(--roadmap-tint) / .24),rgb(var(--roadmap-tint) / .74) 48%,rgb(var(--roadmap-tint) / .57));
+}
+.running #path.in-view :is(.study-portrait,.study-snow)::after,
+.running #path.in-view .study-snow::before,
+.running #path.in-view .study-portrait {animation-play-state:running}
+@keyframes study-drift {to {transform:translateX(-1.4%) scale(1.16)}}
+@keyframes visor-light {0%,18% {background-position:100% 0} 55%,100% {background-position:0 0}}
+@keyframes study-snow {to {background-position:-127px 471px,-219px 561px,-173px 699px}}
+#path > .flight {opacity:.16}
 @media(max-width:760px){
-  #path {
-    background:
-      linear-gradient(90deg, rgb(var(--roadmap-tint) / .91), rgb(var(--roadmap-tint) / .56)),
-      url("../img/laurel-hall.webp") 83% bottom / cover no-repeat var(--sheet);
+  #path {padding-top:clamp(160px,50vw,280px)}
+  .study-camera::after {
+    background:linear-gradient(transparent,rgb(var(--roadmap-tint) / .80) 50vw,rgb(var(--roadmap-tint) / .74));
   }
 }
 
@@ -190,7 +231,7 @@
 #student-rewards {
   scroll-margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr) min(38%,390px);
   align-items:center;gap:clamp(24px,4vw,64px);margin-top:42px;
-  padding:clamp(18px,3vw,42px);background:var(--sheet);border:1px solid var(--line);
+  padding:clamp(18px,3vw,42px);background:rgb(var(--roadmap-tint) / .76);border:1px solid var(--line);
   border-top:3px solid var(--gold);border-radius:16px;
 }
 #reward-title {font:italic clamp(28px,3vw,42px)/1.13 Georgia,serif;margin:10px 0 16px;text-wrap:balance}

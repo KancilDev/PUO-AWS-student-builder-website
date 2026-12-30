@@ -45,7 +45,10 @@
     ["Kings & Queens (Sped Up)","Sped Up Mage & Syrex","kings-queens-sped-up"],
     ["Wheel in the Sky","Journey","wheel-in-the-sky"],
     ["Don't Stop Believin'","Journey","dont-stop-believin"],
-    ["Young and Beautiful","Lana Del Rey","young-and-beautiful"]
+    ["Young and Beautiful","Lana Del Rey","young-and-beautiful"],
+    ["Swan Lake, Act II","Pyotr Ilyich Tchaikovsky","swan-lake"],
+    ["Symphony No. 5, I. Allegro con brio","Ludwig van Beethoven","beethoven-5"],
+    ["Somewhere Only We Know","Keane","somewhere-only-we-know"]
   ];
   let index=0,shuffle=false,repeat=false,waiting=true,bag=[];
   const history=[];

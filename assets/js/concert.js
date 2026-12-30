@@ -6,7 +6,8 @@ window.createConcert = function(audio, tracks) {
   const dock = document.querySelector(".music-dock");
   const seek = $("seek");
   const colors = ["#ffb754","#ff4327","#22edbe","#ff8870","#54baff","#af64ff",
-    "#ff7c27","#ff4891","#ff700d","#ff9814","#ad72ff"];
+    "#ff7c27","#ff4891","#ff700d","#ff9814","#ad72ff","#80ceff","#ffb337","#ff9786"];
+  const camera=document.querySelector(".study-camera");
   const eq = document.createElement("canvas");
   eq.width=64; eq.height=64;
   eq.setAttribute("aria-hidden","true");
@@ -60,6 +61,7 @@ window.createConcert = function(audio, tracks) {
   return function frame(now,bins,index){
     if(index!==current){
       current=index;
+      camera?.style.setProperty("--scene-color",colors[index]);
       dock.style.setProperty("--concert",colors[index]);
       $("concert-title").textContent=$("song").textContent;
       tracks[index].querySelector("span").append(eq);
@@ -73,6 +75,9 @@ window.createConcert = function(audio, tracks) {
     if(!document.body.classList.contains("running"))level=0;
     if(level<.01)level=0;
     $("play-song").style.setProperty("--pulse",Math.round(level*19)+"px");
+    if(camera && camera.closest("#path.in-view")){
+      camera.style.setProperty("--energy", Math.min(1,level*.8+mids*.55).toFixed(2));
+    }
     if($("queue").hidden)return;
     eq.hidden=!bins;
     if(bins){
