@@ -221,7 +221,7 @@ main > .partners::before {
 }
 .partners h2::after {rotate:180deg}
 .partner-grid {
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;
   max-width:1072px;margin:auto;
 }
 .partner-grid a {
@@ -236,6 +236,12 @@ main > .partners::before {
 .partner-grid .wazuh img {height:146%;width:auto;mask-image:linear-gradient(90deg,transparent,#000 30% 70%,transparent)}
 .partner-grid .hackviser {--brand:#81ff49;background:#192a40}
 .partner-grid .boxcompute {--brand:#68ceff;--lag:-5.6s;background:#a5dffc}
+.partner-grid .rekt {--brand:#e4ff00;background:#090909;container-type:inline-size}
+.rekt-mark {
+  color:#e4ff00;font:900 15cqw/1 "JetBrains Mono",monospace;letter-spacing:-.06em;
+  text-shadow:1px 2px #657000;white-space:nowrap;
+  mask-image:repeating-linear-gradient(#000 0 3px,#0009 3px 4px);
+}
 .partner-grid .boxcompute img {width:92%;height:auto}
 .partner-grid .kiro {--brand:#a77aff;background:black}
 .partner-grid .kiro img {width:116%;max-height:180%;object-fit:contain}

@@ -1,4 +1,5 @@
 window.chapterMalay = {
+  "Software · Cloud · AI": "Perisian · Awan · AI",
   "Planet effects": "Kesan planet",
   "AI agents": "Ejen AI",
   "About": "Tentang",
