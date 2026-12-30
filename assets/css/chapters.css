@@ -1,0 +1,172 @@
+/* Native scrolling remains in control of links, keyboard and touch. */
+main .section:has(> .chapter-scroll) {padding-top:0}
+.chapter-scroll {display:contents}
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:470px) {
+  @supports (animation-timeline:view()) and (animation-range:cover 20% cover 80%) {
+    .chapter-scroll {
+      display:block;
+      height:135svh;
+      margin-bottom:clamp(28px,4vw,60px);
+      view-timeline:--chapter block;
+    }
+    main > section[id]:is(#learn, .section) .chapter-scroll .sky-scene {
+      position:sticky;top:var(--header-h);
+      height:calc(100svh - var(--header-h));margin:0;
+    }
+    .chapter-scroll .sky-scene .container {padding-bottom:clamp(85px,15svh,160px)}
+    .chapter-scroll .sky-scene h2 {max-width:19ch;font-size:clamp(36px,6vw,92px)}
+    .chapter-scroll .sky-scene::before,.chapter-scroll .sky-scene.upper img {transform-origin:50% 25%}
+    .chapter-scroll .sky-scene.lower img,#events .chapter-scroll .sky-scene::before {transform-origin:50% 75%}
+    .running .chapter-scroll .sky-scene > img,
+    .running .chapter-scroll .sky-scene::before {
+      animation:chapter-push linear both;
+      animation-timeline:--chapter;
+      animation-range:cover 0% cover 100%;
+    }
+    .chapter-scroll .sky-scene::after {
+      background:linear-gradient(0deg,#040b19ef,transparent 62%),linear-gradient(65deg,#06112388,transparent 55%);
+    }
+    .running .chapter-scroll .sky-scene .container {
+      animation:chapter-type linear both;
+      animation-timeline:--chapter;
+      animation-range:cover 5% cover 82%;
+    }
+    .running .chapter-scroll .sky-scene h2 {
+      animation:chapter-focus linear both;
+      animation-timeline:--chapter;
+      animation-range:cover 10% cover 39%;
+    }
+    .running .chapter-scroll .sky-scene .mono-kicker::before {
+      content:"";display:block;height:2px;width:min(200px,40vw);margin-bottom:16px;
+      background:linear-gradient(90deg,#ffba5b,#fff6d6,#67efdb);
+      transform-origin:left;
+      animation:chapter-rule linear both;
+      animation-timeline:--chapter;
+      animation-range:cover 15% cover 62%;
+    }
+    .running :is(.about-copy,.study-content > h2,.voucher-surround,.badge-instructions > h3,.team-grid > *, .card-grid > *) {
+      animation:chapter-rise linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 45%;
+    }
+    .running :is(.voucher-surround,.about-copy) {animation-range:entry 0% entry 22%}
+    .running :is(.voucher-surround,.about-copy):focus-within {animation:none}
+    #events,#builder,#team {--chapter-start:1.22;--chapter-end:1.02}
+    @keyframes chapter-push {
+      from {transform:scale(var(--chapter-start,1.01));filter:brightness(.58)}
+      42% {filter:brightness(1)}
+      62% {filter:brightness(1.08)}
+      to {transform:scale(var(--chapter-end,1.25));filter:brightness(.58)}
+    }
+    @keyframes chapter-type {
+      from {translate:0 9vh;opacity:.1}
+      42%,72% {translate:0;opacity:1}
+      to {translate:0 -10vh;opacity:0}
+    }
+    @keyframes chapter-focus {
+      from {filter:blur(6px);opacity:.1}
+      to {filter:none;opacity:1}
+    }
+    @keyframes chapter-rule {from {scale:0 1} to {scale:1 1}}
+    @keyframes chapter-rise {from {translate:0 28px;opacity:.42} to {translate:0;opacity:1}}
+  }
+}
+
+.about-sky canvas {display:none}
+.ink-active .about-sky canvas:not([hidden]) {display:block}
+.ink-active .about-sky::before {display:none}
+.scroll-ink {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.scroll-ink[hidden],.ink-active .about-sky .scroll-ink[hidden] {display:none}
+.sky-scene canvas.scroll-ink {z-index:-2}
+.sky-scene:has(.scroll-ink:not([hidden]))::before {content:none}
+.sky-scene:has(.scroll-ink:not([hidden])) > img {visibility:hidden}
+#about.ink-active {padding-top:112svh}
+#about.ink-active .about-sky {height:100svh}
+#about.ink-active .about-art::after {
+  mask-image:none;background:linear-gradient(transparent 78svh,rgb(var(--paper)/.94) 112svh,rgb(var(--paper)/.9));
+}
+.badge-scene .scroll-ink {
+  position:sticky;top:0;display:block;height:min(100%,max(56.28vw,100lvh));
+  mask-image:linear-gradient(black 88%,transparent);
+}
+.badge-scene .scroll-ink[hidden],.badge-scene:has(.scroll-ink:not([hidden])) img {display:none}
+#hero > .scroll-ink,#collaborate > .scroll-ink {
+  z-index:-1;mask-image:linear-gradient(90deg,transparent,#0003 38%,black 78%,#0009);
+}
+#collaborate > .scroll-ink {opacity:.65}
+@media(max-width:860px){
+  #hero > .scroll-ink {top:auto;height:var(--scene-height);mask-image:linear-gradient(transparent 8%,black 55%)}
+}
+@media(max-width:820px){.badge-scene .scroll-ink {height:80vw}}
+@media print {#about.ink-active {padding-top:0}.scroll-ink {display:none!important}}
+
+
+/* Chapter index and responsive study deck */
+.chapter-index {display:none}
+.mobile-menu i,.chapter-index i {font:15px Georgia,serif;color:#ffd38c;display:inline-block;width:35px;text-align:center}
+.mobile-menu a[aria-current] {color:var(--gold)}
+@media(min-width:1101px) and (min-height:640px) {
+  .chapter-index {display:grid;position:fixed;left:3px;top:47%;transform:translateY(-50%);z-index:22;padding:5px 0;background:#050e1bea;border:1px solid #f5d29c44;border-radius:20px}
+  .chapter-index a {display:flex;align-items:center;height:clamp(32px,4.7vh,44px);text-decoration:none;position:relative}
+  .chapter-index i {opacity:.63;font-size:13px}
+  .chapter-index span {position:absolute;left:100%;white-space:nowrap;background:#091321f7;color:#fff1db;padding:6px 14px;font:600 14px/1.5 var(--font-ui);border-radius:0 14px 14px 0;opacity:0;pointer-events:none}
+  .chapter-index a:is(:hover,:focus-visible) span {opacity:1}
+  .chapter-index a:is(:hover,:focus-visible,[aria-current]) i {opacity:1;color:#76f4e8;text-shadow:0 0 10px #66ffeb;border-left:2px solid}
+  main .container {max-width:min(1120px,calc(100% - 48px))}
+}
+#path .route.deck {display:grid;grid-template-columns:100%;perspective:1100px;isolation:isolate;touch-action:pan-y pinch-zoom;margin-bottom:20px;gap:0;padding:30px 0 12px}
+#path .deck::before {display:none}
+#path .deck > div {
+  grid-area:1/1;justify-self:center;width:min(45%,430px);padding:32px 25px 22px;
+  border:1px solid #73dddc77;border-radius:18px;background:linear-gradient(145deg,#5adcdb19,transparent 55%),var(--sheet);
+  box-shadow:0 12px 24px #010b1840;overflow-wrap:anywhere;
+}
+#path .deck > div::before {top:-15px;left:50%}
+#path .deck > [data-slot=center] {z-index:2;border-color:var(--gold)}
+#path .deck > [inert] {opacity:.68;transform:translateX(calc(var(--dir)*62%)) scale(.86) rotateY(calc(var(--dir)*-22deg)) rotateZ(calc(var(--dir)*6deg));cursor:pointer}
+#path .deck > [data-slot=left] {--dir:-1}
+#path .deck > [data-slot=right] {--dir:1}
+.track-controls {display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 28px;color:var(--ink);font-size:14px;text-align:center}
+.track-controls span {width:min(30ch,55vw)}
+.track-controls button {border:1px solid var(--gold);background:var(--sheet);color:var(--gold);border-radius:50%;width:44px;height:44px;font-size:21px;cursor:pointer;flex:none}
+.track-controls button:is(:hover,:focus-visible) {background:var(--gold);color:var(--sheet)}
+@media(max-width:760px){
+  #path .deck > div {width:83%;padding:24px 15px 16px}
+  #path .deck > [inert] {transform:translateX(calc(var(--dir)*14%)) scale(.91) rotateZ(calc(var(--dir)*5deg))}
+}
+#learn #services.orbit {position:relative;isolation:isolate;gap:68px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.orbit::before,.orbit::after {content:"";position:absolute;inset:16% 8%;border:1px solid var(--accent);opacity:.58;border-radius:50%;z-index:-1;transform:rotate(19deg)}
+.orbit::after {transform:rotate(-19deg)}
+#learn #services.orbit button {background:var(--paper);overflow-wrap:anywhere}
+#learn #services.orbit button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--accent),0 0 22px #ffc56338;background:linear-gradient(120deg,#ffc56322,transparent),var(--paper)}
+.cloud-hub {position:absolute;top:50%;left:50%;translate:-50% -50%;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;color:var(--accent);background:var(--paper);border:1px solid;box-shadow:0 0 25px #66dfdd55}
+#services .cloud-hub svg {width:44px;margin:0}
+.cloud-hub::after {content:"";position:absolute;inset:-10px;border-radius:50%;border-top:2px solid var(--accent)}
+.mc-stats :is(#mc-stars,#mc-team) {font:italic 500 clamp(36px,4vw,56px)/1 Georgia,serif;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+  .running #path .deck > div {transition:transform .48s ease,opacity .4s,border-color .4s}
+  .running #learn.in-view .cloud-hub::after {animation:hub-spin 6s linear infinite}
+  @keyframes hub-spin {to{transform:rotate(360deg)}}
+}
+@media print {.chapter-index,.track-controls {display:none}#path .route.deck {display:block}#path .route.deck > div {transform:none;width:100%;opacity:1}}
+
+@media screen {
+  #path .deck > [inert] > * {visibility:hidden}
+  #path .deck > [inert] {
+    background:repeating-radial-gradient(ellipse at 50% 150%,transparent 0 11px,#7fcec81c 12px 13px),var(--sheet);
+  }
+  #path .deck > [inert]::after {
+    content:attr(data-number);position:absolute;inset:12px;
+    display:flex;align-items:center;padding-inline:12%;border:1px solid var(--line);border-radius:12px;
+    color:var(--aqua);font:italic 52px Georgia,serif;
+  }
+  #path .deck > [data-slot=right]::after {justify-content:flex-end}
+  #path .deck a:first-child {text-wrap:balance}
+  .track-controls span {width:min(34ch,55vw)}
+  [data-theme=light] .mobile-menu i {color:inherit}
+}
+@media screen and (max-width:760px) {
+  #path .deck > [inert]::after {content:none}
+}

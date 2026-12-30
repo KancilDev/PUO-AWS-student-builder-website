@@ -75,7 +75,7 @@ window.createConcert = function(audio, tracks) {
     level+=(bass-level)*dt*7;
     if(!document.body.classList.contains("running"))level=0;
     if(level<.01)level=0;
-    window.drawProjection(now,level);
+    window.drawProjection(now,level,bass,mids);
     $("play-song").style.setProperty("--pulse",Math.round(level*19)+"px");
     if(camera && camera.closest("#path.in-view")){
       camera.style.setProperty("--energy", Math.min(1,level*.8+mids*.55).toFixed(2));

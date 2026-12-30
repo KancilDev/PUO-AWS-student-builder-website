@@ -99,14 +99,14 @@
 [data-theme=light] #path {--roadmap-tint:255 250 238}
 .study-backdrop {position:absolute;inset:0;z-index:-2;pointer-events:none}
 .study-camera {
-  position:sticky;top:var(--header-h);overflow:hidden;isolation:isolate;
-  height:calc(100lvh - var(--header-h));
+  position:relative;overflow:hidden;isolation:isolate;
+  height:var(--art-size);background:rgb(var(--roadmap-tint));
 }
 .study-portrait {
-  position:absolute;left:50%;top:0;translate:-50% 0;
-  width:max(100%,calc(100lvh - var(--header-h)));aspect-ratio:1;
-  background:url("../img/badge-expedition.png") center / cover;
-  transform-origin:57% 14%;
+  position:absolute;right:0;top:0;
+  width:var(--art-size);aspect-ratio:1;
+  background:url("../img/study-expedition.png") center / cover;
+  transform-origin:44% 38%;
   animation:study-drift 8s ease-in-out infinite alternate paused;
 }
 .study-camera {--energy:0}
@@ -135,26 +135,38 @@ body:not(.running) .study-camera {--energy:0!important}
   opacity:.72;animation:study-snow 12s linear infinite paused;
 }
 .study-snow::after {filter:blur(1px);scale:1.45;animation-duration:6s;animation-delay:-3s}
+#path {--art-size:clamp(0px,62vw,max(820px,45vw))}
 .study-camera::after {
-  background:linear-gradient(90deg,rgb(var(--roadmap-tint) / .86),transparent 73%),
-    linear-gradient(rgb(var(--roadmap-tint) / .24),rgb(var(--roadmap-tint) / .74) 48%,rgb(var(--roadmap-tint) / .57));
+  background:linear-gradient(to right,rgb(var(--roadmap-tint)/.76) calc(100% - var(--art-size)),transparent calc(100% - var(--art-size)*.78)),
+    linear-gradient(transparent 49%,rgb(var(--roadmap-tint)/.88) 68%,rgb(var(--roadmap-tint)) 100%);
+}
+
+@media(min-width:761px){
+  .study-camera::before {
+    content:"";position:absolute;inset:0;
+    background:url("../img/study-expedition.png") left top / 340% auto no-repeat;
+    filter:blur(2px);
+  }
+  .study-portrait {mask-image:linear-gradient(90deg,transparent,#000 19%)}
+  #path .study-content > :is(h2,p) {max-width:47%}
+  #path .study-content > .route {margin-top:max(48px,calc(var(--art-size)*.67 - 300px))}
 }
 .running #path.in-view :is(.study-portrait,.study-snow)::after,
 .running #path.in-view .study-snow::before,
 .running #path.in-view .study-portrait {animation-play-state:running}
-@keyframes study-drift {to {transform:translateX(-1.4%) scale(1.16)}}
+@keyframes study-drift {to {transform:scale(1.12)}}
 @keyframes visor-light {0%,18% {background-position:100% 0} 55%,100% {background-position:0 0}}
 @keyframes study-snow {to {background-position:-127px 471px,-219px 561px,-173px 699px}}
 #path > .flight {opacity:.16}
 @media(max-width:760px){
-  #path {padding-top:clamp(160px,50vw,280px)}
+  #path {--art-size:100vw;padding-top:71vw}
   .study-camera::after {
-    background:linear-gradient(transparent,rgb(var(--roadmap-tint) / .80) 50vw,rgb(var(--roadmap-tint) / .74));
+    background:linear-gradient(transparent 54%,rgb(var(--roadmap-tint)/.84) 71%,rgb(var(--roadmap-tint)) 100%);
   }
 }
 
 .queue-tools {flex-wrap:wrap}
-.planet-control {order:1;flex-basis:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--ink)}
+.planet-control {flex-basis:100%;display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--ink)}
 #planet-power {width:45%;accent-color:var(--gold)}
 
 /* Audio-reactive concert stage */
@@ -339,25 +351,126 @@ body:not(.running) .study-camera {--energy:0!important}
   .badge-guide li img {width:44px;height:44px}
 }
 
-.hero-visual {position:relative}
+.hero.dark-grid {padding-top:clamp(20px,2vw,36px)}
 .projection {
-  position:absolute;z-index:1;pointer-events:none;perspective:650px;
-  left:50%;top:50%;translate:-50% -50%;width:57%;aspect-ratio:1;
-  background:radial-gradient(circle,#07151efa 10%,#08161df5 33%,#07111bd9 43%,transparent 66%);
+  order:1;position:relative;pointer-events:none;
+  width:100%;height:clamp(96px,10vw,144px);
+  margin:0 auto clamp(24px,3vw,44px);
 }
-.projection canvas {position:absolute;inset:0;width:100%;height:100%}
+.projection::before {
+  content:"";position:absolute;inset:50% 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,#66eade77 14%,transparent min(39%, calc(50% - 95px)) max(61%, calc(50% + 95px)),#ffc57388 86%,transparent);
+}
+.projection canvas {position:absolute;inset:0;margin:auto;width:min(100%,560px);height:100%}
 .signal {
-  position:absolute;inset:38% 0 38%;display:flex;justify-content:center;
-  align-items:center;gap:5%;
-  filter:drop-shadow(0 0 9px #efbe6444);
-  animation:signal-turn 6s ease-in-out infinite alternate paused;
+  position:absolute;inset:12% 0;display:flex;justify-content:center;
+  align-items:center;gap:clamp(18px,2vw,34px);transition:transform 160ms ease-out;
+}
+.running.playing .projection .signal {
+  transform:translateY(calc(-6% * var(--lift,0))) scale(calc(1 + .074 * var(--beat,0)));
+  transition-duration:55ms;
+}
+@media(prefers-reduced-motion:reduce){
+  .running.playing .projection .signal {transform:none}
 }
 .signal .brand-logo {height:100%;width:auto}
-.signal .brand-logo-aws {height:72%;filter:url(#aws-light)}
-.running .projection .signal {animation-play-state:running}
-@keyframes signal-turn {
-  from {transform:translateY(3%) rotateY(-14deg)}
-  50% {transform:translateY(-4%) rotateY(0)}
-  to {transform:translateY(3%) rotateY(14deg)}
+.signal .brand-logo-aws {height:74%;filter:url(#aws-light)}
+@media(max-width:540px){
+  .hero .cloud-lab {scale:1.1}
+  .hero-visual {margin-top:14px}
 }
-@media(max-width:860px){.projection{width:min(52%,270px)}}
+
+/* Study illustration details share the portrait's square coordinate space. */
+.study-pilot,.study-child,.lander-light {
+  position:absolute;inset:0;pointer-events:none;
+}
+.study-pilot,.study-child {
+  background:inherit;
+  animation:study-breathe 5s ease-in-out infinite alternate paused;
+}
+.study-pilot {
+  transform-origin:70% 44%;
+  mask-image:radial-gradient(ellipse 22% 25% at 63% 22%,black 62%,transparent);
+}
+.study-child {
+  transform-origin:21% 65%;animation-duration:3.7s;
+  mask-image:radial-gradient(ellipse 12% 17% at 22% 53%,black 68%,transparent);
+}
+.study-child i,.study-pilot i {
+  position:absolute;border-radius:50%;width:1.95%;height:1.2%;
+  left:25.25%;top:49.38%;rotate:-25deg;
+  background:linear-gradient(#bd7953,#dda07a);border-bottom:1px solid #43231d;
+  animation:study-blink 5.7s infinite paused;opacity:0;
+}
+.study-pilot i {
+  left:57%;top:25%;width:2.7%;background:#623c30;animation-duration:7s;animation-delay:-3s;
+}
+.lander-light {
+  mix-blend-mode:screen;opacity:calc(.35 + var(--energy)*.35);
+  background:radial-gradient(circle at 23% 32.5%,#fff5ae 0%,#ff8b21aa 1%,transparent 6%),
+    radial-gradient(circle at 6.2% 8.2%,#ffac50,transparent 2%);
+  transition:opacity .4s;
+}
+.study-complete .lander-light {opacity:1;filter:brightness(1.6)}
+.study-meter {position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:fit-content;max-width:100%}
+#path .study-meter progress {width:min(60vw,360px);height:10px;margin:0;appearance:none;border:none;border-radius:8px;background:var(--line);overflow:hidden}
+.study-meter progress::-webkit-progress-bar {background:var(--line)}
+.study-meter progress::-webkit-progress-value {background:linear-gradient(90deg,var(--aqua),var(--gold));transition:width .55s}
+.study-meter progress::-moz-progress-bar {background:linear-gradient(90deg,var(--aqua),var(--gold))}
+#study-result {color:var(--gold)}
+#study-result:not(:empty)::before {content:"✦  "}
+.study-meter i {position:absolute;top:5px;opacity:0;width:4px;height:4px;background:#ffe9ae;box-shadow:0 0 7px #ffac33;border-radius:50%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .running #path.in-view :is(.study-child,.study-pilot,.study-child i,.study-pilot i) {animation-play-state:running}
+  .running #path.in-view .route > div:has(:checked)::before {animation:study-star 2s ease-in-out infinite alternate}
+  .running #path.in-view progress::-webkit-progress-value {background:linear-gradient(105deg,var(--aqua),var(--gold) 38%,#fff6c8 50%,var(--gold) 62%,var(--aqua)) 0 0 / 220% 100%;animation:study-stream 3s linear infinite}
+}
+@keyframes study-breathe {to {transform:rotate(.85deg) translateY(-.32%)}}
+@keyframes study-blink {0%,72%,76%,100% {opacity:0} 73%,75% {opacity:1}}
+@keyframes study-star {to {box-shadow:0 0 24px #ffb643aa}}
+@keyframes study-stream {to {background-position:183% 0}}
+
+/* Keep the observatory above the invitation and the ridge below the copy. */
+#student-rewards {
+  --veil:rgb(var(--roadmap-tint));
+  --shade:rgb(var(--roadmap-tint)/.84);
+  background:
+    linear-gradient(90deg,var(--shade),transparent 80%),
+    linear-gradient(transparent 17%,var(--shade) 53%,var(--shade) 89%,transparent),
+    url("../img/voucher-aurora.png") right top / 100% 100% no-repeat var(--veil);
+  padding-bottom:clamp(60px,7vw,100px);
+}
+#student-rewards .reward-qr {align-self:end}
+@media(max-width:1000px){
+  #student-rewards {
+    background:
+      linear-gradient(90deg,var(--shade),transparent 92%) top / 100% 60vw no-repeat,
+      linear-gradient(transparent 20%,var(--veil) 95%) top / 100% 60vw no-repeat,
+      url("../img/voucher-aurora.png") right top / auto 60vw no-repeat,
+      linear-gradient(var(--veil) calc(100% - 22vw),var(--shade) calc(100% - 9vw),transparent),
+      url("../img/voucher-aurora.png") center bottom / 100% auto no-repeat var(--veil);
+    padding-bottom:14vw;
+  }
+  #reward-title {max-width:74%}
+  #student-rewards ol {max-width:76%}
+}
+@media(max-width:540px){
+  #student-rewards {padding-top:43vw}
+  #reward-title,#student-rewards ol {max-width:none}
+}
+
+/* Full-width scenery behind the voucher, contained within the study section. */
+#path {overflow-x:clip}
+.voucher-surround {position:relative;margin-top:42px}
+.voucher-surround::before {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  left:50%;translate:-50% 0;width:100vw;inset-block:-42px -60px;
+  background:
+    linear-gradient(rgb(var(--roadmap-tint)/.23),rgb(var(--roadmap-tint)/.42)),
+    url("../img/voucher-aurora.png") 55% top / max(150vw, 2400px) auto no-repeat;
+  transform:scaleX(-1);
+  mask-image:linear-gradient(transparent,#000 58px,#000 calc(100% - 70px),transparent);
+}
+.voucher-surround #student-rewards {
+  margin-top:0;box-shadow:0 14px 40px #01081480,0 0 24px #70e6de14;
+}

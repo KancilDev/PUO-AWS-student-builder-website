@@ -39,6 +39,19 @@
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
+  const rail = document.createElement("nav");
+  rail.className = "chapter-index";
+  rail.setAttribute("aria-label","Chapters");
+  document.querySelectorAll("#mobileMenu a[href^='#']").forEach(link=>{
+    const copy=link.cloneNode(true);
+    const label=document.createElement("span");
+    label.append(copy.lastChild);
+    copy.append(label);
+    rail.append(copy);
+  });
+  document.body.append(rail);
+  const chapters=document.querySelectorAll(".chapter-index a,#mobileMenu a[href^='#']");
+  let previousChapter;
   function setActiveLink() {
     var pos = window.scrollY + 120;
     var currentId = "hero";
@@ -49,6 +62,14 @@
       }
     });
 
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) currentId="collaborate";
+    if(previousChapter!==currentId){
+      previousChapter=currentId;
+      chapters.forEach(link=>{
+        if(link.hash==="#"+currentId)link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
+    }
     if (currentId === "builder" || currentId === "path") currentId = "learn";
     if (currentId === "collaborate") currentId = "contact";
     navLinks.forEach(function (link) {
