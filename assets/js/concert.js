@@ -5,8 +5,9 @@ window.createConcert = function(audio, tracks) {
   const canvas = $("lights"), ctx = canvas.getContext("2d");
   const dock = document.querySelector(".music-dock");
   const seek = $("seek");
-  const colors = ["#ffb754","#ff4327","#22edbe","#ff8870","#54baff","#af64ff",
-    "#ff7c27","#ff4891","#ff700d","#ff9814","#ad72ff","#80ceff","#ffb337","#ff9786"];
+  const colors = ["#ffda93","#82caff","#ffb754","#ff4327","#22edbe","#ff8870","#54baff","#af64ff",
+    "#ff7c27","#ff4891","#ff700d","#ff9814","#ad72ff","#80ceff","#ffb337","#ff9786","#ff547a"];
+  const anthem=createAnthem(audio);
   const camera=document.querySelector(".study-camera");
 
   const eq = document.createElement("canvas");
@@ -75,7 +76,8 @@ window.createConcert = function(audio, tracks) {
     level+=(bass-level)*dt*7;
     if(!document.body.classList.contains("running"))level=0;
     if(level<.01)level=0;
-    window.drawProjection(now,level,bass,mids);
+    window.skyBeat=bins?level:0;
+    anthem(now,bass,level);
     $("play-song").style.setProperty("--pulse",Math.round(level*19)+"px");
     if(camera && camera.closest("#path.in-view")){
       camera.style.setProperty("--energy", Math.min(1,level*.8+mids*.55).toFixed(2));
@@ -94,6 +96,26 @@ window.createConcert = function(audio, tracks) {
     lit=!!(level||mids||high);
     if(!lit)return;
     phase+=dt*(.55+level);
+    // Pivot the raised arm and slide each bow along its own axis.
+    const painting=panel.querySelector('.queue-art');
+    if(painting.naturalWidth){
+      ctx.save();
+      ctx.globalCompositeOperation='source-over';
+      if(document.body.classList.contains('anthem'))
+        ctx.filter='grayscale(1) sepia(1) saturate(6) hue-rotate(-38deg) brightness(.7)';
+      const stroke=Math.sin(phase*5)*Math.min(1,level+mids);
+      function move(x,y,rx,ry,angle,dx,dy,tilt){
+        ctx.save();
+        ctx.beginPath();ctx.ellipse(x,y,rx,ry,tilt,0,Math.PI*2);ctx.clip();
+        ctx.translate(x+dx,y+dy);ctx.rotate(angle);ctx.translate(-x,-y);
+        ctx.drawImage(painting,0,0,900,300);
+        ctx.restore();
+      }
+      move(630,90,37,82,.085*stroke,stroke*3,stroke*2,.49);
+      move(154,163,16,91,0,stroke*3,-stroke*6,.46);
+      move(257,167,12,54,0,-stroke*2,stroke*4,.45);
+      ctx.restore();
+    }
     ctx.globalCompositeOperation="lighter";
     const color=colors[index];
     // Trace the painted baton from the conductor's wrist with a fading beat arc.
@@ -145,3 +167,50 @@ window.createConcert = function(audio, tracks) {
     ctx.globalAlpha=1;
   };
 };
+
+// The eclipse follows the existing playback clock.
+function createAnthem(audio){
+  const hero=document.querySelector('.hero-visual');
+  const layer=document.createElement('canvas');
+  layer.width=960;layer.height=600;layer.className='eclipse';
+  hero.append(layer);
+  const ctx=layer.getContext('2d');
+  ctx.scale(2,2);
+  ctx.translate(240,150);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let active=false;
+  return (now,bass,level)=>{
+    const on=!audio.paused && !reduced.matches && document.body.classList.contains('running')
+      && audio.currentSrc.endsWith('/the-emptiness-machine.mp3');
+    if(active!==on){
+      active=on;
+      document.body.classList.toggle('anthem',on);
+    }
+    if(!on)return;
+    const t=audio.currentTime;
+    const peak=[[36,62],[90,114],[142,183]].reduce((v,[a,b])=>Math.max(v,Math.min(1,t-a,b-t)),0);
+    const power=Math.max(0,Math.min(1,t/5,(190-t)/7))*(.3+.42*peak+.28*level);
+    if(!hero.closest('.in-view'))return;
+    ctx.clearRect(-240,-150,480,300);
+    const corona=ctx.createRadialGradient(0,0,65,0,0,139);
+    for(const [stop,color] of [[0,'#08000a50'],[.42,'#290012aa'],[.46,'#fffbce'],[.49,'#ff3116'],[1,'#f3000000']])corona.addColorStop(stop,color);
+    ctx.globalAlpha=power;ctx.fillStyle=corona;ctx.fillRect(-140,-140,280,280);
+    ctx.strokeStyle='#ffb882';
+    for(let i=0;i<3;i++){
+      const f=(t*.72+i/3)%1;
+      ctx.globalAlpha=power*(1-f)*(.18+bass*.55);
+      ctx.beginPath();ctx.arc(0,0,100+f*65,0,Math.PI*2);ctx.stroke();
+    }
+    for(let i=0;i<70;i++){
+      const f=(t*.23+i*.618)%1;
+      ctx.globalAlpha=power*Math.sin(f*Math.PI);ctx.fillStyle=i%3?'#ff6530':'#ffe6ac';
+      ctx.fillRect(Math.sin(i*13)*200+Math.sin(t+i)*9,150-f*300,1,1+i%3);
+    }
+    for(const side of [-1,1]){
+      ctx.globalAlpha=power*(.15+peak*.55+bass*.25);
+      ctx.beginPath();ctx.moveTo(side*90,-44);
+      for(let j=1;j<=28;j++)ctx.lineTo(side*(90+j*5),-44-j*2+Math.sin(j*27+t*3)*7+Math.sin(j*.6+t)*9);
+      ctx.stroke();
+    }
+  };
+}

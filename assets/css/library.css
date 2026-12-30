@@ -57,3 +57,16 @@
 }
 .library-art .scroll-ink {z-index:-1}
 .library-art {isolation:isolate}
+
+@media (prefers-reduced-motion:no-preference) {
+  .running #reader[open]::after {
+    content:"";position:absolute;inset:0 0 0 50%;pointer-events:none;
+    background:linear-gradient(90deg,#b89a65,#f9edcf 12%,#fff6de 95%,#d6ba87);
+    transform-origin:left;animation:turn-page .72s ease-out both;
+  }
+  @keyframes turn-page {
+    from {transform:perspective(900px) rotateY(0)}
+    82% {opacity:1}
+    to {transform:perspective(900px) rotateY(-176deg);opacity:0}
+  }
+}

@@ -33,8 +33,10 @@
   }
   for(const event of ["playing","pointerdown","keydown"])document.addEventListener(event,attach,true);
   const $=id=>document.getElementById(id);
-  const introCount=2;
+  const introCount=4;
   const tracks=[
+    ["Cornfield Chase","Hans Zimmer","cornfield-chase"],
+    ["Dreaming of the Crash","Hans Zimmer","dreaming-of-the-crash"],
     ["Star Wars (Main Theme)","John Williams","star-wars-main"],
     ["The Imperial March (Darth Vader's Theme)","John Williams","imperial-march"],
     ["Pumped Up Kicks","Foster the People","pumped-up-kicks"],
@@ -48,7 +50,8 @@
     ["Young and Beautiful","Lana Del Rey","young-and-beautiful"],
     ["Swan Lake, Act II","Pyotr Ilyich Tchaikovsky","swan-lake"],
     ["Symphony No. 5, I. Allegro con brio","Ludwig van Beethoven","beethoven-5"],
-    ["Somewhere Only We Know","Keane","somewhere-only-we-know"]
+    ["Somewhere Only We Know","Keane","somewhere-only-we-know"],
+    ["The Emptiness Machine","Linkin Park","the-emptiness-machine"]
   ];
   let index=0,shuffle=false,repeat=false,waiting=true,bag=[];
   const history=[];

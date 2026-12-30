@@ -140,3 +140,44 @@ body:not(.running) :is(.launch-screen,.spark,.meteor,.scout){display:none}
   #mission::after {background-size:100% 100%,auto 100%;background-position:center,6% top}
   #mission .mc-stats {margin-top:26px}
 }
+
+/* Small brass orbits on the observatory sky, below the text. */
+.orrery {
+  position:absolute;pointer-events:none;z-index:-1;aspect-ratio:1;
+  width:clamp(125px,19vw,305px);border:1px solid #ffd18455;
+  border-radius:50%;background:radial-gradient(circle,#fffbd6 1%,#ffc454 2%,#ff963336 7%,transparent 22%);
+}
+#mission .orrery {top:3%;left:6%;transform:rotate(-24deg) scaleY(.68)}
+#events .orrery {bottom:7%;left:17%;transform:rotate(21deg) scaleY(.56)}
+.orrery i {
+  position:absolute;inset:5%;border-radius:50%;border:1px solid #ffd78f77;
+  animation:celestial-orbit 19s linear infinite paused;
+}
+.orrery i:nth-child(2){inset:17%;animation-duration:13s;animation-delay:-5s}
+.orrery i:last-child {inset:30%;animation-duration:8s;animation-delay:-3s}
+.orrery i::before {
+  content:"";position:absolute;top:50%;left:0;translate:-50% -50%;
+  width:clamp(7px,1vw,16px);aspect-ratio:.65;border-radius:50%;
+  background:radial-gradient(at 28% 24%,#fff2bc,#c68437 38%,#201327 76%);
+  box-shadow:0 0 12px #ffbc5677;
+}
+.orrery i:nth-child(2)::before {filter:hue-rotate(152deg)}
+#mission .orrery i:first-child {
+  background:repeating-conic-gradient(#ffd88c88 0deg 1deg,transparent 1deg 10deg);
+  mask-image:radial-gradient(transparent 65%,black 66%);
+}
+#mission .orrery i:nth-child(n+2)::before {
+  border-radius:2px;aspect-ratio:1;background:#ffdc8e;
+  box-shadow:-9px 0 #459abb,9px 0 #459abb,0 0 14px #62e6ff;
+}
+#events .orrery::after {
+  content:"";position:absolute;left:-78%;top:67%;width:40%;height:60%;
+  background:radial-gradient(ellipse,#ffcc6899,transparent 68%);
+  animation:observatory-light 3s ease-in-out infinite alternate paused;
+}
+@keyframes celestial-orbit {to{rotate:360deg}}
+@keyframes observatory-light {to{opacity:.23}}
+@media(prefers-reduced-motion:no-preference){
+  .running .orrery i,.running #events .orrery::after {animation-play-state:running}
+}
+@media(max-width:700px){.orrery i:first-child {display:none}}

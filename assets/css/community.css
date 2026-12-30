@@ -352,29 +352,6 @@ body:not(.running) .study-camera {--energy:0!important}
 }
 
 .hero.dark-grid {padding-top:clamp(20px,2vw,36px)}
-.projection {
-  order:1;position:relative;pointer-events:none;
-  width:100%;height:clamp(96px,10vw,144px);
-  margin:0 auto clamp(24px,3vw,44px);
-}
-.projection::before {
-  content:"";position:absolute;inset:50% 0 auto;height:1px;
-  background:linear-gradient(90deg,transparent,#66eade77 14%,transparent min(39%, calc(50% - 95px)) max(61%, calc(50% + 95px)),#ffc57388 86%,transparent);
-}
-.projection canvas {position:absolute;inset:0;margin:auto;width:min(100%,560px);height:100%}
-.signal {
-  position:absolute;inset:12% 0;display:flex;justify-content:center;
-  align-items:center;gap:clamp(18px,2vw,34px);transition:transform 160ms ease-out;
-}
-.running.playing .projection .signal {
-  transform:translateY(calc(-6% * var(--lift,0))) scale(calc(1 + .074 * var(--beat,0)));
-  transition-duration:55ms;
-}
-@media(prefers-reduced-motion:reduce){
-  .running.playing .projection .signal {transform:none}
-}
-.signal .brand-logo {height:100%;width:auto}
-.signal .brand-logo-aws {height:74%;filter:url(#aws-light)}
 @media(max-width:540px){
   .hero .cloud-lab {scale:1.1}
   .hero-visual {margin-top:14px}
@@ -474,3 +451,22 @@ body:not(.running) .study-camera {--energy:0!important}
 .voucher-surround #student-rewards {
   margin-top:0;box-shadow:0 14px 40px #01081480,0 0 24px #70e6de14;
 }
+
+#student-rewards {position:relative;isolation:isolate}
+#student-rewards > .scroll-ink {
+  position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+  border-radius:inherit;
+  mask-image:linear-gradient(90deg,transparent 30%,black 82%),linear-gradient(black 14%,transparent 48%);
+  mask-composite:intersect;
+}
+@media(max-width:1000px){
+  #student-rewards > .scroll-ink {
+    height:60vw;
+    mask-image:linear-gradient(90deg,transparent,black 68%),linear-gradient(black 18%,transparent 86%);
+  }
+}
+.hero-visual {position:relative}
+.eclipse {display:none;position:absolute;pointer-events:none}
+.anthem .eclipse {display:block;width:117%;left:50%;top:50%;translate:-50% -50%}
+.anthem .cloud-lab,.anthem .queue-art {filter:grayscale(1) sepia(1) saturate(6) hue-rotate(-38deg) brightness(.7)}
+@media(max-width:860px){.anthem .eclipse{width:min(100%,520px)}}

@@ -109,13 +109,6 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero dark-grid" id="hero">
-      <div class="projection" aria-hidden="true">
-        <div class="signal">
-          <img class="brand-logo" src="assets/img/puo-logo.png" alt="">
-          <img class="brand-logo brand-logo-aws" src="assets/img/aws-logo.png" alt="">
-        </div>
-        <canvas width="720" height="180"></canvas>
-      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="mono-kicker">AWS STUDENT BUILDERS &middot; POLITEKNIK UNGKU OMAR</p>
@@ -133,7 +126,7 @@
               Events on Meetup
             </a>
           </div>
-          <audio id="intro" preload="metadata" src="assets/audio/star-wars-main.mp3"></audio>
+          <audio id="intro" preload="metadata" src="assets/audio/cornfield-chase.mp3"></audio>
           <nav class="shortcuts" aria-label="Chapter shortcuts"><a href="#path">Study plan</a><a href="#library">Celestial Library</a><a href="#collaborate">Collaborate ↗</a></nav>
         </div>
 
@@ -189,6 +182,7 @@
     </aside>
     <!-- ============ ABOUT ============ -->
     <aside id="mission" aria-labelledby="mission-title">
+      <div class="orrery" aria-hidden="true"><i></i><i></i><i></i></div>
       <canvas id="orbital-battle" aria-hidden="true"></canvas>
       <div class="container">
         <div class="mc-head"><h2 id="mission-title">Mission control</h2><time id="mc-time"></time></div>
@@ -545,6 +539,7 @@
     </section>
     <!-- ============ EVENTS ============ -->
     <section class="section section-light" id="events">
+      <div class="orrery" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="chapter-scroll">
 <header class="sky-scene">
         <canvas aria-hidden="true"></canvas>
@@ -900,7 +895,6 @@
     // Reveal the static fallback only if WebGL or the globe script failed.
     document.querySelector("svg.cloud-lab")?.style.removeProperty("visibility");
   </script>
-  <script src="assets/js/projection.js"></script>
   <script src="assets/js/concert.js"></script>
   <script src="assets/js/player.js"></script>
 </body>
