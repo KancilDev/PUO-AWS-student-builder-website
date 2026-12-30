@@ -1,0 +1,19 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#B052FF"/>
+<g clip-path="url(#clip0_1227_37878)">
+<path d="M175 62.5V37.5H162.5V25H112.5V37.5C112.74 37.5 87.5 37.5 87.5 37.5V25H37.5V37.5H25V62.5V87.5V112.5H37.5V125H50V137.5H62.5V150H75V162.5H87.5V175H112.5V162.5H125V150H137.5V137.5H150V125H162.5V112.5H175V87.5V62.5Z" fill="#F5EDFF"/>
+<path d="M62.5 50H50V87.5H62.5V50Z" fill="#B052FF"/>
+<path d="M100 75H50V87.5H100V75Z" fill="#B052FF"/>
+<path d="M87.5 50H75V112.5H87.5V50Z" fill="#B052FF"/>
+<path d="M125 50H112.5V87.5H125V50Z" fill="#B052FF"/>
+<path d="M150 75H137.5V112.5H150V75Z" fill="#B052FF"/>
+<path d="M150 62.5V50H112.5V62.5H150Z" fill="#B052FF"/>
+<path d="M150 112.5V100H112.5V112.5H150Z" fill="#B052FF"/>
+<path d="M150 87.5V75H112.5V87.5H150Z" fill="#B052FF"/>
+</g>
+<defs>
+<clipPath id="clip0_1227_37878">
+<rect width="150" height="150" fill="white" transform="translate(25 25)"/>
+</clipPath>
+</defs>
+</svg>
