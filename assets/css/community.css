@@ -186,3 +186,45 @@
   #path .route > div {padding:0 0 24px 48px}
   #path .route > div::before {left:15px;top:0}
 }
+
+#student-rewards {
+  scroll-margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr) min(38%,390px);
+  align-items:center;gap:clamp(24px,4vw,64px);margin-top:42px;
+  padding:clamp(18px,3vw,42px);background:var(--sheet);border:1px solid var(--line);
+  border-top:3px solid var(--gold);border-radius:16px;
+}
+#reward-title {font:italic clamp(28px,3vw,42px)/1.13 Georgia,serif;margin:10px 0 16px;text-wrap:balance}
+#student-rewards ol {padding-left:1.4em;line-height:1.55;margin:18px 0}
+#student-rewards li {margin:8px 0}
+#student-rewards li::marker,.reward-steps b {color:var(--aqua);font-weight:700}
+.reward-steps {display:flex;gap:16px;justify-content:space-between;border-block:1px solid var(--line);padding:15px 0;font-size:14px}
+.reward-steps b {display:block;margin-bottom:4px}
+.reward-steps span:last-child b {color:var(--gold)}
+.reward-links {display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 12px}
+.reward-links a:first-child {background:#ffca78;color:#111722;padding:13px 19px;border-radius:8px;text-decoration:none}
+#student-rewards small {display:block;color:var(--body-light);line-height:1.5}
+.reward-qr {
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;
+  text-align:center;max-width:460px;justify-self:center;
+}
+.reward-qr > a img {display:block;width:100%;height:auto;border-radius:8px}
+.reward-qr p {grid-column:1/-1;font-size:15px;padding-top:16px;border-top:1px solid var(--line)}
+.reward-leader {display:grid;justify-items:center;gap:6px;font-size:14px;line-height:1.45}
+.reward-leader img {
+  width:76px;height:76px;object-fit:cover;object-position:center 30%;
+  border-radius:50%;border:2px solid var(--gold);padding:3px;margin-bottom:4px;
+}
+.reward-leader strong {font-size:17px;line-height:1.25;text-wrap:balance}
+.reward-leader .mono {color:var(--aqua);font-size:13px}
+.reward-leader a {margin-top:6px}
+@media(max-width:1000px){
+  #student-rewards {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:440px){
+  .reward-qr {grid-template-columns:1fr;gap:18px}
+  .reward-qr > a img {max-width:210px;margin:auto}
+}
+@media(max-width:800px){
+  .reward-steps {flex-direction:column;gap:10px}
+  .reward-steps span {display:flex;justify-content:space-between;gap:6px}
+}
