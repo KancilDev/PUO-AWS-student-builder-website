@@ -8,6 +8,7 @@ window.createConcert = function(audio, tracks) {
   const colors = ["#ffb754","#ff4327","#22edbe","#ff8870","#54baff","#af64ff",
     "#ff7c27","#ff4891","#ff700d","#ff9814","#ad72ff","#80ceff","#ffb337","#ff9786"];
   const camera=document.querySelector(".study-camera");
+
   const eq = document.createElement("canvas");
   eq.width=64; eq.height=64;
   eq.setAttribute("aria-hidden","true");
@@ -74,6 +75,7 @@ window.createConcert = function(audio, tracks) {
     level+=(bass-level)*dt*7;
     if(!document.body.classList.contains("running"))level=0;
     if(level<.01)level=0;
+    window.drawProjection(now,level);
     $("play-song").style.setProperty("--pulse",Math.round(level*19)+"px");
     if(camera && camera.closest("#path.in-view")){
       camera.style.setProperty("--energy", Math.min(1,level*.8+mids*.55).toFixed(2));

@@ -124,6 +124,13 @@
         </div>
 
         <div class="hero-visual" aria-hidden="true">
+          <div class="projection">
+            <div class="signal">
+              <img class="brand-logo" src="assets/img/puo-logo.png" alt="">
+              <img class="brand-logo brand-logo-aws" src="assets/img/aws-logo.png" alt="">
+            </div>
+            <canvas width="840" height="420"></canvas>
+          </div>
           <noscript><style>svg.cloud-lab {visibility:visible !important}</style></noscript>
           <svg style="visibility:hidden" class="cloud-lab" viewBox="0 0 480 300" focusable="false">
             <defs>
@@ -850,6 +857,7 @@
     // Reveal the static fallback only if WebGL or the globe script failed.
     document.querySelector("svg.cloud-lab")?.style.removeProperty("visibility");
   </script>
+  <script src="assets/js/projection.js"></script>
   <script src="assets/js/concert.js"></script>
   <script src="assets/js/player.js"></script>
 </body>
