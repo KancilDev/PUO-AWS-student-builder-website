@@ -116,7 +116,7 @@
         gl.viewport(0,0,w,h);
         const split=chapter || type==='collab';
         const aspect=width*image.height/(height*image.width*(split?2.04:1));
-        const zoom=1+.1*amount;
+        const zoom=type==='library' ? 1 : 1+.1*amount;
         let u=Math.min(1,aspect)/zoom,v=Math.min(1,1/aspect)/zoom;
         let left=(1-u)*(about ? .15 : type==='badge' && width<=820 ? .85 : chapter ? .72 : .5);
         let top=(1-v)*(about ? .2 : .25);
@@ -124,6 +124,7 @@
           v/=2.04;
           top=host.matches('.lower,#events .sky-scene,#collaborate')?1-v:0;
         }
+        if(type==='library'){u=1;v=1;left=0;top=0}
         if(type==='hero'){
           u=width<=860?Math.min(1,width/(height*1.95)):1;
           left=1-u;top=0;v=1;
@@ -167,6 +168,7 @@
     add('.chapter-scroll .sky-scene','chapter','sky-chapters.webp');
     add('.study-portrait','study','study-expedition.png');
     add('.badge-scene','badge');
+    add('.library-art','library','lantern-keeper.png');
     add('#collaborate','collab','signal.webp');
     function sync(){
       document.querySelector('#about').classList.toggle('ink-active',!reduced.matches && document.body.classList.contains('running') && !gl.isContextLost());

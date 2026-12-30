@@ -35,6 +35,8 @@
   <link rel="preload" as="image" href="assets/img/orb-dawn.webp">
   <link rel="stylesheet" href="assets/css/community.css">
   <link rel="stylesheet" href="assets/css/chapters.css">
+  <link rel="stylesheet" href="assets/css/library.css">
+  <script defer src="assets/js/library.js"></script>
   <script src="assets/js/ms.js" defer></script>
   <script src="assets/js/language.js" defer></script>
   <script src="assets/js/community.js" defer></script>
@@ -132,7 +134,7 @@
             </a>
           </div>
           <audio id="intro" preload="metadata" src="assets/audio/star-wars-main.mp3"></audio>
-          <nav class="shortcuts" aria-label="Chapter shortcuts"><a href="#path">Study plan</a><a href="#collaborate">Collaborate ↗</a></nav>
+          <nav class="shortcuts" aria-label="Chapter shortcuts"><a href="#path">Study plan</a><a href="#library">Celestial Library</a><a href="#collaborate">Collaborate ↗</a></nav>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
@@ -455,6 +457,20 @@
           </div>
         </div>
       </div>
+    </section>
+    <section id="library" hidden aria-labelledby="library-title">
+      <div class="library-art" aria-hidden="true"></div>
+      <div class="library-copy">
+        <p class="mono" id="library-label"></p>
+        <h2 id="library-title"></h2>
+        <p id="library-intro"></p>
+        <div id="books"></div>
+        <p id="library-progress" role="status"></p>
+      </div>
+      <dialog id="reader" aria-labelledby="volume-title">
+        <form method="dialog"><button id="close-volume">×</button></form>
+        <article></article>
+      </dialog>
     </section>
     <section class="section section-slate" id="builder" aria-labelledby="builder-title">
       <div class="chapter-scroll">
