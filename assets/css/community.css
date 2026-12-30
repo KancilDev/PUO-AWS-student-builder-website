@@ -265,7 +265,7 @@
 }
 .badge-scene img {
   object-fit:cover;object-position:62% top;transform-origin:74% 27%;
-  animation:expedition-zoom 10s ease-in-out infinite alternate paused;
+  animation:expedition-zoom 6s ease-in-out infinite alternate paused;
   mask-image:linear-gradient(black 88%,transparent);
 }
 .badge-scene::before,.badge-scene::after {position:absolute;inset:0;height:100%}
@@ -282,7 +282,7 @@
 .running #path.in-view .badge-scene img,
 .running #path.in-view .badge-scene::before,
 .running #path.in-view .badge-scene::after {animation-play-state:running}
-@keyframes expedition-zoom {to {transform:scale(var(--badge-zoom,1.08))}}
+@keyframes expedition-zoom {to {transform:scale(1.24)}}
 @keyframes expedition-snow {to {background-position:-105px 270px,-167px 430px,-135px 360px}}
 @media(max-width:820px){
   .badge-scene {mask-image:linear-gradient(black 52vw,#0004 79vw)}
@@ -290,8 +290,6 @@
     height:80vw;
     object-position:85% top;
     transform-origin:65% 42%;
-    --badge-zoom:1.24;
-    animation-duration:6s;
   }
   .badge-instructions {padding:65vw 20px 48px}
   .badge-instructions > :is(h3,p,details) {width:100%}
