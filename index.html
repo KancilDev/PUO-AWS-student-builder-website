@@ -40,6 +40,10 @@
   <script src="assets/js/ms.js" defer></script>
   <script src="assets/js/language.js" defer></script>
   <script src="assets/js/community.js" defer></script>
+  <link rel="stylesheet" href="assets/css/guide.css">
+  <script defer src="assets/js/guide.js"></script>
+  <link rel="stylesheet" href="assets/css/observatory.css">
+  <script defer src="assets/js/observatory.js"></script>
 </head>
 <body>
   <!-- Remove the white matte while preserving the original logo artwork. -->
@@ -80,6 +84,9 @@
       </ul>
 
       <div class="nav-actions">
+        <button type="button" id="find-chapter" aria-label="Search chapters" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        </button>
         <button type="button" id="language" lang="ms" aria-label="Bahasa Melayu">BM</button>
         <a href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By" class="btn btn-primary" target="_blank" rel="noopener">Join Community</a>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -127,7 +134,7 @@
             </a>
           </div>
           <audio id="intro" preload="metadata" src="assets/audio/cornfield-chase.mp3"></audio>
-          <nav class="shortcuts" aria-label="Chapter shortcuts"><a href="#path">Study plan</a><a href="#library">Celestial Library</a><a href="#collaborate">Collaborate ↗</a></nav>
+          <nav class="shortcuts" aria-label="Chapter shortcuts"><button id="explore-art" aria-haspopup="dialog">Explore artwork</button><a href="#path">Study plan</a><a href="#library">Celestial Library</a><a href="#collaborate">Collaborate ↗</a></nav>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
@@ -425,6 +432,26 @@
       </section>
     </section>
     <section class="section section-light" id="learn" aria-labelledby="learn-title">
+      <div class="chart-window" aria-hidden="true">
+        <div class="chart-plane">
+          <div class="chart-dial">
+            <svg viewBox="-160 -160 320 320" fill="none" stroke="#9cfcff">
+              <g class="chart-outer">
+                <circle r="151" stroke-width="7" stroke-dasharray="1 8.49"/>
+                <circle r="145" stroke-width="1.5" stroke-dasharray="93 12 36 145 10 160"/>
+                <path d="M0 0V-145" stroke-width="2"/>
+                <g fill="#e4ffff"><circle cy="-145" r="3"/><circle cx="145" r="2"/><circle cx="-145" r="2"/></g>
+              </g>
+              <g class="chart-inner" stroke="#ffda84">
+                <circle r="86" stroke-width="2" stroke-dasharray="62 140 4 12 4 48"/>
+                <path d="M-86 0L-48 28L-7 19L30 55L74 44" stroke-width="1"/>
+                <g fill="#fff6ce"><circle cx="-86" r="3"/><circle cx="-48" cy="28" r="2"/><circle cx="-7" cy="19" r="2"/><circle cx="30" cy="55" r="2"/><circle cx="74" cy="44" r="3"/></g>
+              </g>
+              <circle r="29" stroke-width="2"/><circle r="6" fill="white"/>
+            </svg>
+          </div>
+        </div>
+      </div>
       <div class="chapter-scroll">
 <header class="sky-scene panorama upper">
         <img loading="lazy" decoding="async" alt="" src="assets/img/lab-orbit.webp">
@@ -552,7 +579,7 @@
       <div class="container">
         <div id="clock-panel">
           <div><small class="mono" id="event-label">NEXT CHAPTER EVENT</small>
-            <h3 id="event-title">Planned for January 2027</h3>
+            <h3 id="event-title">Date to be announced</h3>
             <p id="event-time">Exact date and time to be announced.</p>
           </div>
           <div id="digits" role="timer" aria-label="Time remaining" hidden></div>
@@ -561,9 +588,16 @@
         <div class="events-grid">
           <figure class="poster-card">
             <img src="assets/img/poster.jpeg" alt="AWS Student Builders PUO event poster" loading="lazy">
-            <figcaption class="mono">CHAPTER EVENT POSTER</figcaption>
+            <figcaption class="mono"><button id="poster-open" type="button" aria-haspopup="dialog">View full poster ↗</button></figcaption>
           </figure>
-          <div class="events-copy">
+          <dialog id="poster-view" aria-labelledby="poster-heading">
+            <header><strong id="poster-heading">Chapter event poster</strong>
+              <button type="button" id="poster-zoom" aria-pressed="false">2×</button>
+              <button type="button" id="poster-close" autofocus>Close</button>
+            </header>
+            <div tabindex="0"><img alt="AWS Student Builders PUO"></div>
+          </dialog>
+          <div class="events-copy" id="attend">
             <h3>How to attend</h3>
             <div class="timeline">
               <details open><summary>01 · Announcement</summary>
@@ -581,6 +615,11 @@
             <div class="hero-ctas">
               <a href="https://www.meetup.com/aws-sbg-at-politeknik-ungku-omar-campus-a/" class="btn btn-secondary" target="_blank" rel="noopener">RSVP on Meetup</a>
               <a href="https://chat.whatsapp.com/Cnx2h6jBPSyJXhSkpON6By" class="btn btn-outline-dark" target="_blank" rel="noopener">Get Event Updates</a>
+            </div>
+            <div class="event-tools">
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Politeknik+Ungku+Omar+Campus+A+Ipoh+Malaysia" target="_blank" rel="noopener">Campus directions ↗</a>
+              <button type="button" id="event-copy">Copy event link</button>
+              <span role="status"></span>
             </div>
           </div>
         </div>

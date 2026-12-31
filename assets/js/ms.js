@@ -1,4 +1,11 @@
 window.chapterMalay = {
+  "View full poster ↗":"Lihat poster penuh ↗",
+  "Chapter event poster":"Poster acara kumpulan",
+  "Campus directions ↗":"Arah ke kampus ↗",
+  "Copy event link":"Salin pautan acara",
+  "Event link copied":"Pautan acara disalin",
+  "Copy this link":"Salin pautan ini",
+  "Close":"Tutup",
   'Activities': 'Aktiviti', 'Collaborate': 'Kerjasama',
   "Mission accomplished!": "Misi berjaya!",
   "Start with your profile": "Mulakan dengan profil anda",

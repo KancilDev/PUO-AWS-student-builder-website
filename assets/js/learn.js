@@ -34,21 +34,47 @@
   ];
   let index=0, score=0, locked=false;
   const next=get("advance"), choices=get("choices"), title=get("question");
+
+  const bar=document.querySelector("#learn progress");
+  const retry=document.createElement("button");
+  retry.className="btn btn-primary";
+  retry.hidden=true;
+  next.before(retry);
+  const record=document.createElement("small");
+  record.className="quiz-record";
+  next.after(record);
+  let round=questions, missed=[], best=null;
+  try {
+    const value=localStorage.getItem("puo.quiz.best");
+    if(/^[0-5]$/.test(value))best=Number(value);
+  } catch {}
+  function labels(){
+    const ms=document.documentElement.lang==="ms";
+    const practice=round!==questions, total=round.length, done=index===total;
+    get("step").textContent=done?(ms?"SELESAI":"COMPLETE"):
+      (practice?(ms?"LATIHAN":"PRACTICE"):(ms?"SOALAN":"QUESTION"))+" "+(index+1)+" / "+total;
+    get("points").textContent=score+" / "+total+(ms?" betul":" correct");
+    record.textContent=best===null?"":(ms?"Markah terbaik kuiz penuh":"Best full quiz score")+" · "+best+" / 5";
+    retry.textContent=(ms?"Ulang soalan salah":"Retry missed questions")+" ("+missed.length+")";
+    if(done){
+      title.textContent=ms?"Markah anda "+score+" daripada "+total+".":"You scored "+score+" out of "+total+".";
+      get("feedback").textContent=missed.length?
+        (ms?"Ulang soalan yang terlepas atau cuba kuiz penuh.":"Focus on the questions you missed or try the full quiz again."):
+        practice?(ms?"Latihan selesai. Jawab semua lima soalan dengan betul dalam kuiz penuh untuk lencana.":"Practice complete. Score 5/5 in the full quiz for the badge."):
+        (ms?"Syabas! Semua padanan anda betul.":"Perfect! You matched every task to its service.");
+    }
+    next.textContent=done?(ms?"Ulang kuiz penuh":"Restart full quiz"):index===total-1?"See results":"Next question";
+  }
+  document.addEventListener("chapter-language",labels);
   function render(){
-    const done=index===questions.length;
     locked=false;
-    get("step").textContent=done?"COMPLETE":"QUESTION "+(index+1)+" / 5";
-    get("points").textContent=score+" / 5 correct";
     choices.replaceChildren();
     get("feedback").textContent="";
-    next.hidden=!done;
-    next.textContent=done?"Try again":index===4?"See results":"Next question";
-    if(done){
-      title.textContent="You scored "+score+" out of 5.";
-      get("feedback").textContent=score===5?"Perfect! You matched every task to its service.":"Review the service cards and try another round.";
-      return;
-    }
-    const [prompt,answer,reason]=questions[index];
+    next.hidden=index!==round.length;
+    retry.hidden=next.hidden||!missed.length;
+    labels();
+    if(index===round.length)return;
+    const [prompt,answer,reason]=round[index];
     title.textContent=prompt;
     services.forEach(([name],i)=>{
       const option=document.createElement("button");
@@ -57,12 +83,17 @@
         if(locked)return;
         locked=true;
         if(i===answer) score++;
-        if(score===questions.length)document.dispatchEvent(new Event("perfect-quiz"));
+        else missed.push(round[index]);
+        if(round===questions && index===questions.length-1 && (best===null || score>best)){
+          best=score;
+          try{localStorage.setItem("puo.quiz.best",String(best))}catch{}
+        }
+        if(round===questions && score===questions.length)document.dispatchEvent(new Event("perfect-quiz"));
         for(const b of choices.children)b.disabled=true;
         choices.children[answer].className="correct";
         if(i!==answer)option.className="wrong";
         get("feedback").textContent=(i===answer?"Correct! ":"Answer: "+services[answer][0]+". ")+reason;
-        get("points").textContent=score+" / 5 correct";
+        labels();
         document.querySelector("#learn progress").value=index+1;
         next.hidden=false;
         next.focus({preventScroll:true});
@@ -70,15 +101,20 @@
       choices.append(option);
     });
   }
-  next.onclick=()=>{
-    if(index===questions.length){
+  function advance(newRound){
+    if(newRound){
+      round=newRound;
+      missed=[];
       index=score=0;
-      document.querySelector("#learn progress").value=0;
+      bar.max=round.length;
+      bar.value=0;
     }else index++;
     render();
     title.focus({preventScroll:true});
     if(matchMedia("(max-width:820px)").matches) title.scrollIntoView({block:"center",behavior:"instant"});
-  };
+  }
+  retry.onclick=()=>advance(missed);
+  next.onclick=()=>advance(index===round.length?questions:null);
   render();
 })();
 

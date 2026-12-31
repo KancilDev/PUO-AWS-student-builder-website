@@ -5,6 +5,7 @@
     const count = tasks.filter(t => t.checked).length;
     const meter = $("path").querySelector("progress");
     meter.value = count;
+    $("path").querySelector("output").textContent = count + " / " + tasks.length;
     const done = count === tasks.length;
     $("path").classList.toggle("study-complete",done);
     $("study-result").textContent = done ? "Mission accomplished!" : "";
@@ -26,7 +27,7 @@
       ],{duration:1000+Math.random()*750,delay:Math.random()*320});
       rise.onfinish = () => spark.remove();
     }
-    $("path").querySelector("output").textContent = count + " / " + tasks.length;
+
   }
   tasks.forEach((task,i) => {
     const key = "puo-study-" + i;

@@ -129,6 +129,7 @@
     const active=analyser&&!audio.paused&&!audio.muted&&document.body.classList.contains("running");
     if(active)analyser.getByteFrequencyData(bins);
     concert(t,active ? bins : null,index);
+    window.lightObservatory?.(t,active ? bins : null);
     meter.clearRect(0,0,64,48);meter.fillStyle="#d99939";
     [1,3,6,10,16,27,48].forEach((bin,i)=>{
       const h=active?4+bins[bin]*.16:6+14*Math.sin(i*.52);

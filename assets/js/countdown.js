@@ -2,16 +2,22 @@
   // Set both fields when announced. Use an ISO timestamp with Malaysia offset +08:00.
   const event = { title: "", startsAt: "" };
   const confirmed = Boolean(event.title && Number.isFinite(Date.parse(event.startsAt)));
-  const target = Date.parse(confirmed ? event.startsAt : "2027-01-01T00:00:00+08:00");
+  const target = Date.parse(event.startsAt);
   const digits = document.getElementById("digits");
   const title = document.getElementById("event-title");
   const info = document.getElementById("event-time");
   const label = document.getElementById("event-label");
-  title.textContent = confirmed ? event.title : "Planned for January 2027";
-  info.textContent = confirmed ? new Intl.DateTimeFormat("en-MY",{
+  if(!confirmed){
+    digits.hidden=true;
+    title.textContent="Date to be announced";
+    info.textContent="Check Meetup or WhatsApp for the latest chapter schedule.";
+    return;
+  }
+  title.textContent=event.title;
+  info.textContent=new Intl.DateTimeFormat("en-MY",{
     timeZone:"Asia/Kuala_Lumpur", dateStyle:"full", timeStyle:"short"
-  }).format(target)+" MYT" : "Exact event date and time to be announced.";
-  const caption=confirmed?"Until the event starts":"Until January begins";
+  }).format(target)+" MYT";
+  const caption="Until the event starts";
   digits.setAttribute("aria-label",caption+" in Malaysia");
   const heading=document.createElement("small");
   heading.textContent=caption+" · MYT";
@@ -24,12 +30,7 @@
     const left=Math.ceil((target-Date.now())/1000);
     if(left<=0){
       digits.hidden=true;
-      if(confirmed){
-        label.textContent="CHAPTER EVENT · START TIME REACHED";
-      }else{
-        title.textContent="Date to be announced";
-        info.textContent="Check Meetup or WhatsApp for the latest chapter schedule.";
-      }
+      label.textContent="CHAPTER EVENT · START TIME REACHED";
       return;
     }
     digits.hidden=false;
@@ -41,4 +42,39 @@
     setTimeout(tick,1000-Date.now()%1000);
   }
   tick();
+})();
+
+(() => {
+  const view=document.getElementById("poster-view");
+  const zoom=document.getElementById("poster-zoom");
+  const frame=view.querySelector("div");
+  function enlarge(on){
+    zoom.setAttribute("aria-pressed",String(on));
+    frame.classList.toggle("enlarged",on);
+    frame.scrollLeft=(frame.scrollWidth-frame.clientWidth)/2;
+    frame.scrollTop=0;
+  }
+  document.getElementById("poster-open").onclick=()=>{
+    view.querySelector("img").src=document.querySelector(".poster-card img").src;
+    view.showModal();
+    enlarge(false);
+  };
+  zoom.onclick=()=>enlarge(!frame.classList.contains("enlarged"));
+  document.getElementById("poster-close").onclick=()=>view.close();
+  view.onclick=e=>{if(e.target===view)view.close()};
+  const copy=document.getElementById("event-copy");
+  let reset;
+  copy.onclick=async()=>{
+    const url=new URL(location.pathname,location.origin);
+    url.hash="clock-panel";
+    const status=copy.nextElementSibling;
+    try{
+      await navigator.clipboard.writeText(url.href);
+      status.textContent="Event link copied";
+      clearTimeout(reset);
+      reset=setTimeout(()=>status.textContent="",3000);
+    }catch{
+      window.prompt(document.documentElement.lang==="ms"?"Salin pautan ini":"Copy this link",url.href);
+    }
+  };
 })();

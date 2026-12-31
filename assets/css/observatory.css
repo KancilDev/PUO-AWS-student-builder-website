@@ -1,0 +1,91 @@
+#explore-art {
+  color:var(--aqua);border:0;background:none;
+  font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:0;
+  text-decoration:underline;text-underline-offset:4px;
+}
+#explore-art::before {content:"✧ ";color:var(--gold)}
+body:has(#art-tour[open]) {overflow:hidden}
+#art-tour {
+  position:fixed;inset:0;padding:0;margin:0;border:0;width:100%;height:100dvh;
+  max-width:none;max-height:none;background:#020911;overflow:hidden;color:#fff2d0;
+}
+#art-tour img {width:100%;height:100%;object-fit:contain}
+.tour-buttons {
+  position:absolute;z-index:3;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  background:#071321e6;display:flex;align-items:center;gap:4px;max-width:96%;width:max-content;
+  padding:5px;border-radius:26px;border:1px solid #ffce805e;
+}
+.tour-buttons span {text-align:center;padding:0 6px;font-size:14px}
+.tour-buttons button {flex:none;width:42px;height:42px;border:0;background:none;cursor:pointer;color:#ffda91;font-size:23px;border-radius:50%}
+.tour-buttons button:is(:hover,:focus-visible){background:#76ecea26}
+.study-stars {display:flex;align-items:center;width:min(360px,92%);margin:16px 0 8px;color:#91aab9}
+.study-stars i {flex:1;display:flex;align-items:center}
+.study-stars i:last-child {flex:none}
+.study-stars i::before {content:"✧";font:24px Georgia}
+.study-stars i:not(:last-child)::after {content:"";height:1px;flex:1;background:currentColor}
+.study-stars i.lit {color:#ffce80;filter:drop-shadow(0 0 6px #ffaf3a)}
+.study-stars i.lit::before {content:"✦"}
+.badge-tally {font-size:14px;font-weight:600}
+.collect-mark {position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer;border-radius:9px}
+.collect-mark img {display:block}
+.collect-mark::after {
+  content:"+";position:absolute;right:-6px;bottom:-5px;width:21px;height:21px;
+  font:bold 16px/21px system-ui;border-radius:50%;color:white;background:#132339;border:1px solid #87e7de;
+}
+.collect-mark[aria-pressed=true] {outline:2px solid #ffce80;outline-offset:3px}
+.collect-mark[aria-pressed=true]::after {content:"✓";color:#091a2c;background:#ffce80;border-color:#ffce80}
+.collect-mark i {pointer-events:none;position:absolute;left:47%;top:47%;background:#ffd084;width:5px;height:5px;border-radius:50%}
+.chart-plane.hologram-plane {clip-path:none}
+.service-projection {
+  position:absolute;left:50.42%;top:87.36%;transform:translate(-50%,-100%);padding-bottom:20px;
+  filter:drop-shadow(0 0 9px #46ffff);opacity:.88;
+}
+.service-projection img {display:block;width:clamp(32px,3.8vw,56px);border-radius:8px;border:1px solid #98fff9}
+.service-projection::before {content:"";position:absolute;inset:60% 0 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(transparent,#81ffff)}
+#routes circle {stroke:#dbffff;stroke-width:1.5;filter:drop-shadow(0 0 3px #19ecd6) drop-shadow(0 0 6px #04bacc)}
+#hall-of-fame .honor .honor-top img {
+  background:linear-gradient(#142132,#142132) padding-box,conic-gradient(from var(--shine,35deg),#b97830,#fff7c1,#bb7b27,#fff9d0,#b97830) border-box;
+}
+.departure {
+  position:absolute;top:7px;left:0;right:0;height:60px;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse 9% 42% at 84% 50%,#fff7cb,#ffbd534d 10%,#32bbcd30 34%,transparent 80%);
+}
+.departure svg {position:absolute;width:54px;left:8%;top:16px;filter:drop-shadow(-6px 0 6px #ffae51)}
+.starfall,.sky-light {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky-light {
+  opacity:calc(.25 + var(--pulse,0)*.55);transition:opacity .24s linear;
+  background:radial-gradient(ellipse at 78% 18%,#2ee9ce68,transparent 38%),
+    radial-gradient(ellipse at 70% 87%,#ff9d3680,transparent 32%);
+}
+.sky-light i {
+  position:absolute;width:3px;height:3px;border-radius:50%;background:#ffdf99;left:12%;top:27%;
+  box-shadow:0 0 6px 2px #ffbd75,14vw 17vh #fff,25vw -12vh #ffce80,36vw 21vh #ffdb83,57vw -7vh #fff,65vw 9vh #ffc566,70vw 36vh #fff,18vw 44vh #fbc86e;
+}
+.sky-light i:nth-child(2){top:50%;left:23%}
+.sky-light i:nth-child(3){top:76%;left:6%}
+.poster-card .sky-light {background:conic-gradient(from 145deg at 80% -5%,transparent,#fff7bb90 24deg,transparent 53deg);transform-origin:80% 0}
+.starfall i {position:absolute;top:3%;left:89%;width:126px;height:1px;background:linear-gradient(90deg,#fff,transparent);opacity:0;filter:drop-shadow(0 0 4px #69e4fc)}
+.starfall i:nth-child(2){left:48%;top:15%}
+.starfall i:nth-child(3){left:96%;top:40%}
+@keyframes meteor-pass {
+  0% {transform:rotate(-34deg);opacity:0}
+  4% {opacity:1}
+  18%,100% {transform:translate(-34vw,23vw) rotate(-34deg);opacity:0}
+}
+@keyframes launch-away {0%,10%{left:8%;transform:scale(1)} 78%,100%{left:calc(84% - 27px);transform:scale(0)}}
+@keyframes dust-rise {from{translate:0 5vh}to{translate:4vw -12vh}}
+@keyframes light-pass {from{rotate:-14deg}to{rotate:16deg}}
+@keyframes project-service {from{transform:translateY(2px) rotateY(-18deg)}to{transform:translateY(-9px) rotateY(20deg)}}
+@keyframes tour-drift {to{scale:1.06}}
+@media(prefers-reduced-motion:no-preference){
+  .running #hero.in-view .starfall i {animation:meteor-pass 10s linear infinite}
+  .running #hero .starfall i:nth-child(2){animation-delay:-4s}
+  .running #hero .starfall i:nth-child(3){animation-delay:-7s}
+  .running .sky-light.lit-scene i {animation:dust-rise 10s ease-in-out infinite alternate}
+  .running .sky-light.lit-scene i:nth-child(2){animation-delay:-6s}
+  .running .site-footer.in-view .departure svg {animation:launch-away 9s ease-in infinite}
+  .running .poster-card .sky-light.lit-scene {animation:light-pass 5s ease-in-out infinite alternate}
+  .running #learn.in-view .service-projection img {animation:project-service 2s ease-in-out infinite alternate}
+  .running #art-tour[open] img {animation:tour-drift 14s ease-in-out infinite alternate}
+  .running .collect-mark:hover img {transform:perspective(220px) rotateY(-18deg) scale(1.08)}
+}
